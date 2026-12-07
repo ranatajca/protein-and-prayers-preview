@@ -27,7 +27,7 @@ header.site{position:sticky;top:0;z-index:50;display:grid;grid-template-columns:
 header.site nav{display:flex;gap:26px}
 header.site nav a{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;padding:22px 0;border-bottom:2px solid transparent}
 header.site nav a:hover,header.site nav a.on{border-color:var(--hunter)}
-header.site .logo img{height:20px}
+header.site .logo img{height:26px}
 header.site .tools{display:flex;justify-content:flex-end;align-items:center;gap:20px}
 header.site .tools svg{width:20px;height:20px;stroke:var(--hunter);fill:none;stroke-width:1.6}
 .bagbtn{position:relative;display:flex}
@@ -41,7 +41,7 @@ header.site .tools svg{width:20px;height:20px;stroke:var(--hunter);fill:none;str
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,22,17,.62) 0%,rgba(18,22,17,.2) 45%,rgba(18,22,17,0) 70%),linear-gradient(0deg,rgba(18,22,17,.45),transparent 40%)}
 .hero .in{position:absolute;left:5vw;bottom:9vh;z-index:2;max-width:760px}
 .hero .caps{color:var(--bone)}
-.hero h1{font-size:clamp(46px,6.4vw,104px);margin:16px 0 30px}
+.hero h1{font-size:clamp(40px,3.9vw,76px);margin:16px 0 30px;white-space:nowrap}
 .hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
 
 /* section heads */
@@ -54,7 +54,7 @@ header.site .tools svg{width:20px;height:20px;stroke:var(--hunter);fill:none;str
 
 /* product cards + rail */
 .rail-wrap{position:relative}
-.rail{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 64px - 4*12px)/5);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 32px;scrollbar-width:none}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 64px - 4*12px)/5);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 32px;scrollbar-width:none;scroll-padding:0 32px}
 .rail::-webkit-scrollbar{display:none}
 .rail .pc{scroll-snap-align:start}
 .rail-btn{position:absolute;top:38%;z-index:3;width:44px;height:44px;border-radius:50%;background:var(--cream);box-shadow:0 4px 14px rgba(22,36,23,.15);display:grid;place-items:center;font-size:18px}
@@ -62,7 +62,7 @@ header.site .tools svg{width:20px;height:20px;stroke:var(--hunter);fill:none;str
 .pc{display:block;position:relative}
 .pc .im{position:relative;aspect-ratio:4/5.2;background:var(--stone);overflow:hidden}
 .pc .im .fg{position:absolute;left:50%;bottom:0;height:92%;transform:translateX(-50%);transition:opacity .45s}
-.pc .im .fg img{height:100%;width:auto}
+.pc .im .fg img.model{height:100%;width:auto}
 .pc .im .mk{position:absolute;mix-blend-mode:multiply;opacity:.9;height:auto}.pc .im .mk.light{mix-blend-mode:normal}
 .pc .im .l{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s}
 .pc:hover .im .l{opacity:1}.pc:hover .im .fg{opacity:0}
@@ -186,7 +186,7 @@ footer.site .base{display:flex;justify-content:space-between;margin-top:56px;pad
 .pdp .gal .g{position:relative;aspect-ratio:4/5;background:var(--stone);overflow:hidden}
 .pdp .gal .g.main{grid-column:1/3;aspect-ratio:auto;height:calc(100vh - 98px)}
 .pdp .gal .g .fg{position:absolute;left:50%;bottom:0;height:94%;transform:translateX(-50%)}
-.pdp .gal .g .fg img{height:100%;width:auto}.pdp .gal .g .mk{position:absolute;mix-blend-mode:multiply;opacity:.9;height:auto}.pdp .gal .g .mk.light{mix-blend-mode:normal}
+.pdp .gal .g .fg img.model{height:100%;width:auto}.pdp .gal .g .mk{position:absolute;mix-blend-mode:multiply;opacity:.9;height:auto}.pdp .gal .g .mk.light{mix-blend-mode:normal}
 .pdp .gal .g>img{width:100%;height:100%;object-fit:cover}
 .pdp .panel{padding:40px 40px 80px;position:sticky;top:64px;align-self:start}
 .crumbs{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-bottom:18px}
@@ -286,7 +286,7 @@ footer.site .base{display:flex;justify-content:space-between;margin-top:56px;pad
   .mnav a{font-family:var(--serif);font-weight:600;text-transform:uppercase;font-size:30px}.mnav-open .mnav{transform:none}
   .hero{height:82vh}.hero img{object-position:62% 50%}.hero .in{left:20px;right:20px;bottom:6vh}
   .sec{padding:48px 0}.sec-h{padding:0 16px 16px}
-  .rail{grid-auto-columns:62%;padding:0 16px}.rail-btn{display:none}
+  .rail{grid-auto-columns:62%;padding:0 16px;scroll-padding:0 16px}.rail-btn{display:none}
   .split{grid-template-columns:1fr;padding:0 16px}
   .feature{margin:0 16px;height:70vh}.feature .in{left:20px;bottom:24px;right:20px}
   .cats{grid-template-columns:1fr 1fr;padding:0 16px}
