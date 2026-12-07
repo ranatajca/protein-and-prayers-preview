@@ -194,8 +194,8 @@ footer.site .base{display:flex;justify-content:space-between;margin-top:12vh;pad
 /* PRODUCT PAGE */
 .pdp{display:grid;grid-template-columns:1.25fr 1fr;min-height:calc(100vh - 100px)}
 .pdp .gallery{position:relative;background:#F0E9DD;overflow:hidden}
-.pdp .gallery .main{position:sticky;top:70px;height:calc(100vh - 70px);display:grid;place-items:end center;padding-bottom:4vh}
-.pdp .gallery .main .fig{position:relative;height:88%}
+.pdp .gallery .main{position:sticky;top:62px;height:calc(100vh - 100px);display:flex;align-items:flex-end;justify-content:center;padding:4vh 0 3vh}
+.pdp .gallery .main .fig{position:relative;height:100%}
 .pdp .gallery .main img.model{height:100%;width:auto;filter:drop-shadow(0 24px 28px rgba(22,36,23,.15))}
 .pdp .gallery .main .mk{position:absolute;mix-blend-mode:multiply;opacity:.92}
 .pdp .gallery .main .mk.light{mix-blend-mode:normal}
