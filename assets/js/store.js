@@ -12,7 +12,7 @@
 
   window.ppStars = r => '★★★★★'.slice(0, Math.round(r)) + '☆☆☆☆☆'.slice(0, 5 - Math.round(r));
   window.ppCard = (p) => `<a class="pc" href="product.html?p=${p.id}" data-cursor="View">
-      <div class="im">${p.badge ? `<span class="badge">${p.badge}</span>` : ''}<img class="m" src="${p.img}" alt="${p.name} on a model" loading="lazy">${ppMark(p)}<img class="l" src="${p.life}" alt="" loading="lazy">
+      <div class="im">${p.badge ? `<span class="badge">${p.badge}</span>` : ''}<div class="fg"><img class="m" src="${p.img}" alt="${p.name} on a model" loading="lazy">${ppMark(p)}</div><img class="l" src="${p.life}" alt="" loading="lazy">
       <span class="quick" data-quick="${p.id}">Quick add · M</span></div>
       <div class="meta"><b>${p.name}</b><span>$${p.price}</span></div>
       <div class="sub"><span><span class="stars">${ppStars(p.r)}</span> ${p.r} (${p.n})</span><span class="dots">${p.colours.map(c => `<i style="background:${c[1]}"></i>`).join('')}</span></div></a>`;
