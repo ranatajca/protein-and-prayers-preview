@@ -1,0 +1,50 @@
+/* Click-to-comment feedback layer */
+.fb-dock{position:fixed;right:22px;bottom:22px;z-index:9000;display:flex;gap:8px;align-items:center;font-family:"Archivo",system-ui,sans-serif}
+.fb-btn{display:flex;align-items:center;gap:10px;background:#370101;color:#F4EFE6;padding:14px 20px;border-radius:40px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;box-shadow:0 12px 30px rgba(22,36,23,.25);border:0;cursor:pointer;transition:transform .2s,background .2s}
+.fb-btn:hover{transform:translateY(-2px)}
+.fb-btn.alt{background:#F4EFE6;color:#162417;border:1px solid rgba(22,36,23,.2)}
+.fb-btn .dot{width:8px;height:8px;border-radius:50%;background:#B8946A}
+.fb-on .fb-btn.main{background:#B8946A;color:#162417}
+.fb-count{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#162417;color:#F4EFE6;font-size:10px;letter-spacing:0}
+.fb-banner{position:fixed;left:50%;top:14px;transform:translate(-50%,-140%);z-index:9001;background:#162417;color:#F4EFE6;padding:12px 20px;border-radius:30px;font:500 12px "Archivo",sans-serif;letter-spacing:.06em;transition:transform .4s cubic-bezier(.22,.61,.36,1);box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.fb-on .fb-banner{transform:translate(-50%,0)}
+.fb-on, .fb-on *{cursor:crosshair!important}
+.fb-hover{position:fixed;z-index:8998;pointer-events:none;border:2px solid #B8946A;background:rgba(184,148,106,.08);border-radius:3px;transition:all .08s;display:none}
+.fb-on .fb-hover{display:block}
+.fb-hover span{position:absolute;left:-2px;top:-24px;background:#B8946A;color:#162417;font:600 10px "Archivo",sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:4px 8px;white-space:nowrap;border-radius:3px 3px 0 0}
+.fb-layer{position:fixed;inset:0;pointer-events:none;z-index:8999}
+.fb-pin{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50% 50% 50% 4px;background:#370101;color:#F4EFE6;display:grid;place-items:center;font:600 12px "Archivo",sans-serif;pointer-events:auto;cursor:pointer!important;box-shadow:0 6px 16px rgba(55,1,1,.35);border:2px solid #F4EFE6;transform-origin:0 100%;transition:transform .2s}
+.fb-pin:hover{transform:scale(1.15)}
+.fb-pin.done{background:#6F756A}
+.fb-pin.new{background:#B8946A;color:#162417}
+.fb-hide .fb-pin{display:none}
+.fb-pop{position:fixed;z-index:9002;width:320px;background:#F4EFE6;color:#162417;border:1px solid rgba(22,36,23,.18);box-shadow:0 24px 60px rgba(22,36,23,.25);padding:18px;font-family:"Archivo",sans-serif;cursor:auto!important}
+.fb-pop *{cursor:auto!important}
+.fb-pop button{cursor:pointer!important}
+.fb-pop .h{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:rgba(22,36,23,.6);margin-bottom:10px;display:flex;justify-content:space-between}
+.fb-pop input,.fb-pop textarea{width:100%;font:inherit;font-size:14px;border:1px solid rgba(22,36,23,.2);background:#fff;padding:10px 12px;color:#162417;outline:none;margin-bottom:8px}
+.fb-pop textarea{min-height:92px;resize:vertical}
+.fb-pop input:focus,.fb-pop textarea:focus{border-color:#162417}
+.fb-pop .row{display:flex;gap:8px;justify-content:flex-end}
+.fb-pop .row button{padding:10px 16px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;border:1px solid rgba(22,36,23,.2);background:transparent;color:#162417}
+.fb-pop .row button.go{background:#162417;color:#F4EFE6;border-color:#162417}
+.fb-pop .row button.res{background:#B8946A;border-color:#B8946A}
+.fb-pop .meta{font-size:11px;color:rgba(22,36,23,.6);margin-bottom:8px}
+.fb-pop .body{font-size:14.5px;line-height:1.6;margin-bottom:14px;white-space:pre-wrap}
+.fb-panel{position:fixed;top:0;right:0;height:100vh;width:min(380px,100vw);background:#F4EFE6;z-index:9003;box-shadow:-20px 0 60px rgba(22,36,23,.18);transform:translateX(105%);transition:transform .45s cubic-bezier(.22,.61,.36,1);display:flex;flex-direction:column;font-family:"Archivo",sans-serif;color:#162417}
+.fb-panel.open{transform:none}
+.fb-panel header{padding:24px;border-bottom:1px solid rgba(22,36,23,.15);display:flex;justify-content:space-between;align-items:center}
+.fb-panel header b{font:500 26px "Cormorant Garamond",serif}
+.fb-panel header button{font-size:24px;background:none;border:0;cursor:pointer}
+.fb-panel .tabs{display:flex;gap:16px;padding:12px 24px;font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+.fb-panel .tabs label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.fb-panel ul{list-style:none;overflow:auto;flex:1;padding:0 12px 24px}
+.fb-panel li{padding:14px 12px;border-bottom:1px solid rgba(22,36,23,.1);cursor:pointer;display:grid;grid-template-columns:30px 1fr;gap:10px}
+.fb-panel li:hover{background:rgba(184,148,106,.12)}
+.fb-panel li .n{width:26px;height:26px;border-radius:50%;background:#370101;color:#F4EFE6;display:grid;place-items:center;font-size:11px;font-weight:600}
+.fb-panel li.done .n{background:#6F756A}
+.fb-panel li .c{font-size:14px;line-height:1.5}
+.fb-panel li .m{font-size:11px;color:rgba(22,36,23,.55);margin-top:4px}
+.fb-panel .empty{padding:30px 24px;color:rgba(22,36,23,.6);line-height:1.6;font-size:14px}
+.fb-panel .foot{padding:14px 24px;border-top:1px solid rgba(22,36,23,.15);font-size:11px;color:rgba(22,36,23,.55)}
+@media (max-width:900px){.fb-dock{right:12px;bottom:12px}.fb-btn{padding:12px 16px;font-size:11px}.fb-pop{left:12px!important;right:12px;width:auto;top:auto!important;bottom:80px}}
