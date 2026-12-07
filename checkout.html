@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Checkout — Protein & Prayers</title>
+<meta name="description" content="Clean, timeless training wear for every body. Strong in body. Calm in spirit.">
+<link rel="icon" href="assets/logo/mark-hunter.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css?v=9">
+<link rel="stylesheet" href="assets/css/pages.css?v=9">
+<link rel="stylesheet" href="assets/css/feedback.css?v=9">
+</head>
+<body data-page="checkout" class="has-cursor" data-nofooter data-noheader>
+<div class="sample-bar">Checkout preview · Shopify handles real payments securely · nothing here is charged</div>
+<section class="co">
+ <div class="l"><a class="logo-c" href="index.html"><img src="assets/logo/horizontal-hunter.png" alt="Protein & Prayers"></a>
+  <span class="label" style="font-size:10px">Bag › <b>Information</b> › Shipping › Payment</span>
+  <h2 style="margin-top:24px">Express checkout</h2><div class="express"><div style="background:#5a31f4;color:#fff">Shop Pay</div><div style="background:#000;color:#fff"> Pay</div><div style="background:#ffc439;color:#003087">PayPal</div></div>
+  <div class="divider">or continue below</div>
+  <h2>Contact</h2><div class="f"><input class="full" placeholder="Email"><label class="full" style="font-size:13px;display:flex;gap:8px;align-items:center"><input type="checkbox" checked style="width:auto"> Send me training notes and early access</label></div>
+  <h2>Delivery</h2><div class="f"><select class="full"><option>United States</option><option>Canada</option></select><input placeholder="First name"><input placeholder="Last name"><input class="full" placeholder="Address"><input placeholder="City"><input placeholder="ZIP code"></div>
+  <h2>Shipping method</h2><div class="shipopt" id="shipopt"></div>
+  <h2>Payment</h2><div class="pay">Card, Shop Pay, Apple Pay, PayPal and 4 interest-free payments are handled by Shopify’s secure checkout in the live store. This preview doesn’t collect payment details.</div>
+  <button class="btn full" style="margin-top:24px" onclick="ppToast('Preview only. In the live store this places your order.')">Complete order</button>
+  <p class="assure">🔒 Secure checkout · The Fit Promise · Free exchanges for 30 days</p></div>
+ <div class="r"><div id="coLines"></div><div class="tots" id="coTots"></div>
+  <div class="promise"><div>Free exchanges<br>30 days</div><div>Shot on<br>real people</div><div>Real people<br>reply</div></div>
+  <div class="rcard" style="margin-top:24px"><div class="stars">★★★★★</div><p style="margin-top:8px">“Looks exactly like the photos. Same colour, same fit, same everything.”</p><div class="who"><span><b>Jen K.</b> · <span class="verified">✓ Verified buyer</span></span></div></div></div>
+</section>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="assets/js/products.js?v=9"></script>
+<script src="assets/js/layout.js?v=9"></script>
+<script src="assets/js/store.js?v=9"></script>
+<script src="assets/js/main.js?v=9"></script>
+<script>(function(){let b=ppBag.items(); if(!b.length){ppBag.add('everyday-legging','M',0,1,false);ppBag.add('summit-tee','L',0,1,false);b=ppBag.items();}
+function draw(){const t=ppBag.totals(); coLines.innerHTML=ppBag.items().map(i=>{const p=PP_PRODUCTS.find(x=>x.id===i.id);return `<div class="line"><div class="im"><img src="${p.img}" alt=""><span class="q">${i.qty}</span></div><div><b style="font-weight:500">${p.name}</b><div class="muted" style="font-size:12px">${p.colours[i.colour][0]} · ${i.size}</div></div><span>${ppMoney(p.price*i.qty)}</span></div>`}).join('');
+ coTots.innerHTML=`<div class="row"><span>Subtotal</span><span>${ppMoney(t.sub)}</span></div>${t.bundle?`<div class="row" style="color:var(--oxblood)"><span>Set saving</span><span>−${ppMoney(t.bundle)}</span></div>`:''}<div class="row"><span>Shipping</span><span>${t.ship?ppMoney(t.ship):'Free'}</span></div><div class="row tot"><span>Total</span><span>USD ${ppMoney(t.total)}</span></div>${t.toFree>0?`<p class="muted" style="font-size:13px">Add ${ppMoney(t.toFree)} more for free shipping.</p>`:''}`;
+ shipopt.innerHTML=`<label><span><input type="radio" name="s" checked style="width:auto"> Standard · 3–5 days</span><span>${t.ship?'$8':'Free'}</span></label><label><span><input type="radio" name="s" style="width:auto"> Express · 1–2 days</span><span>$18</span></label>`;}
+draw(); document.addEventListener('click',()=>setTimeout(draw,50));})();</script>
+<script src="assets/js/feedback-config.js?v=9"></script>
+<script src="assets/js/feedback.js?v=9"></script>
+</body>
+</html>

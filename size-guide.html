@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Size guide — Protein & Prayers</title>
+<meta name="description" content="Clean, timeless training wear for every body. Strong in body. Calm in spirit.">
+<link rel="icon" href="assets/logo/mark-hunter.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css?v=9">
+<link rel="stylesheet" href="assets/css/pages.css?v=9">
+<link rel="stylesheet" href="assets/css/feedback.css?v=9">
+</head>
+<body data-page="size-guide" class="has-cursor">
+
+<section class="phero short"><img src="assets/img/squat-rack.jpg" alt=""><div class="in"><span class="crumbs-in">Help · Size guide</span><h1 data-split>Let’s find the<br>right fit for you.</h1></div></section>
+<div class="prose-wrap"><aside><a href="#measure">How to measure</a><a href="#women">Women</a><a href="#men">Men</a><a href="#promise">The Fit Promise</a></aside>
+<div class="prose">
+<section id="measure"><h2>How to measure</h2><p>Use a soft tape over light clothing. Keep it snug, not tight. Between sizes? Size up for a relaxed fit, or down for a closer one.</p>
+ <div class="steps"><div><b>01</b><h4>Bust / chest</h4><p>Around the fullest part, tape level under your arms.</p></div><div><b>02</b><h4>Waist</h4><p>Around your natural waist, the narrowest point.</p></div><div><b>03</b><h4>Hip</h4><p>Around the fullest part of your hips and seat.</p></div></div></section>
+<section id="women"><h2>Women</h2><div class="units"><button class="on" data-u="in">Inches</button><button data-u="cm">Centimetres</button></div>
+ <table data-tbl><tr><th>Size</th><th>Bust</th><th>Waist</th><th>Hip</th><th>US</th></tr>
+ <tr><td>XS</td><td data-v="31-33"></td><td data-v="24-26"></td><td data-v="34-36"></td><td>0–2</td></tr><tr><td>S</td><td data-v="33-35"></td><td data-v="26-28"></td><td data-v="36-38"></td><td>4–6</td></tr>
+ <tr><td>M</td><td data-v="35-38"></td><td data-v="28-31"></td><td data-v="38-41"></td><td>8–10</td></tr><tr><td>L</td><td data-v="38-41"></td><td data-v="31-34"></td><td data-v="41-44"></td><td>12–14</td></tr>
+ <tr><td>XL</td><td data-v="41-44"></td><td data-v="34-37"></td><td data-v="44-47"></td><td>16</td></tr><tr><td>2XL</td><td data-v="44-48"></td><td data-v="37-41"></td><td data-v="47-51"></td><td>18–20</td></tr><tr><td>3XL</td><td data-v="48-52"></td><td data-v="41-45"></td><td data-v="51-55"></td><td>22–24</td></tr></table>
+ <p>Leggings come in two lengths: Regular (26") and Tall (28"). Every bra style has fuller-bust options in every size.</p></section>
+<section id="men"><h2>Men</h2><table data-tbl><tr><th>Size</th><th>Chest</th><th>Waist</th><th>Hip</th></tr>
+ <tr><td>S</td><td data-v="35-37"></td><td data-v="29-31"></td><td data-v="35-37"></td></tr><tr><td>M</td><td data-v="38-40"></td><td data-v="32-34"></td><td data-v="38-40"></td></tr>
+ <tr><td>L</td><td data-v="41-43"></td><td data-v="35-37"></td><td data-v="41-43"></td></tr><tr><td>XL</td><td data-v="44-46"></td><td data-v="38-40"></td><td data-v="44-46"></td></tr>
+ <tr><td>2XL</td><td data-v="47-50"></td><td data-v="41-44"></td><td data-v="47-50"></td></tr><tr><td>3XL</td><td data-v="51-54"></td><td data-v="45-48"></td><td data-v="51-54"></td></tr><tr><td>4XL</td><td data-v="55-58"></td><td data-v="49-52"></td><td data-v="55-58"></td></tr></table></section>
+<section id="promise"><div class="callout"><h3>The Fit Promise</h3><p>If it doesn’t fit, exchange it free within 30 days, even if you’ve tried it on at the gym. No forms, no questions. Still unsure? <a href="fit-finder.html" style="color:var(--camel);border-bottom:1px solid">Take the Fit Finder</a> or message us. Real people reply within a day.</p></div></section>
+<p class="muted">Sample measurements for this preview. Final charts come from Leah’s production samples.</p>
+</div></div>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="assets/js/products.js?v=9"></script>
+<script src="assets/js/layout.js?v=9"></script>
+<script src="assets/js/store.js?v=9"></script>
+<script src="assets/js/main.js?v=9"></script>
+<script>(function(){function draw(u){document.querySelectorAll('[data-v]').forEach(td=>{const [a,b]=td.dataset.v.split('-').map(Number);td.textContent=u==='cm'?Math.round(a*2.54)+'–'+Math.round(b*2.54):a+'–'+b;});}
+draw('in');document.querySelectorAll('.units button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.units button').forEach(x=>x.classList.toggle('on',x===b));draw(b.dataset.u);});})();</script>
+<script src="assets/js/feedback-config.js?v=9"></script>
+<script src="assets/js/feedback.js?v=9"></script>
+</body>
+</html>

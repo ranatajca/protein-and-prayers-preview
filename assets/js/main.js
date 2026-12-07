@@ -5,11 +5,6 @@
   const P = window.PP_PRODUCTS || [];
   const isMobile = () => matchMedia('(max-width:900px)').matches;
 
-  // Toast + bag (preview only)
-  let bag = 0;
-  window.ppToast = (msg) => { const t = $('#toast'); if (!t) return; t.textContent = msg; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), 2600); };
-  window.ppAddToBag = (name) => { bag++; const c = $('#bagc'); if (c) c.textContent = bag; ppToast(name + ' added to bag'); };
-
   // Logo mark on garment
   window.ppMark = (p) => {
     const m = p.mk || { x: 60, y: 18, w: 9 };
@@ -32,6 +27,7 @@
 
   // Header shrink
   ScrollTrigger.create({ start: 80, onUpdate: s => $('#hdr') && $('#hdr').classList.toggle('small', s.scroll() > 80) });
+  window.ppGo = null;
 
   // Generic reveals
   $$('.rv').forEach(el => gsap.to(el, { opacity: 1, y: 0, duration: 1.1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%' } }));
@@ -135,17 +131,18 @@
         .add(set)
         .fromTo('#lu .swap', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: .6, stagger: .06, ease: 'power3.out' });
     };
-    const go = (i) => { if (busy) return; busy = true; active = (i + P.length) % P.length; place(); fill(); setTimeout(() => busy = false, 700); };
+    const go = (i) => { if (busy) return; busy = true; const from = active; active = (i + P.length) % P.length; if (window.ppLiquid) ppLiquid(from, active); place(); fill(); dof(); setTimeout(() => busy = false, 700); };
+    const dof = () => figs.forEach((f, i) => f.classList.toggle('dof', i !== active));
     $('#next').onclick = () => go(active + 1);
     $('#prev').onclick = () => go(active - 1);
     $('#pSizes').addEventListener('click', e => { if (e.target.tagName === 'BUTTON') { size = e.target.textContent; $$('#pSizes button').forEach(b => b.classList.toggle('on', b === e.target)); } });
     $('#pCols').addEventListener('click', e => { if (e.target.tagName === 'BUTTON') { const k = [...e.target.parentNode.children].indexOf(e.target); colour = k; $('#pColName').textContent = P[active].colours[k][0]; $$('#pCols button').forEach(b => b.classList.toggle('on', b === e.target)); } });
-    $('#pAdd').onclick = () => ppAddToBag(P[active].name + ' · ' + size);
+    $('#pAdd').onclick = () => ppBag.add(P[active].id, size, colour);
     addEventListener('keydown', e => { if (e.target.closest('input,textarea')) return; const r = stage.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) { if (e.key === 'ArrowRight') go(active + 1); if (e.key === 'ArrowLeft') go(active - 1); } });
     let sx = null; stage.addEventListener('touchstart', e => sx = e.touches[0].clientX, { passive: true });
     stage.addEventListener('touchend', e => { if (sx == null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) go(active + (dx < 0 ? 1 : -1)); sx = null; });
     addEventListener('resize', () => place(true));
-    place(true); fill(true);
+    place(true); fill(true); figs.forEach((f, i) => f.classList.toggle('dof', i !== active));
     gsap.from(figs, { y: 120, duration: 1.3, stagger: .08, ease: 'power3.out', scrollTrigger: { trigger: '#lu', start: 'top 75%' } });
   }
 })();

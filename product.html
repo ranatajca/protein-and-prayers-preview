@@ -3,114 +3,97 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Product — Protein & Prayers preview</title>
+<title>Product — Protein & Prayers</title>
+<meta name="description" content="Clean, timeless training wear for every body. Strong in body. Calm in spirit.">
 <link rel="icon" href="assets/logo/mark-hunter.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=8">
-<link rel="stylesheet" href="assets/css/feedback.css?v=8">
+<link rel="stylesheet" href="assets/css/style.css?v=9">
+<link rel="stylesheet" href="assets/css/pages.css?v=9">
+<link rel="stylesheet" href="assets/css/feedback.css?v=9">
 </head>
-<body data-page="product">
-<div class="sample-bar">Design preview for Leah<span class="hide-m"> · <b>Sample products &amp; prices</b> · Tap “Leave feedback” to comment on anything</span></div>
-<header class="site" id="hdr">
-  <button class="menu-btn">Menu</button>
-  <nav><a href="index.html#lineup">Women</a><a href="index.html#lineup">Men</a><a href="index.html#story">Our story</a><a href="index.html#club">Community</a></nav>
-  <a class="logo" href="index.html"><img src="assets/logo/horizontal-hunter.png" alt="Protein & Prayers"></a>
-  <div class="tools"><a class="hide-m" href="#">Search</a><a class="hide-m" href="#">Account</a><a href="#">Bag<span class="bag-count" id="bagc">0</span></a></div>
-</header>
-
+<body data-page="product" class="has-cursor">
 <main class="pdp">
-  <div class="gallery">
-    <div class="thumbs" id="thumbs"></div>
-    <div class="main" id="main"></div>
-  </div>
+  <div class="gallery"><div class="thumbs" id="thumbs"></div><div class="main" id="main"></div></div>
   <div class="panel">
-    <div class="crumbs"><a href="index.html">Home</a> / <span id="cGender"></span> / <span id="cName"></span></div>
-    <div class="stars" style="font-size:12px;letter-spacing:.14em;color:var(--hunter-70);margin-bottom:14px"><b style="color:var(--camel);letter-spacing:2px">★★★★★</b> &nbsp;4.9 · sample reviews</div>
+    <div class="crumbs"><a href="index.html">Home</a> / <a id="cGenderL" href="shop.html"><span id="cGender"></span></a> / <span id="cName"></span></div>
+    <a href="#reviews" class="stars" style="display:block;font-size:12px;letter-spacing:.14em;color:var(--hunter-70);margin-bottom:14px"><b style="color:var(--camel);letter-spacing:2px" id="pStars"></b> &nbsp;<span id="pRating"></span></a>
     <h1 id="name"></h1>
-    <div class="price" id="price"></div>
+    <div class="price"><span id="price"></span> <span class="muted" style="font-size:13px">or 4 payments of <span id="price4"></span></span></div>
     <div class="tag" id="line"></div>
     <p class="desc" id="desc"></p>
     <div class="opt"><div class="row"><span class="label">Colour · <span id="colName"></span></span></div><div class="swatches" id="cols"></div></div>
-    <div class="opt"><div class="row"><span class="label">Size (US)</span><span class="guide" id="openGuide">Size guide</span></div><div class="sizes" id="sizes"></div></div>
-    <div class="buy"><button class="btn" id="add">Add to bag</button></div>
+    <div class="opt"><div class="row"><span class="label">Size (US)</span><a class="guide" href="fit-finder.html">Not sure? Fit Finder →</a></div><div class="sizes" id="sizes"></div></div>
+    <div class="buy"><button class="btn" id="add" data-cursor="Add">Add to bag · <span id="addPrice"></span></button></div>
     <div class="fitnote"><i></i><span id="fit"></span></div>
-    <div class="promise"><div>Free returns<br>30 days</div><div>Shot on<br>real people</div><div>Still soft at<br>month six</div></div>
+    <div class="delivery">📦 Order today, arrives <b id="eta"></b> · Free shipping over $100</div>
+    <div class="why"><p>“I made this because I was tired of clothes that looked nothing like the photos and never fit. This one does.”</p><span>Leah · Founder</span></div>
+    <div class="promise"><div>The Fit Promise<br>free exchanges</div><div>Shot on<br>real people</div><div>Still soft at<br>month six</div></div>
     <div class="acc">
       <details open><summary>Fit &amp; feel</summary><div id="fitFeel"></div></details>
-      <details><summary>Fabric &amp; care</summary><div>Sample copy: midweight, breathable knit with a brushed inside. Machine wash cold, hang dry. No fabric softener, so it stays soft for longer.</div></details>
-      <details><summary>Shipping &amp; returns</summary><div>Sample copy: free shipping over $100. Free 30-day returns and exchanges. Not sure on size? Let's find the right fit for you: hello@proteinandprayers.com</div></details>
-      <details><summary>Not sure on fit? Tell us.</summary><div>Real people answer every message. Send your height and usual size, and we'll tell you honestly what to order.</div></details>
+      <details><summary>Fabric &amp; care</summary><div>Midweight, breathable knit with a brushed inside (sample copy). Machine wash cold, hang dry, no fabric softener, so it stays soft for longer.</div></details>
+      <details><summary>Shipping &amp; returns</summary><div>Free shipping over $100. Free exchanges for 30 days with the Fit Promise. <a href="shipping-returns.html" style="border-bottom:1px solid">Details</a></div></details>
+      <details><summary>Not sure on fit? Ask a real person.</summary><div>Send your height and usual size. We reply within a day and tell you honestly what to order. <a href="contact.html" style="border-bottom:1px solid">Message us</a></div></details>
     </div>
   </div>
 </main>
-
-<section class="related"><h2>Complete the set.</h2><div class="grid" id="related"></div></section>
-
-<footer class="site">
-  <div class="cols">
-    <div><img src="assets/logo/stacked-cream.png" alt="Protein & Prayers"><p style="opacity:.7;line-height:1.7;max-width:34ch;font-size:14px">Training wear for every body. Built for the lift. Made for calm.</p></div>
-    <div><h4>Shop</h4><ul><li>Women</li><li>Men</li><li>Essentials</li><li>Gift card</li></ul></div>
-    <div><h4>Help</h4><ul><li>Size guide</li><li>Shipping</li><li>Returns</li><li>Contact</li></ul></div>
-    <div><h4>Brand</h4><ul><li>Our story</li><li>Community</li><li>Instagram</li><li>hello@proteinandprayers.com</li></ul></div>
-  </div>
-  <div class="base"><span>© 2026 Protein &amp; Prayers</span><span>Design preview · not a live store</span></div>
-</footer>
-
-<div class="scrim" id="scrim"></div>
-<aside class="drawer" id="guide">
-  <button class="x" id="closeGuide">×</button>
-  <span class="label">Size guide · sample</span>
-  <h3>Let's find the right fit for you.</h3>
-  <p style="line-height:1.7;color:var(--hunter-70)">Measure over light clothing. Between sizes? Size up for a relaxed fit, or down for a closer one.</p>
-  <table><tr><th>Size</th><th>Bust / chest (in)</th><th>Waist (in)</th><th>Hip (in)</th></tr>
-  <tr><td>XS</td><td>31–33</td><td>24–26</td><td>34–36</td></tr><tr><td>S</td><td>33–35</td><td>26–28</td><td>36–38</td></tr>
-  <tr><td>M</td><td>35–38</td><td>28–31</td><td>38–41</td></tr><tr><td>L</td><td>38–41</td><td>31–34</td><td>41–44</td></tr>
-  <tr><td>XL</td><td>41–44</td><td>34–37</td><td>44–47</td></tr><tr><td>2XL</td><td>44–48</td><td>37–41</td><td>47–51</td></tr><tr><td>3XL</td><td>48–52</td><td>41–45</td><td>51–55</td></tr></table>
-</aside>
-<div class="toast" id="toast"></div>
-
+<section class="set"><div><span class="label" style="color:var(--oxblood)">Complete the set</span><h2 data-split style="margin-top:14px">Better<br>together.</h2>
+  <p class="muted" style="margin-top:18px;max-width:40ch;line-height:1.7">Pick any three styles and save 15%. The saving applies automatically in your bag.</p>
+  <div class="price"><s id="setWas"></s><b id="setNow"></b><em>Save 15%</em></div><button class="btn" id="addSet" data-cursor="Add">Add the set to bag</button></div>
+  <div class="items" id="setItems"></div></section>
+<section class="reviews" id="reviews"><div class="rv-head"><h2 data-split>Real people.<br>Real reviews.</h2>
+  <div class="score"><div><div class="big" id="rBig"></div><div class="stars">★★★★★</div><div class="muted" id="rCount"></div></div>
+  <div class="fitbar"><span class="label" style="font-size:10px">How it fits</span><div class="track" style="margin-top:14px"><i style="left:50%"></i></div><div class="lbls"><span>Runs small</span><span>True to size</span><span>Runs big</span></div></div></div></div>
+  <div class="rv-grid" id="pRv"></div></section>
+<div class="sec-t" style="padding-top:12vh"><h2 data-split>Worn by the community</h2><span class="label">#ProteinAndPrayers</span></div>
+<section class="ugc"><figure><img data-ripple src="assets/img/squat-rack.jpg" alt=""><figcaption>@sample</figcaption></figure><figure><img data-ripple src="assets/img/bench-pair.jpg" alt=""><figcaption>@sample</figcaption></figure><figure><img data-ripple src="assets/img/stretch.jpg" alt=""><figcaption>@sample</figcaption></figure><figure><img data-ripple src="assets/img/deadlift.jpg" alt=""><figcaption>@sample</figcaption></figure><figure><img data-ripple src="assets/img/squat-close.jpg" alt=""><figcaption>@sample</figcaption></figure></section>
+<section class="related" style="padding-top:0"><h2 data-split>You might also love</h2><div class="grid4" id="related" style="padding:0"></div></section>
+<div class="sticky-buy" id="sticky"><div class="n"><img id="sImg" alt=""><div><b id="sName"></b><div class="muted" id="sMeta"></div></div></div><button class="btn" id="sAdd">Add to bag</button></div>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="assets/js/products.js?v=8"></script>
-<script src="assets/js/main.js?v=8"></script>
+<script src="assets/js/products.js?v=9"></script>
+<script src="assets/js/layout.js?v=9"></script>
+<script src="assets/js/store.js?v=9"></script>
+<script src="assets/js/main.js?v=9"></script>
 <script>
 (function(){
-  const P = window.PP_PRODUCTS, id = new URLSearchParams(location.search).get('p') || P[0].id;
-  const p = P.find(x => x.id === id) || P[0];
-  const $ = s => document.querySelector(s);
-  document.title = p.name + ' — Protein & Prayers preview';
-  $('#cGender').textContent = p.gender; $('#cName').textContent = p.name;
-  $('#name').textContent = p.name; $('#price').textContent = '$' + p.price;
-  $('#line').textContent = p.line; $('#desc').textContent = p.desc; $('#fit').textContent = p.fit;
-  $('#fitFeel').textContent = p.fit + ' ' + p.desc;
-  $('#main').innerHTML = `<div class="fig"><img class="model" src="${p.img}" alt="${p.name} on a model">${ppMark(p)}</div>`;
-  const life = ['squat-window','bar-back','lunge'];
-  const g = document.querySelector('.gallery');
-  life.forEach(l => { const d = document.createElement('div'); d.className = 'life'; d.innerHTML = `<img src="assets/img/${l}.jpg" alt="">`; g.appendChild(d); });
-  $('#thumbs').innerHTML = `<button class="on" data-k="-1"><img src="${p.img}" style="object-fit:contain;background:#F0E9DD" alt=""></button>` + life.map((l,k)=>`<button data-k="${k}"><img src="assets/img/${l}.jpg" alt=""></button>`).join('');
-  $('#thumbs').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; const k = +b.dataset.k;
-    document.querySelectorAll('#thumbs button').forEach(x=>x.classList.toggle('on',x===b));
-    document.querySelectorAll('.gallery .life').forEach((x,i)=>x.classList.toggle('on',i===k)); });
-  let size='M';
-  $('#sizes').innerHTML = ['XS','S','M','L','XL','2XL','3XL'].map(s=>`<button class="${s===size?'on':''}">${s}</button>`).join('');
-  $('#sizes').onclick = e => { if(e.target.tagName!=='BUTTON')return; size=e.target.textContent; document.querySelectorAll('#sizes button').forEach(b=>b.classList.toggle('on',b===e.target)); };
-  $('#colName').textContent = p.colours[0][0];
-  $('#cols').innerHTML = p.colours.map((c,k)=>`<button class="${k?'':'on'}" title="${c[0]}" style="background:${c[1]}"></button>`).join('');
-  $('#cols').onclick = e => { if(e.target.tagName!=='BUTTON')return; const k=[...e.target.parentNode.children].indexOf(e.target); $('#colName').textContent=p.colours[k][0]; document.querySelectorAll('#cols button').forEach(b=>b.classList.toggle('on',b===e.target)); };
-  $('#add').onclick = () => ppAddToBag(p.name + ' · ' + size);
-  const open = v => { $('#guide').classList.toggle('open', v); $('#scrim').classList.toggle('on', v); };
-  $('#openGuide').onclick = () => open(true); $('#closeGuide').onclick = () => open(false); $('#scrim').onclick = () => open(false);
-  $('#related').innerHTML = P.filter(x=>x.id!==p.id).slice(0,4).map(x=>`<a class="pcard" href="product.html?p=${x.id}"><div class="im"><img src="${x.img}" alt="${x.name}"></div><div class="meta"><b>${x.name}</b><span>$${x.price}</span></div></a>`).join('');
-  if (window.gsap) {
-    gsap.from('.pdp .gallery .fig', { y: 60, opacity: 0, duration: 1.2, ease: 'power3.out' });
-    gsap.from('.pdp .panel > *', { y: 24, opacity: 0, duration: .9, stagger: .05, ease: 'power3.out', delay: .15 });
-    gsap.from('.pcard', { y: 50, opacity: 0, duration: 1, stagger: .08, scrollTrigger: { trigger: '.related', start: 'top 80%' } });
-  }
+  const P=PP_PRODUCTS, id=new URLSearchParams(location.search).get('p')||P[0].id, p=P.find(x=>x.id===id)||P[0];
+  const $=s=>document.querySelector(s);
+  document.title=p.name+' — Protein & Prayers';
+  $('#cGender').textContent=p.gender; $('#cGenderL').href='shop.html?c='+p.gender.toLowerCase(); $('#cName').textContent=p.name;
+  $('#name').textContent=p.name; $('#price').textContent='$'+p.price; $('#price4').textContent=ppMoney(p.price/4); $('#addPrice').textContent='$'+p.price;
+  $('#pStars').textContent=ppStars(p.r); $('#pRating').textContent=p.r+' · '+p.n+' reviews';
+  $('#line').textContent=p.line; $('#desc').textContent=p.desc; $('#fit').textContent=p.fit; $('#fitFeel').textContent=p.fit+' '+p.desc;
+  const d=new Date(); let n=0; while(n<4){d.setDate(d.getDate()+1); if(d.getDay()%6) n++;} $('#eta').textContent=d.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
+  $('#main').innerHTML=`<div class="fig"><img class="model" src="${p.img}" alt="${p.name} on a model">${ppMark(p)}</div>`;
+  const life=[p.life.split('/').pop().replace('.jpg',''),'squat-window','bar-back'];
+  const g=document.querySelector('.gallery');
+  life.forEach(l=>{const d=document.createElement('div');d.className='life';d.innerHTML=`<img src="assets/img/${l}.jpg" alt="">`;g.appendChild(d);});
+  $('#thumbs').innerHTML=`<button class="on" data-k="-1"><img src="${p.img}" style="object-fit:contain;background:#F0E9DD" alt=""></button>`+life.map((l,k)=>`<button data-k="${k}"><img src="assets/img/${l}.jpg" alt=""></button>`).join('');
+  $('#thumbs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=+b.dataset.k;document.querySelectorAll('#thumbs button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.gallery .life').forEach((x,i)=>x.classList.toggle('on',i===k));});
+  let size='M',col=0;
+  $('#sizes').innerHTML=['XS','S','M','L','XL','2XL','3XL'].map(s=>`<button class="${s===size?'on':''}">${s}</button>`).join('');
+  $('#sizes').onclick=e=>{if(e.target.tagName!=='BUTTON')return;size=e.target.textContent;document.querySelectorAll('#sizes button').forEach(b=>b.classList.toggle('on',b===e.target));sMeta();};
+  $('#colName').textContent=p.colours[0][0];
+  $('#cols').innerHTML=p.colours.map((c,k)=>`<button class="${k?'':'on'}" title="${c[0]}" style="background:${c[1]}"></button>`).join('');
+  $('#cols').onclick=e=>{if(e.target.tagName!=='BUTTON')return;col=[...e.target.parentNode.children].indexOf(e.target);$('#colName').textContent=p.colours[col][0];document.querySelectorAll('#cols button').forEach(b=>b.classList.toggle('on',b===e.target));sMeta();};
+  const add=()=>ppBag.add(p.id,size,col); $('#add').onclick=add; $('#sAdd').onclick=add;
+  $('#sImg').src=p.img; $('#sName').textContent=p.name; function sMeta(){$('#sMeta').textContent=p.colours[col][0]+' · '+size+' · $'+p.price;} sMeta();
+  addEventListener('scroll',()=>{const r=$('#add').getBoundingClientRect();$('#sticky').classList.toggle('on',r.bottom<0);},{passive:true});
+  // complete the set
+  const others=P.filter(x=>x.id!==p.id&&x.gender===p.gender).concat(P.filter(x=>x.id!==p.id&&x.gender!==p.gender)).slice(0,2); const set=[p,...others];
+  const was=set.reduce((s,x)=>s+x.price,0); $('#setWas').textContent='$'+was; $('#setNow').textContent=ppMoney(was*.85);
+  $('#setItems').innerHTML=set.map(x=>`<a class="it" href="product.html?p=${x.id}"><span>${x.name}</span><img src="${x.img}" alt=""></a>`).join('');
+  $('#addSet').onclick=()=>{set.forEach((x,i)=>ppBag.add(x.id,size,0,1,i===set.length-1));};
+  // reviews
+  $('#rBig').textContent=p.r; $('#rCount').textContent=p.n+' sample reviews';
+  const mine=PP_REVIEWS.filter(r=>r.s.startsWith(p.name)); $('#pRv').innerHTML=ppReviewCards(mine.concat(PP_REVIEWS.filter(r=>!mine.includes(r))).slice(0,3));
+  $('#related').innerHTML=P.filter(x=>x.id!==p.id).slice(0,4).map(ppCard).join('');
+  if(window.gsap){gsap.from('.pdp .gallery .fig',{y:60,opacity:0,duration:1.2,ease:'power3.out'});gsap.from('.pdp .panel > *',{y:24,opacity:0,duration:.9,stagger:.04,ease:'power3.out',delay:.15});}
 })();
 </script>
-<script src="assets/js/feedback-config.js?v=8"></script>
-<script src="assets/js/feedback.js?v=8"></script>
+<script src="assets/js/feedback-config.js?v=9"></script>
+<script src="assets/js/feedback.js?v=9"></script>
 </body>
 </html>

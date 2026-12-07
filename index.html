@@ -3,39 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Protein & Prayers — Store Preview</title>
+<title>Store preview — Protein & Prayers</title>
 <meta name="description" content="Clean, timeless training wear for every body. Strong in body. Calm in spirit.">
 <link rel="icon" href="assets/logo/mark-hunter.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=8">
-<link rel="stylesheet" href="assets/css/feedback.css?v=8">
+<link rel="stylesheet" href="assets/css/style.css?v=9">
+<link rel="stylesheet" href="assets/css/pages.css?v=9">
+<link rel="stylesheet" href="assets/css/feedback.css?v=9">
 </head>
-<body data-page="home">
+<body data-page="home" class="has-cursor">
 
-<div class="sample-bar">Design preview for Leah<span class="hide-m"> · <b>Sample products &amp; prices</b> · Tap “Leave feedback” to comment on anything</span></div>
-
-<header class="site" id="hdr">
-  <button class="menu-btn">Menu</button>
-  <nav><a href="#lineup">Women</a><a href="#lineup">Men</a><a href="#story">Our story</a><a href="#club">Community</a></nav>
-  <a class="logo" href="index.html" aria-label="Protein & Prayers home"><img src="assets/logo/horizontal-hunter.png" alt="Protein & Prayers"></a>
-  <div class="tools"><a class="hide-m" href="#">Search</a><a class="hide-m" href="#">Account</a><a href="#">Bag<span class="bag-count" id="bagc">0</span></a></div>
-</header>
 
 <!-- 1. HERO -->
 <section class="hero" id="hero">
   <div class="stick grain">
     <div class="layer sky" data-speed="0.25"></div>
-    <div class="layer people"></div>
+    <div class="layer people"></div><div class="layer ppl" id="heroPpl"></div><div class="mist"></div>
     <div class="shade"></div>
-    <svg class="mark" viewBox="0 0 120 98" aria-hidden="true">
+    <canvas id="mark3d"></canvas><svg class="mark" viewBox="0 0 120 98" aria-hidden="true">
       <path d="M2 96 L30 44 L44 70"/><path d="M36 96 L80 4 L118 96"/><path d="M0 97 H120" style="stroke-width:.6;opacity:.5"/>
     </svg>
     <div class="copy">
       <span class="label" style="color:var(--camel)">Training wear for every body</span>
       <h1 style="margin-top:22px"><span class="line"><span>Strong in body.</span></span><span class="line"><span>Calm in spirit.</span></span></h1>
       <p class="sub">Clean, timeless pieces built for squats, lunges and heavy days. Soft enough to wear all day after.</p>
-      <a class="btn" href="#lineup">Shop the collection <span>→</span></a>
+      <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="#lineup" data-cursor="Shop">Shop the collection <span>→</span></a><a class="btn ghost" href="fit-finder.html">Find my fit</a></div>
     </div>
     <div class="second"><p>You don't have to look a certain way to belong here.</p></div>
     <div class="scroll-cue"><span class="label" style="font-size:9px">Scroll</span><i></i></div>
@@ -51,8 +44,8 @@
   <div class="lu" id="lu">
     <div class="stage" id="stage">
       <div class="floor"></div>
-      <button class="nav prev" id="prev"><span>← PREV</span></button>
-      <button class="nav next" id="next"><span>NEXT →</span></button>
+      <canvas class="liquid" id="liquid"></canvas><div class="reflect"></div><button class="nav prev" id="prev" data-cursor="Prev"><span>← PREV</span></button>
+      <button class="nav next" id="next" data-cursor="Next"><span>NEXT →</span></button>
       <div class="count" id="count">01 / 08</div>
     </div>
     <div class="info">
@@ -71,6 +64,7 @@
   </div>
 </section>
 
+<section class="marquee"><div class="mt"><span>Strong in body</span><span>Calm in spirit</span><span>Strong in body</span><span>Calm in spirit</span><span>Strong in body</span><span>Calm in spirit</span></div></section>
 <!-- 2. MEANING -->
 <section class="meaning" id="meaning">
   <div class="word w1" data-x="-12">Protein</div>
@@ -119,22 +113,26 @@
     <p class="rv">Every photo is shot on real people, at real sizes, in real gyms. Nobody is retouched to sell you a body. You'll see exactly what arrives at your door.</p>
   </div>
   <div class="gal">
-    <figure class="g1"><img data-par="-8" src="assets/img/squat-close.jpg" alt=""><figcaption>Saturday club</figcaption></figure>
-    <figure class="g2"><img data-par="-6" src="assets/img/hero-gym.jpg" alt=""><figcaption>Training together</figcaption></figure>
-    <figure class="g3"><img data-par="-12" src="assets/img/lunge-db.jpg" alt=""><figcaption>Heavy day</figcaption></figure>
-    <figure class="g4"><img data-par="-7" src="assets/img/bench-pair.jpg" alt=""><figcaption>Between sets</figcaption></figure>
-    <figure class="g5"><img data-par="-14" src="assets/img/deadlift.jpg" alt=""><figcaption>Deadlift basics</figcaption></figure>
+    <figure class="g1"><img data-ripple data-par="-8" src="assets/img/squat-close.jpg" alt=""><figcaption>Saturday club</figcaption></figure>
+    <figure class="g2"><img data-ripple data-par="-6" src="assets/img/hero-gym.jpg" alt=""><figcaption>Training together</figcaption></figure>
+    <figure class="g3"><img data-ripple data-par="-12" src="assets/img/lunge-db.jpg" alt=""><figcaption>Heavy day</figcaption></figure>
+    <figure class="g4"><img data-ripple data-par="-7" src="assets/img/bench-pair.jpg" alt=""><figcaption>Between sets</figcaption></figure>
+    <figure class="g5"><img data-ripple data-par="-14" src="assets/img/deadlift.jpg" alt=""><figcaption>Deadlift basics</figcaption></figure>
     <div class="badge">Shot on<br>real people<br>· no filters ·</div>
   </div>
 </section>
 
+<section class="reviews"><div class="rv-head"><h2 data-split>Don’t take<br>our word for it.</h2>
+  <div class="score"><div><div class="big">4.9</div><div class="stars">★★★★★</div><div class="muted">1,276 sample reviews</div></div>
+  <div class="fitbar"><span class="label" style="font-size:10px">How it fits</span><div class="track" style="margin-top:14px"><i style="left:52%"></i></div><div class="lbls"><span>Runs small</span><span>True to size</span><span>Runs big</span></div></div></div></div>
+  <div class="rv-grid" id="homeRv"></div><div style="text-align:center;margin-top:6vh"><a class="btn" href="shop.html">Shop the collection</a></div></section>
 <!-- 7. SHOP BY -->
 <section class="shopby">
   <div class="ttl"><h2 class="rv">Train your way.</h2><a class="label" href="#lineup" style="border-bottom:1px solid;padding-bottom:3px">Shop all</a></div>
   <div class="row">
-    <a href="product.html?p=everyday-legging" class="rv"><img src="assets/img/squat-rack.jpg" alt=""><div class="t"><h3>Women</h3><span class="label">Shop →</span></div></a>
-    <a href="product.html?p=summit-tee" class="rv"><img src="assets/img/lunge-db.jpg" alt=""><div class="t"><h3>Men</h3><span class="label">Shop →</span></div></a>
-    <a href="product.html?p=summit-hoodie" class="rv"><img src="assets/img/group.jpg" alt=""><div class="t"><h3>Everyday</h3><span class="label">Shop →</span></div></a>
+    <a href="shop.html?c=women" class="rv" data-cursor="Shop"><img src="assets/img/squat-rack.jpg" alt=""><div class="t"><h3>Women</h3><span class="label">Shop →</span></div></a>
+    <a href="shop.html?c=men" class="rv" data-cursor="Shop"><img src="assets/img/lunge-db.jpg" alt=""><div class="t"><h3>Men</h3><span class="label">Shop →</span></div></a>
+    <a href="shop.html" class="rv" data-cursor="Shop"><img src="assets/img/group.jpg" alt=""><div class="t"><h3>Everyday</h3><span class="label">Shop →</span></div></a>
   </div>
 </section>
 
@@ -158,24 +156,20 @@
   <form onsubmit="event.preventDefault();ppToast('Welcome in. Your first step is here.')"><input type="email" placeholder="Your email" required><button>Join</button></form>
 </section>
 
-<footer class="site">
-  <div class="cols">
-    <div><img src="assets/logo/stacked-cream.png" alt="Protein & Prayers"><p style="opacity:.7;line-height:1.7;max-width:34ch;font-size:14px">Training wear for every body. Built for the lift. Made for calm.</p></div>
-    <div><h4>Shop</h4><ul><li>Women</li><li>Men</li><li>Essentials</li><li>Gift card</li></ul></div>
-    <div><h4>Help</h4><ul><li>Size guide</li><li>Shipping</li><li>Returns</li><li>Contact</li></ul></div>
-    <div><h4>Brand</h4><ul><li>Our story</li><li>Community</li><li>Instagram</li><li>hello@proteinandprayers.com</li></ul></div>
-  </div>
-  <div class="base"><span>© 2026 Protein &amp; Prayers</span><span>Design preview · not a live store</span></div>
-</footer>
 
-<div class="toast" id="toast"></div>
+
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="assets/js/products.js?v=8"></script>
-<script src="assets/js/main.js?v=8"></script>
-<script src="assets/js/feedback-config.js?v=8"></script>
-<script src="assets/js/feedback.js?v=8"></script>
+<script src="assets/js/products.js?v=9"></script>
+<script src="assets/js/layout.js?v=9"></script>
+<script src="assets/js/store.js?v=9"></script>
+<script src="assets/js/main.js?v=9"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+<script src="assets/js/fx.js?v=9"></script>
+<script>homeRv.innerHTML=ppReviewCards(PP_REVIEWS.slice(0,3));</script>
+<script src="assets/js/feedback-config.js?v=9"></script>
+<script src="assets/js/feedback.js?v=9"></script>
 </body>
 </html>
