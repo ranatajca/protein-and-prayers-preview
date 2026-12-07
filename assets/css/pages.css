@@ -223,8 +223,9 @@ footer.site a:hover{color:var(--camel)}
 .marquee{overflow:hidden;white-space:nowrap;padding:5vh 0;border-top:1px solid var(--hunter-15);border-bottom:1px solid var(--hunter-15)}
 .marquee .mt{display:inline-flex;gap:5vw;font:500 clamp(60px,9vw,150px)/1 var(--serif);will-change:transform}
 .marquee .mt span:nth-child(even){color:var(--camel);font-style:italic}
-#mark3d{position:absolute;right:3vw;top:50%;transform:translateY(-50%);width:min(44vw,640px);height:min(44vw,640px);z-index:2}
-.hero .layer.ppl{background-size:cover;z-index:1}
+#mark3d{position:absolute;right:1vw;top:44%;transform:translateY(-50%);width:min(40vw,600px);height:min(40vw,600px);z-index:1}
+.hero .sky{z-index:0}.hero .layer.ppl{z-index:2}.hero .shade{z-index:3!important}.hero .mist{z-index:3}.hero .copy{z-index:5!important}.hero .second{z-index:6!important}.hero .scroll-cue{z-index:6!important}
+.hero .layer.ppl{background-size:cover}
 .hero .mist{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 30% 80%,rgba(244,239,230,.25),transparent 60%);mix-blend-mode:screen}
 .lu .fig.dof{filter:blur(2px) saturate(.9)}
 .lu .reflect{position:absolute;left:0;right:0;bottom:0;height:6%;background:linear-gradient(rgba(22,36,23,.06),transparent);pointer-events:none}
