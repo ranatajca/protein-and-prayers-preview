@@ -290,3 +290,4 @@ footer.site .base{display:flex;justify-content:space-between;margin-top:12vh;pad
   .related .grid{grid-template-columns:1fr 1fr}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:900px){.sample-bar .hide-m{display:none}}
