@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="https://zevrvzqgkxzqacvjuucy.supabase.co/storage/v1/object/public/pp-assets/hero2/hero.webp">
-<link rel="stylesheet" href="assets/css/store.css?v=16">
-<link rel="stylesheet" href="assets/css/feedback.css?v=16">
+<link rel="stylesheet" href="assets/css/store.css?v=17">
+<link rel="stylesheet" href="assets/css/feedback.css?v=17">
 </head>
 <body data-page="checkout" data-noheader data-nofooter>
 
@@ -27,8 +27,8 @@
   <div class="r"><div id="coLines"></div><div class="tots" id="coTots"></div></div>
 </section>
 
-<script src="assets/js/products.js?v=16"></script>
-<script src="assets/js/pp.js?v=16"></script>
+<script src="assets/js/products.js?v=17"></script>
+<script src="assets/js/pp.js?v=17"></script>
 <script>
 
 const {P,$,money}=PP;let b=ppBag.items();if(!b.length)b=[{id:'everyday-legging',size:'M',colour:0,qty:1},{id:'summit-tee',size:'L',colour:0,qty:1}];
@@ -38,7 +38,7 @@ $('#shipopt').innerHTML=`<label><span><input type="radio" name="s" checked> Stan
 $('#coTots').innerHTML=`<div class="row"><span>Subtotal</span><span>${money(sub)}</span></div><div class="row"><span>Shipping</span><span>${ship?money(ship):'Free'}</span></div><div class="row tot"><span>Total</span><span>${money(sub+ship)}</span></div>`;
 
 </script>
-<script src="assets/js/feedback-config.js?v=16"></script>
-<script src="assets/js/feedback.js?v=16"></script>
+<script src="assets/js/feedback-config.js?v=17"></script>
+<script src="assets/js/feedback.js?v=17"></script>
 </body>
 </html>

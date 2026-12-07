@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="https://zevrvzqgkxzqacvjuucy.supabase.co/storage/v1/object/public/pp-assets/hero2/hero.webp">
-<link rel="stylesheet" href="assets/css/store.css?v=16">
-<link rel="stylesheet" href="assets/css/feedback.css?v=16">
+<link rel="stylesheet" href="assets/css/store.css?v=17">
+<link rel="stylesheet" href="assets/css/feedback.css?v=17">
 </head>
 <body data-page="shop">
 
@@ -19,12 +19,12 @@
 <select id="sort" aria-label="Sort"><option value="feat">Featured</option><option value="best">Best selling</option><option value="lo">Price, low to high</option><option value="hi">Price, high to low</option></select></div></div>
 <div class="grid4" id="grid"></div>
 
-<script src="assets/js/products.js?v=16"></script>
-<script src="assets/js/pp.js?v=16"></script>
+<script src="assets/js/products.js?v=17"></script>
+<script src="assets/js/pp.js?v=17"></script>
 <script>
 
 const {P,$}=PP;const q=new URLSearchParams(location.search);const c=(q.get('c')||'all').toLowerCase();let cat=q.get('cat')||'All';
-const map={women:['Women',PP_IMG.women,'40%'],men:['Men',PP_IMG.men,'30%'],new:['New In',PP_IMG.hero,'50%'],all:['Shop all',PP_IMG.hero,'50%']};
+const map={women:['Women',PP_IMG.women,'26%'],men:['Men',PP_IMG.men,'22%'],new:['New In',PP_IMG.hero,'50%'],all:['Shop all',PP_IMG.hero,'50%']};
 const m=map[c]||map.all;$('#cbH').textContent=m[0];$('#cbImg').src=m[1];$('#cbImg').style.objectPosition='50% '+m[2];document.title=m[0]+' · Protein & Prayers';
 const cats=['All','Tops','Bottoms','Layers','Sets'];
 function draw(){
@@ -37,7 +37,7 @@ function draw(){
 $('#chips').onclick=e=>{const b=e.target.closest('[data-c]');if(b){cat=b.dataset.c;draw();}};$('#sort').onchange=draw;draw();
 
 </script>
-<script src="assets/js/feedback-config.js?v=16"></script>
-<script src="assets/js/feedback.js?v=16"></script>
+<script src="assets/js/feedback-config.js?v=17"></script>
+<script src="assets/js/feedback.js?v=17"></script>
 </body>
 </html>
