@@ -275,7 +275,7 @@ img{display:block;max-width:100%}a{color:inherit;text-decoration:none}button{fon
 .ch .tx{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;padding:0 5vw 9vh}
 .ch h1{font-size:clamp(70px,10vw,180px)}
 .ch .tx p{margin-top:16px;color:var(--mute);max-width:40ch}
-.ch .im{position:relative;margin:24px 5vw 0 0;clip-path:var(--mtn);overflow:hidden}
+.ch .im{position:relative;margin:0 5vw 0 0;clip-path:var(--mtn);overflow:hidden}
 .ch .im img{position:absolute;left:0;top:-10%;width:100%;height:120%;object-fit:cover}
 .ch .ghost{position:absolute;left:-1vw;top:96px;font-size:24vw;color:transparent;-webkit-text-stroke:1px rgba(22,36,23,.1);white-space:nowrap;pointer-events:none}
 .tb{position:sticky;top:94px;z-index:30;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 5vw;background:var(--cream);border-bottom:1px solid var(--line)}
@@ -524,7 +524,7 @@ const reveal=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.
 if(['women','men','new-in'].includes(route)){
   document.body.classList.add('coll-view');$('#pre').classList.add('gone');
   const V={women:{t:'Women',im:'squat-window',ip:'50% 50%',f:p=>p.g==='W',line:'Leggings, shorts, bras and sets for every body. Sizes XS–3XL.',band:'bar-back',bt:'Build your set',bs:'Any 3 styles · save 15%',other:['men','Men','hoodie-ball']},
-           men:{t:'Men',im:'hoodie-ball',ip:'50% 40%',f:p=>p.g==='M',line:'Tees, tanks, joggers and layers cut with room to lift. Sizes S–4XL.',band:'deadlift',bt:'Heavy days',bs:'Built for them',other:['women','Women','squat-rack']},
+           men:{t:'Men',im:'hoodie-ball',ip:'50% 12%',f:p=>p.g==='M',line:'Tees, tanks, joggers and layers cut with room to lift. Sizes S–4XL.',band:'deadlift',bt:'Heavy days',bs:'Built for them',other:['women','Women','squat-rack']},
            'new-in':{t:'New In',im:'pp-back',ip:'58% 50%',f:p=>p.isNew,line:'Just dropped. Seamless sage, new crops and tanks.',band:'group',bt:'The new season',bs:'Just dropped',other:['women','Women','squat-rack']}}[route];
   const cats=['All',...new Set(P.filter(V.f).map(p=>p.c))];
   $('#coll').innerHTML=`<section class="ch"><div class="ghost serif">${V.t}</div><div class="tx"><span class="lbl" style="color:var(--mute)">${P.filter(V.f).length} styles</span><h1 class="serif">${V.t}</h1><p>${V.line}</p></div><div class="im"><img src="img/${V.im}.jpg" style="object-position:${V.ip}" alt="" data-py="8"></div></section>
