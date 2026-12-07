@@ -36,7 +36,7 @@ header.site .tools{display:flex;justify-content:flex-end;gap:24px;align-items:ce
 .menu-btn{display:none}
 
 /* HERO */
-.hero{position:relative;height:200vh}
+.hero{position:relative;height:150vh}
 .hero .stick{position:sticky;top:0;height:100vh;overflow:hidden;background:var(--hunter)}
 .hero .layer{position:absolute;inset:-6%;background-size:cover;background-position:center;will-change:transform}
 .hero .sky{background-image:url(../img/summit-valley.jpg);filter:saturate(.8)}
@@ -44,7 +44,7 @@ header.site .tools{display:flex;justify-content:flex-end;gap:24px;align-items:ce
 .hero .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(22,36,23,.82) 0%,rgba(22,36,23,.35) 55%,rgba(22,36,23,.05) 100%)}
 .hero .copy{position:absolute;left:7vw;bottom:13vh;color:var(--cream);max-width:1000px;z-index:3}
 .hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(52px,8.2vw,132px);line-height:.92;letter-spacing:-.01em}
-.hero h1 .line{display:block;overflow:hidden}
+.hero h1 .line{display:block;overflow:hidden;padding-bottom:.16em;margin-bottom:-.16em}
 .hero h1 .line span{display:inline-block;transform:translateY(105%)}
 .hero .sub{margin:28px 0 36px;font-size:17px;line-height:1.6;max-width:430px;opacity:.88}
 .hero .mark{position:absolute;right:7vw;top:50%;width:min(30vw,420px);transform:translateY(-50%);opacity:.9;z-index:2}
@@ -82,7 +82,7 @@ header.site .tools{display:flex;justify-content:flex-end;gap:24px;align-items:ce
 .story .sign{font-family:var(--serif);font-style:italic;font-size:22px;margin-top:20px;color:var(--camel)}
 
 /* LINE-UP (from Rana's video) */
-.lineup{position:relative;background:var(--cream);padding:14vh 0 10vh}
+.lineup{position:relative;background:var(--cream);padding:8vh 0 10vh}
 .lineup .head{display:flex;justify-content:space-between;align-items:end;padding:0 5vw 5vh}
 .lineup .head h2{font-family:var(--serif);font-weight:500;font-size:clamp(40px,5vw,80px);line-height:.95}
 .lineup .head p{max-width:330px;line-height:1.7;color:var(--hunter-70);font-size:15px}
