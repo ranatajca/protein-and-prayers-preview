@@ -1,13 +1,13 @@
 /* Click-to-comment feedback layer */
 .fb-dock{position:fixed;right:22px;bottom:22px;z-index:9000;display:flex;gap:8px;align-items:center;font-family:"Archivo",system-ui,sans-serif}
-.fb-btn{display:flex;align-items:center;gap:10px;background:#370101;color:#F4EFE6;padding:14px 20px;border-radius:40px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;box-shadow:0 12px 30px rgba(22,36,23,.25);border:0;cursor:pointer;transition:transform .2s,background .2s}
+.fb-btn{display:flex;align-items:center;gap:10px;background:#370101;color:#F4EFE6;padding:14px 20px;border-radius:40px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;box-shadow:0 12px 30px rgba(22,36,23,.25);border:1px solid rgba(244,239,230,.55);cursor:pointer;transition:transform .2s,background .2s}
 .fb-btn:hover{transform:translateY(-2px)}
 .fb-btn.alt{background:#F4EFE6;color:#162417;border:1px solid rgba(22,36,23,.2)}
 .fb-btn .dot{width:8px;height:8px;border-radius:50%;background:#B8946A}
 .fb-on .fb-btn.main{background:#B8946A;color:#162417}
 .fb-count{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#162417;color:#F4EFE6;font-size:10px;letter-spacing:0}
-.fb-banner{position:fixed;left:50%;top:14px;transform:translate(-50%,-140%);z-index:9001;background:#162417;color:#F4EFE6;padding:12px 20px;border-radius:30px;font:500 12px "Archivo",sans-serif;letter-spacing:.06em;transition:transform .4s cubic-bezier(.22,.61,.36,1);box-shadow:0 10px 30px rgba(0,0,0,.2)}
-.fb-on .fb-banner{transform:translate(-50%,0)}
+.fb-banner{position:fixed;left:50%;top:14px;transform:translate(-50%,-200%);visibility:hidden;z-index:9001;background:#162417;color:#F4EFE6;padding:12px 20px;border-radius:30px;font:500 12px "Archivo",sans-serif;letter-spacing:.06em;transition:transform .4s cubic-bezier(.22,.61,.36,1);box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.fb-on .fb-banner{transform:translate(-50%,0);visibility:visible}
 .fb-on, .fb-on *{cursor:crosshair!important}
 .fb-hover{position:fixed;z-index:8998;pointer-events:none;border:2px solid #B8946A;background:rgba(184,148,106,.08);border-radius:3px;transition:all .08s;display:none}
 .fb-on .fb-hover{display:block}

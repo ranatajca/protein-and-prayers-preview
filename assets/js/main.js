@@ -96,7 +96,7 @@
     let active = 0, size = 'M', colour = 0, busy = false;
     const figs = P.map((p, i) => {
       const f = document.createElement('div'); f.className = 'fig'; f.dataset.i = i;
-      f.innerHTML = `<img src="${p.img}" alt="${p.name} on a model">${ppMark(p)}`;
+      f.innerHTML = `<img class="model" src="${p.img}" alt="${p.name} on a model">${ppMark(p)}`;
       f.addEventListener('click', () => { if (i !== active) go(i); else location.href = 'product.html?p=' + p.id; });
       stage.appendChild(f); return f;
     });
