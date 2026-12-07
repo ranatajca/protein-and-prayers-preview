@@ -4,7 +4,7 @@
   const shared = !!(CFG.url && CFG.key);
   const API = shared ? CFG.url + '/rest/v1/feedback' : null;
   const H = shared ? { apikey: CFG.key, 'Content-Type': 'application/json' } : {};
-  const PAGE = (location.pathname.split('/').pop() || 'index.html') + (new URLSearchParams(location.search).get('p') ? '?p=' + new URLSearchParams(location.search).get('p') : '');
+  const PAGE = (location.pathname.split('/').pop() || 'index.html') + (['#women','#men','#new-in'].includes(location.hash) ? location.hash : '');
   const LS = 'pp-fb-local';
   let items = [], on = false, hoverEl = null, pop = null, showDone = true;
 

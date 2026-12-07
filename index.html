@@ -1,69 +1,581 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Protein &amp; Prayers</title>
-<meta name="description" content="Training wear for every body. Strong in body. Calm in spirit.">
-<link rel="icon" href="assets/logo/mark-hunter.png">
+<title>Protein &amp; Prayers · Store preview</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="https://zevrvzqgkxzqacvjuucy.supabase.co/storage/v1/object/public/pp-assets/hero2/hero.webp">
-<link rel="stylesheet" href="assets/css/store.css?v=17">
-<link rel="stylesheet" href="assets/css/feedback.css?v=17">
+<style>
+/* VOICE: quiet, rich, confident. A premium gym house.
+   IDEA: the arch (chapel window + mountain mark) frames every body; the store moves like a slow, controlled lift.
+   PICTURE: Leah's real shoot, full bleed, layered, revealed through arches and pinned scenes.
+   COLOUR and TYPE: hunter, oxblood, bone, stone, sage. Cormorant caps for names, Archivo for UI.
+   LAYOUT: home + Women / Men / New In stores, promo bar, popups, bag drawer, quick view. */
+:root{--hunter:#162417;--ox:#370101;--bone:#D7D0C0;--cream:#F4EFE6;--stone:#E4DED3;--sage:#8C9A80;--ink:#162417;--mute:rgba(22,36,23,.6);--line:rgba(22,36,23,.12);--serif:"Cormorant Garamond",Georgia,serif;--sans:"Archivo",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+body{background:var(--cream);color:var(--ink);font:15px/1.5 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+body::after{content:"";position:fixed;inset:0;z-index:400;pointer-events:none;opacity:.07;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .12 0 0 0 0 .08 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.serif{font-family:var(--serif);font-weight:600;text-transform:uppercase;letter-spacing:.03em;line-height:.92}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 30px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;background:var(--cream);color:var(--hunter);transition:background .3s,color .3s}
+.btn:hover{background:var(--hunter);color:var(--cream)}.btn.dk{background:var(--hunter);color:var(--cream)}.btn.dk:hover{background:var(--ox)}.btn.ln{background:transparent;color:var(--cream);border:1px solid rgba(244,239,230,.6)}.btn.ln:hover{background:var(--cream);color:var(--hunter)}.btn.full{width:100%}
+.lbl{font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:600}
+.rvl{clip-path:inset(100% 0 0 0)}.rvl.in{clip-path:inset(0 0 0 0);transition:clip-path 1.5s cubic-bezier(.7,0,.2,1)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="assets/css/feedback.css?v=20">
 </head>
-<body data-page="index">
+<body>
 
-<section class="hero">
-  <img src="https://zevrvzqgkxzqacvjuucy.supabase.co/storage/v1/object/public/pp-assets/hero2/hero.webp" alt="Four athletes in Protein &amp; Prayers training wear in a concrete gym">
-  <div class="in"><span class="caps">New season</span><h1 class="h-serif">Strong in body.<br>Calm in spirit.</h1>
-  <div class="ctas"><a class="btn light" href="shop.html?c=women">Shop Women</a><a class="btn line" href="shop.html?c=men">Shop Men</a></div></div>
+<style>
+.pre{position:fixed;inset:0;z-index:300;background:var(--cream);display:grid;place-items:center}
+.pre .m{width:64px;clip-path:inset(100% 0 0 0)}
+.pre .w{margin-top:18px;font-family:var(--serif);font-weight:600;letter-spacing:.32em;text-transform:uppercase;font-size:14px;opacity:0;text-align:center}
+.pre.gone{display:none}
+</style>
+<div class="pre" id="pre"><div class="pi" style="display:grid;justify-items:center"><img class="m" src="img/mark-hunter.png" alt=""><div class="w">Protein &amp; Prayers</div></div></div>
+
+<style>
+.promo{position:fixed;top:0;left:0;right:0;z-index:60;height:34px;background:var(--hunter);color:var(--cream);display:grid;place-items:center;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;overflow:hidden}
+.promo span{grid-area:1/1;opacity:0;transform:translateY(10px);transition:opacity .6s,transform .6s}.promo span.on{opacity:1;transform:none}
+.promo b{color:var(--bone)}
+.nav{position:fixed;top:34px;left:0;right:0;z-index:50;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:70px;padding:0 32px;color:var(--cream);transition:background .4s,color .4s,height .4s}
+.nav.solid,.coll-view .nav{background:var(--cream);color:var(--hunter);height:60px;box-shadow:0 1px 0 var(--line)}
+.nav nav{display:flex;gap:28px}.nav nav a{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;padding:6px 0;border-bottom:1px solid transparent}.nav nav a.on,.nav nav a:hover{border-color:currentColor}
+.nav .logo{position:relative;height:24px;width:190px}.nav .logo img{position:absolute;inset:0;height:24px;width:auto;margin:auto;transition:opacity .4s}
+.nav .logo .d{opacity:0}.nav.solid .logo .d,.coll-view .nav .logo .d{opacity:1}.nav.solid .logo .l,.coll-view .nav .logo .l{opacity:0}
+.nav .tools{justify-self:end;display:flex;gap:22px;align-items:center}
+.nav .tools button{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+.nav .bag b{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:10px;background:currentColor;margin-left:6px}.nav .bag b i{font-style:normal;color:var(--hunter);font-size:10px}.nav.solid .bag b i,.coll-view .nav .bag b i{color:var(--cream)}
+.mb{display:none}
+.mnav{position:fixed;inset:0;z-index:55;background:var(--cream);padding:130px 24px;display:flex;flex-direction:column;gap:14px;transform:translateY(-100%);transition:transform .6s cubic-bezier(.7,0,.2,1)}
+.mnav a{font-family:var(--serif);font-weight:600;font-size:44px;text-transform:uppercase;line-height:1}.mnav.on{transform:none}
+@media(max-width:800px){.nav{padding:0 16px}.nav nav{display:none}.mb{display:block}.nav .logo{width:150px}.nav .logo img{height:19px}.nav .tools .hm{display:none}}
+</style>
+<div class="promo" id="promo"><span class="on">Free shipping over $100</span><span>Buy any 3 styles, <b>save 15%</b></span><span>Free exchanges for 30 days</span></div>
+<header class="nav" id="nav">
+  <nav><a href="#women" data-r="women">Women</a><a href="#men" data-r="men">Men</a><a href="#new-in" data-r="new-in">New In</a></nav>
+  <button class="mb lbl" id="mBtn" style="justify-self:start">Menu</button>
+  <a class="logo" href="#home" aria-label="Protein &amp; Prayers home"><img class="l" src="img/horizontal-cream.png" alt="Protein &amp; Prayers"><img class="d" src="img/horizontal-hunter.png" alt=""></a>
+  <div class="tools"><button class="hm" id="joinBtn">Join</button><button class="bag" id="bagBtn">Bag<b><i id="bagN">0</i></b></button></div>
+</header>
+<div class="mnav" id="mnav"><a href="#home">Home</a><a href="#women">Women</a><a href="#men">Men</a><a href="#new-in">New In</a></div>
+
+<main id="home">
+<style>
+.hero{position:relative;height:100vh;min-height:600px;overflow:hidden;background:#20241f;color:var(--cream)}
+.hero .ph{position:absolute;inset:0}
+.hero .zm{position:absolute;inset:0;transform-origin:50% 40%}
+.hero .zm.br{animation:breathe 14s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+.hero img.bg{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.hero .sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,20,15,.5),rgba(16,20,15,0) 30%,rgba(16,20,15,.12) 60%,rgba(16,20,15,.72));pointer-events:none}
+.hero .word{position:absolute;left:0;bottom:-2vw;white-space:nowrap;font-size:19vw;color:transparent;-webkit-text-stroke:1px rgba(244,239,230,.2);pointer-events:none}
+.hero .in{position:absolute;left:5vw;right:5vw;bottom:11vh;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;z-index:3;pointer-events:none}
+.hero .in>*{pointer-events:auto}
+.hero h1{font-size:clamp(46px,6.2vw,108px)}
+.hero h1 span{display:block;overflow:hidden}.hero h1 span em{display:block;font-style:normal}
+.hero .ctas{display:flex;gap:10px}
+.hs{position:absolute;z-index:4;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:rgba(244,239,230,.92);display:grid;place-items:center;font-size:16px;color:var(--hunter);animation:pulse 2.6s ease-out infinite}
+.hs::after{content:"+"}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(244,239,230,.55)}100%{box-shadow:0 0 0 18px rgba(244,239,230,0)}}
+.hcard{position:absolute;z-index:6;width:230px;background:var(--cream);color:var(--hunter);padding:14px;display:none;grid-template-columns:62px 1fr;gap:12px;align-items:center;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.hcard.on{display:grid}.hcard img{width:62px;height:78px;object-fit:cover}.hcard b{display:block;font-size:13px}.hcard span{font-size:12px;color:var(--mute)}.hcard button{margin-top:6px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;border-bottom:1px solid}
+.hero .look{position:absolute;right:5vw;top:130px;z-index:3;font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;display:flex;gap:10px;align-items:center}
+.hero .look i{width:8px;height:8px;border-radius:50%;background:var(--cream);animation:pulse 2.6s infinite}
+@media(max-width:700px){.hero img.bg{object-position:56% 20%}.hero .in{bottom:8vh}.hero .word{font-size:28vw;bottom:32vh}.hs{width:26px;height:26px}.hero .look{top:118px}}
+</style>
+<section class="hero" id="top">
+  <div class="ph" id="heroPh"><div class="zm" id="heroZm"><img class="bg" id="heroImg" src="img/group.jpg" alt="Three athletes in Protein &amp; Prayers training wear"><div id="hsLayer"></div></div></div>
+  <div class="sh"></div>
+  <div class="word serif" id="heroWord">Protein &amp; Prayers</div>
+  <div class="look"><i></i>Tap to shop the look</div>
+  <div class="in">
+    <h1 class="serif"><span><em>Strong in body.</em></span><span><em>Calm in spirit.</em></span></h1>
+    <div class="ctas"><a class="btn" href="#women">Shop Women</a><a class="btn ln" href="#men">Shop Men</a></div>
+  </div>
+  <div class="hcard" id="hcard"></div>
 </section>
 
-<section class="sec">
-  <div class="sec-h fade"><div><h2>New In</h2><div class="tabs" id="niTabs"><button class="on" data-g="all">All</button><button data-g="Women">Women</button><button data-g="Men">Men</button></div></div><a class="ul" href="shop.html?c=new">View all</a></div>
-  <div class="rail-wrap fade" id="newIn"></div>
-</section>
+<style>
+.mq{overflow:hidden;padding:30px 0;background:var(--cream);border-bottom:1px solid var(--line)}
+.mq.dk{background:var(--hunter);color:var(--cream);border:0}
+.mq .row{display:flex;align-items:center;gap:44px;white-space:nowrap;width:max-content;will-change:transform}
+.mq span{font-family:var(--serif);font-weight:600;text-transform:uppercase;letter-spacing:.03em;font-size:clamp(40px,6vw,96px);line-height:1}
+.mq span.o{color:transparent;-webkit-text-stroke:1.2px var(--hunter)}.mq.dk span.o{-webkit-text-stroke-color:var(--cream)}
+.mq img{width:46px;opacity:.85}
+</style>
+<section class="mq"><div class="row" data-mq=""></div></section>
 
-<section class="split">
-  <a class="tile fade" href="shop.html?c=women"><img src="https://zevrvzqgkxzqacvjuucy.supabase.co/storage/v1/object/public/pp-assets/hero2/women.webp" alt="Woman resting on a bench in hunter leggings" loading="lazy"><div class="t"><h3>Women</h3><span class="btn light">Shop Women</span></div></a>
-  <a class="tile fade" href="shop.html?c=men"><img src="https://zevrvzqgkxzqacvjuucy.supabase.co/storage/v1/object/public/pp-assets/hero2/men.webp" alt="Man chalking up in an oxblood tee" loading="lazy"><div class="t"><h3>Men</h3><span class="btn light">Shop Men</span></div></a>
-</section>
-
-<section class="sec">
-  <a class="feature fade" href="product.html?p=everyday-legging" style="display:block"><img src="assets/img/squat-window.jpg" alt="Everyday Legging during a squat" loading="lazy">
-    <div class="in"><span class="caps">Most loved</span><h2 class="h-serif">Everyday Legging</h2><p>Moves when you move.</p><span class="btn light">Shop now</span></div></a>
-</section>
-
-<section class="sec" style="padding-top:0">
-  <div class="sec-h fade"><h2>Best Sellers</h2><a class="ul" href="shop.html">View all</a></div>
-  <div class="rail-wrap fade" id="best"></div>
-</section>
-
-<section class="sec" style="padding-top:0">
-  <div class="sec-h fade"><h2>Shop by category</h2></div>
-  <div class="cats">
-    <a class="cat fade" href="shop.html?cat=Tops"><img src="assets/img/lunge-db.jpg" alt="" loading="lazy"><span>Tops</span></a>
-    <a class="cat fade" href="shop.html?cat=Bottoms"><img src="assets/img/squat-rack.jpg" alt="" loading="lazy"><span>Bottoms</span></a>
-    <a class="cat fade" href="shop.html?cat=Layers"><img src="assets/img/hoodie-ball.jpg" alt="" loading="lazy"><span>Layers</span></a>
-    <a class="cat fade" href="shop.html?cat=Sets"><img src="assets/img/squat-close.jpg" alt="" loading="lazy"><span>Sets</span></a>
+<style>
+.lu{background:var(--stone);height:100vh;min-height:640px;display:flex;flex-direction:column;padding-top:104px}
+.lu-h{display:flex;justify-content:space-between;align-items:flex-end;padding:0 5vw 18px;gap:20px}
+.lu-h h2{font-size:clamp(34px,3.6vw,58px)}
+.lu-tabs{display:flex;gap:22px}.lu-tabs button{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--mute);padding-bottom:6px;border-bottom:2px solid transparent}.lu-tabs button.on{color:var(--ink);border-color:var(--ink)}
+.lu-g{flex:1;display:grid;grid-template-columns:1.7fr 1fr;min-height:0}
+.stage{position:relative;overflow:hidden;height:100%}
+.card{position:absolute;left:5vw;bottom:0;height:calc(100% - 34px);aspect-ratio:3/4.3;border-radius:999px 999px 0 0;overflow:hidden;transform-origin:0 100%;cursor:pointer;background:var(--bone);will-change:transform}
+.card img{width:100%;height:100%;object-fit:cover}
+.card .n{position:absolute;left:0;right:0;bottom:0;padding:16px;background:linear-gradient(transparent,rgba(16,20,15,.55));color:var(--cream);font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;opacity:0;transition:opacity .4s}
+.card.q .n{opacity:1}
+.arw{position:absolute;bottom:22px;z-index:20;width:52px;height:52px;border-radius:50%;background:var(--cream);display:grid;place-items:center;font-size:20px;box-shadow:0 6px 20px rgba(22,36,23,.12)}
+.arw.p{right:84px}.arw.x{right:24px}
+.ctr{position:absolute;left:5vw;top:0;font-size:11px;letter-spacing:.2em;font-weight:600;z-index:20;display:flex;gap:10px;align-items:center}
+.ctr .bar{width:120px;height:2px;background:rgba(22,36,23,.15);position:relative}.ctr .bar i{position:absolute;left:0;top:0;height:100%;background:var(--hunter);transition:width .6s}
+.info{background:var(--cream);display:flex;flex-direction:column;justify-content:space-between}
+.info .in{padding:40px 44px;overflow:auto}
+.info h3{font-size:clamp(32px,3vw,52px);margin:12px 0 8px}
+.pr{font-size:18px;font-weight:600}.st{font-size:12px;color:var(--mute);margin-top:6px}.st b{color:var(--hunter);letter-spacing:2px}
+.opt{margin-top:24px}.opt .lbl{display:block;margin-bottom:10px;font-size:10px;color:var(--mute)}
+.sw{display:flex;gap:10px}.sw button{width:30px;height:30px;border-radius:50%;outline:1px solid transparent;outline-offset:3px;border:1px solid rgba(22,36,23,.15)}.sw button.on{outline-color:var(--hunter)}
+.sz{display:flex;gap:6px;flex-wrap:wrap}.sz button{min-width:46px;height:44px;border:1px solid rgba(22,36,23,.18);font-size:12px;font-weight:600}.sz button.on,.sz button:hover{background:var(--hunter);color:var(--cream);border-color:var(--hunter)}
+.perk{margin-top:22px;font-size:13px;color:var(--mute)}
+.add{height:66px;width:100%;background:var(--hunter);color:var(--cream);display:flex;justify-content:space-between;align-items:center;padding:0 44px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;transition:background .3s}.add:hover{background:var(--ox)}
+.lu .hint{transition:opacity .5s;position:absolute;left:50%;bottom:36px;transform:translateX(-50%);font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--mute);z-index:20;white-space:nowrap}
+@media(max-width:900px){.lu{height:auto;min-height:0;padding-top:72px}.lu-h{padding:0 16px 16px;flex-direction:column;align-items:flex-start}.lu-g{grid-template-columns:1fr}.stage{height:60vh;min-height:420px}.card{left:16px}.info .in{padding:24px 20px}.add{padding:0 20px}.ctr{left:16px}.lu .hint{display:none}}
+</style>
+<section class="lu" id="lineup">
+  <div class="lu-h"><h2 class="serif">The Line-Up</h2><div class="lu-tabs" id="luTabs"><button class="on" data-g="all">All</button><button data-g="W">Women</button><button data-g="M">Men</button></div></div>
+  <div class="lu-g">
+    <div class="stage" id="stage"><span class="ctr"><span id="ctr"></span><span class="bar"><i id="ctrBar"></i></span></span><span class="hint">Keep scrolling to meet the line-up</span><button class="arw p" id="prev" aria-label="Previous">←</button><button class="arw x" id="next" aria-label="Next">→</button></div>
+    <div class="info"><div class="in" id="luInfo"></div><button class="add" id="luAdd"><span>Add to bag</span><span id="luAddP"></span></button></div>
   </div>
 </section>
 
-<section class="brandline fade"><h2 class="h-serif">Everyone starts somewhere.</h2><a class="ul" href="story.html">Our story</a></section>
+<style>
+.win{height:220vh;position:relative;background:var(--cream)}
+.win .stk{position:sticky;top:0;height:100vh;overflow:hidden}
+.win .frame{position:absolute;inset:0;clip-path:inset(18% 34% 0% 34% round 999px 999px 0px 0px);will-change:clip-path}
+.win .frame img{width:100%;height:100%;object-fit:cover;object-position:50% 35%;transform:scale(1.15)}
+.win .frame::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,22,17,.55),rgba(18,22,17,0) 55%)}
+.win .t{position:absolute;left:5vw;bottom:12vh;z-index:2;color:var(--cream);opacity:0}
+.win .t h2{font-size:clamp(48px,7vw,120px);margin:14px 0 26px}
+.win .pre-t{position:absolute;top:8vh;left:0;right:0;text-align:center;z-index:1}
+.win .pre-t h2{font-size:clamp(30px,3.6vw,58px);margin-top:8px}
+@media(max-width:700px){.win .frame{clip-path:inset(22% 14% 0% 14% round 999px 999px 0px 0px)}.win .frame img{object-position:60% 40%}}
+</style>
+<section class="win" id="win"><div class="stk">
+  <div class="pre-t" id="winPre"><span class="lbl" style="color:var(--mute)">New · Seamless</span><h2 class="serif">Made to move.</h2></div>
+  <div class="frame" id="winFrame"><img id="winImg" src="img/pp-back.jpg" alt="Athlete lifting in the sage Seamless Short and bra"></div>
+  <div class="t" id="winT"><span class="lbl">Seamless Short · Sage · $64</span><h2 class="serif">Built to<br>be seen.</h2><button class="btn" data-qv="w-short">Shop the set</button></div>
+</div></section>
 
-<script src="assets/js/products.js?v=17"></script>
-<script src="assets/js/pp.js?v=17"></script>
+<style>
+.gal{background:var(--hunter);color:var(--cream);height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding-top:60px}
+.gal-h{display:flex;justify-content:space-between;align-items:flex-end;padding:0 5vw 28px}
+.gal-h h2{font-size:clamp(36px,4vw,64px)}
+.track{display:flex;gap:18px;padding:0 5vw;width:max-content;will-change:transform}
+.fr{position:relative;width:min(30vw,420px);height:60vh;overflow:hidden;flex:none;cursor:pointer}
+.fr:nth-child(even){margin-top:6vh;height:54vh}
+.fr img{position:absolute;top:0;left:-12%;width:124%;height:100%;object-fit:cover}
+.fr .c{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;padding:14px 16px;background:linear-gradient(transparent,rgba(16,20,15,.6));font-size:12px;font-weight:600;letter-spacing:.06em}
+.fr.end{display:grid;place-items:center;background:var(--ox);text-align:center}
+@media(max-width:700px){.fr{width:72vw;height:54vh}.fr:nth-child(even){height:48vh}}
+</style>
+<section class="gal" id="gallery">
+  <div class="gal-h"><h2 class="serif">Just Dropped</h2><a class="lbl" href="#new-in" style="border-bottom:1px solid">Shop New In</a></div>
+  <div class="track" id="track"></div>
+</section>
+
+<style>
+.split{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:110px 5vw;background:var(--cream)}
+.arch{position:relative;height:88vh;border-radius:999px 999px 0 0;overflow:hidden;display:block;color:var(--cream)}
+.arch.rvl{clip-path:inset(100% 0 0 0 round 999px 999px 0 0)}.arch.rvl.in{clip-path:inset(0 0 0 0 round 999px 999px 0 0)}
+.arch img{position:absolute;left:0;top:-12%;width:100%;height:124%;object-fit:cover}
+.arch::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(16,20,15,.55),transparent 45%)}
+.arch .t{position:absolute;left:0;right:0;bottom:36px;z-index:2;text-align:center}
+.arch h3{font-size:clamp(40px,4.4vw,76px);margin-bottom:16px}
+.split .r{margin-top:14vh}
+@media(max-width:700px){.split{grid-template-columns:1fr;padding:64px 16px;gap:16px}.arch{height:72vh}.split .r{margin-top:0}}
+</style>
+<section class="split">
+  <a class="arch rvl" href="#women" data-py="-6"><img src="img/squat-rack.jpg" alt="Woman squatting in the rack" data-py="10"><div class="t"><h3 class="serif">Women</h3><span class="btn">Shop Women</span></div></a>
+  <a class="arch r rvl" href="#men" data-py="6"><img src="img/hoodie-ball.jpg" alt="Man training with a medicine ball" data-py="10"><div class="t"><h3 class="serif">Men</h3><span class="btn">Shop Men</span></div></a>
+</section>
+
+<style>
+.set{background:var(--ox);color:var(--cream);display:grid;grid-template-columns:1fr 1.1fr;align-items:center;min-height:100vh;padding:80px 5vw;overflow:hidden}
+.set h2{font-size:clamp(50px,6.4vw,112px)}
+.set p{margin:18px 0 30px;font-family:var(--serif);font-style:italic;font-size:24px;opacity:.85}
+.fan{position:relative;height:72vh}
+.fan figure{position:absolute;left:50%;bottom:0;width:min(23vw,300px);aspect-ratio:3/4.3;margin-left:calc(min(23vw,300px)/-2);border-radius:999px 999px 0 0;overflow:hidden;transform-origin:50% 110%;box-shadow:0 30px 60px rgba(0,0,0,.35);cursor:pointer}
+.fan figure img{width:100%;height:100%;object-fit:cover}
+.fan figcaption{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+@media(max-width:800px){.set{grid-template-columns:1fr;min-height:0;padding:72px 16px}.fan{height:56vh;margin-top:40px}.fan figure{width:44vw;margin-left:-22vw}}
+</style>
+<section class="set" id="set">
+  <div><span class="lbl" style="color:var(--bone)">Limited offer</span><h2 class="serif" style="margin-top:14px">Build your<br>set. Save 15%.</h2><p>Any three styles. Applied in the bag.</p><a class="btn" href="#women">Start building</a></div>
+  <div class="fan" id="fan">
+    <figure data-qv="w-bra"><img src="img/bar-back.jpg" alt=""><figcaption>Bra</figcaption></figure>
+    <figure data-qv="w-legging"><img src="img/squat-window.jpg" alt=""><figcaption>Legging</figcaption></figure>
+    <figure data-qv="m-summit"><img src="img/lunge-db.jpg" alt=""><figcaption>Tee</figcaption></figure>
+  </div>
+</section>
+
+<style>
+.why{height:320vh;background:var(--stone);position:relative}
+.why .stk{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+.why .pin{position:relative;overflow:hidden}
+.why .pin img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity 1s ease,transform 1.6s ease}
+.why .pin img.on{opacity:1;transform:scale(1)}
+.why .txt{position:relative;display:flex;flex-direction:column;justify-content:center;padding:0 6vw}
+.why .t{position:absolute;left:6vw;right:6vw;opacity:0;transform:translateY(30px);transition:opacity .3s ease,transform .3s ease}
+.why .t.on{opacity:1;transform:none;transition:opacity .8s ease .3s,transform .8s ease .3s}
+.why .t .lbl{color:var(--mute)}
+.why h3{font-size:clamp(40px,4.6vw,82px);margin-top:14px}
+.why .dots{position:absolute;left:6vw;bottom:8vh;display:flex;gap:8px}.why .dots i{width:28px;height:2px;background:rgba(22,36,23,.2)}.why .dots i.on{background:var(--hunter)}
+@media(max-width:700px){.why .stk{grid-template-columns:1fr;grid-template-rows:62% 38%}.why .t{left:16px;right:16px}.why .dots{left:16px;bottom:4vh}}
+</style>
+<section class="why" id="why"><div class="stk">
+  <div class="pin"><img class="on" src="img/squat-close.jpg" alt=""><img src="img/stretch.jpg" alt=""><img src="img/bar-back.jpg" alt=""></div>
+  <div class="txt">
+    <div class="t on"><span class="lbl">Everyday Legging</span><h3 class="serif">Squat-proof.</h3></div>
+    <div class="t"><span class="lbl">Brushed knit</span><h3 class="serif">Soft.<br>Never plastic.</h3></div>
+    <div class="t"><span class="lbl">Every set</span><h3 class="serif">Holds through<br>heavy lifts.</h3></div>
+    <div class="dots"><i class="on"></i><i></i><i></i></div>
+  </div>
+</div></section>
+
+<section class="mq dk"><div class="row" data-mq="dk"></div></section>
+
+<style>
+.mtn{position:relative;height:130vh;overflow:hidden;color:var(--cream);background:#3d4436}
+.mtn .bg{position:absolute;left:0;top:-10%;width:100%;height:125%;object-fit:cover}
+.mtn::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,36,23,.25),rgba(22,36,23,.55))}
+.mtn .in{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 16px}
+.mtn .mk{width:74px;margin-bottom:28px}
+.mtn h2{font-size:clamp(48px,7.6vw,132px)}
+.mtn a{margin-top:30px}
+</style>
+<section class="mtn">
+  <img class="bg" src="img/summit-valley.jpg" alt="" data-py="12">
+  <div class="in" data-py="-18"><img class="mk" src="img/mark-cream.png" alt=""><h2 class="serif">Everyone starts<br>somewhere.</h2><a class="btn ln" href="#new-in">Start here</a></div>
+</section>
+
+<style>
+.wall{background:var(--stone);padding:110px 0;overflow:hidden}
+.wall-h{text-align:center;padding:0 16px 46px}.wall-h h2{font-size:clamp(40px,5vw,84px)}.wall-h p{margin-top:12px;color:var(--mute)}
+.wrow{display:flex;gap:14px;width:max-content;will-change:transform;margin-bottom:14px}
+.wc{position:relative;width:clamp(190px,18vw,280px);aspect-ratio:4/5;overflow:hidden;flex:none}
+.wc img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s ease}.wc:hover img{transform:scale(1.05)}
+.wc figcaption{position:absolute;left:12px;bottom:10px;color:var(--cream);font-size:12px;font-weight:600;text-shadow:0 1px 8px rgba(0,0,0,.4)}
+</style>
+<section class="wall"><div class="wall-h"><h2 class="serif">Real people. Real reps.</h2><p class="lbl">#ProteinAndPrayers</p></div>
+  <div class="wrow" data-wall="-1" id="wall1"></div><div class="wrow" data-wall="1" id="wall2"></div>
+  <p style="text-align:center;font-size:11px;color:var(--mute);margin-top:18px">Sample handles</p>
+</section>
+
+<style>
+.unbox{position:relative;padding:120px 5vw 140px;background:var(--cream)}
+.unbox h2{text-align:center;font-size:clamp(40px,5vw,84px);margin-bottom:70px}
+.col{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;align-items:start}
+.col div{overflow:hidden}.col img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.col div:nth-child(2){margin-top:120px}.col div:nth-child(3){margin-top:40px}.col div:nth-child(4){margin-top:180px}
+@media(max-width:700px){.unbox{padding:72px 16px}.col{grid-template-columns:1fr 1fr}.col div:nth-child(n){margin-top:0}.col div:nth-child(even){margin-top:50px}}
+</style>
+<section class="unbox">
+  <h2 class="serif">Arrives like a gift.</h2>
+  <div class="col">
+    <div class="rvl" data-py="-8"><img src="img/box-hunter.jpg" alt="Hunter gift box"></div>
+    <div class="rvl" data-py="10"><img src="img/bag-oxblood.jpg" alt="Oxblood tote"></div>
+    <div class="rvl" data-py="-14"><img src="img/mailer.jpg" alt="Mailer bag"></div>
+    <div class="rvl" data-py="16"><img src="img/box-oxblood.jpg" alt="Oxblood gift box"></div>
+  </div>
+</section>
+</main>
+
+<style>
+#coll{display:none}
+.coll-view #home{display:none}.coll-view #coll{display:block}
+.ch{position:relative;display:grid;grid-template-columns:1fr 1fr;min-height:92vh;padding-top:94px;background:var(--stone);overflow:hidden}
+.ch .tx{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;padding:0 5vw 9vh}
+.ch h1{font-size:clamp(70px,10vw,180px)}
+.ch .tx p{margin-top:16px;color:var(--mute);max-width:40ch}
+.ch .im{position:relative;margin:24px 5vw 0 0;border-radius:999px 999px 0 0;overflow:hidden}
+.ch .im img{position:absolute;left:0;top:-10%;width:100%;height:120%;object-fit:cover}
+.ch .ghost{position:absolute;left:-1vw;top:96px;font-size:24vw;color:transparent;-webkit-text-stroke:1px rgba(22,36,23,.1);white-space:nowrap;pointer-events:none}
+.tb{position:sticky;top:94px;z-index:30;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 5vw;background:var(--cream);border-bottom:1px solid var(--line)}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.chip{flex:none;height:38px;padding:0 18px;border:1px solid var(--line);border-radius:19px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;transition:all .25s}
+.chip.on,.chip:hover{background:var(--hunter);color:var(--cream);border-color:var(--hunter)}
+.tb select{height:38px;border:1px solid var(--line);background:transparent;padding:0 10px;font:inherit;font-size:13px;border-radius:19px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 14px;padding:30px 5vw 90px}
+.pc{cursor:pointer;opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease}.pc.in{opacity:1;transform:none}
+.pc .ims{position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--bone)}
+.pc .ims img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .6s ease,transform 1.4s ease}
+.pc .ims .b{opacity:0}.pc:hover .ims .b{opacity:1}.pc:hover .ims img{transform:scale(1.04)}
+.pc .tag{position:absolute;left:10px;top:10px;z-index:2;background:var(--cream);padding:5px 9px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+.pc .qa{position:absolute;left:10px;right:10px;bottom:10px;z-index:2;background:rgba(244,239,230,.94);padding:10px;opacity:0;transform:translateY(10px);transition:all .35s}
+.pc:hover .qa{opacity:1;transform:none}
+.pc .qa span{display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;margin-bottom:8px}
+.pc .qa div{display:flex;gap:4px;flex-wrap:wrap}.pc .qa button{flex:1;min-width:34px;height:32px;border:1px solid var(--line);font-size:11px;font-weight:600;background:var(--cream)}.pc .qa button:hover{background:var(--hunter);color:var(--cream)}
+.pc .nm{display:flex;justify-content:space-between;gap:10px;margin-top:12px;font-size:14px;font-weight:600}
+.pc .cl{font-size:12px;color:var(--mute);margin-top:3px}
+.pc .dots{display:flex;gap:6px;margin-top:8px}.pc .dots i{width:12px;height:12px;border-radius:50%;border:1px solid var(--line)}
+.ptile{grid-column:span 2;position:relative;overflow:hidden;color:var(--cream);background:var(--hunter);min-height:420px;display:flex;flex-direction:column;justify-content:flex-end;padding:34px;cursor:pointer}
+.ptile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;transition:transform 1.6s ease}.ptile:hover img{transform:scale(1.04)}
+.ptile>*:not(img){position:relative}.ptile h3{font-size:clamp(36px,3.6vw,62px);margin:10px 0 18px}
+.ptile.ox{background:var(--ox)}
+.band{position:relative;height:80vh;overflow:hidden;color:var(--cream);display:grid;place-items:center;text-align:center}
+.band img{position:absolute;left:0;top:-12%;width:100%;height:124%;object-fit:cover}
+.band::after{content:"";position:absolute;inset:0;background:rgba(22,36,23,.45)}
+.band .in{position:relative;z-index:2;padding:0 16px}.band h2{font-size:clamp(50px,7vw,120px);margin:14px 0 26px}
+.cross{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:90px 5vw;background:var(--cream)}
+.cross .arch{height:70vh}
+.empty{grid-column:1/-1;padding:40px 0;color:var(--mute)}
+@media(max-width:900px){.ch{grid-template-columns:1fr;min-height:0}.ch .tx{padding:28px 16px 24px}.ch .im{height:62vh;margin:0 16px;order:-1}.tb{padding:10px 16px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));padding:20px 16px 60px;gap:24px 10px}.ptile{padding:20px;min-height:300px}.pc .qa{display:none}.cross{grid-template-columns:1fr;padding:56px 16px}.cross .arch{height:62vh}}
+</style>
+<div id="coll"></div>
+
+<style>
+.trust{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);background:var(--cream)}
+.trust div{padding:24px 5vw;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;text-align:center;border-right:1px solid var(--line)}.trust div:last-child{border:0}
+footer{background:var(--hunter);color:var(--cream);padding:72px 5vw 28px}
+footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px}
+footer .cols img{width:190px;margin-bottom:22px}
+footer h4{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--bone);margin-bottom:14px}
+footer li{list-style:none;margin-bottom:9px;font-size:14px;opacity:.85}
+.join{display:flex;max-width:380px;border:1px solid rgba(244,239,230,.35)}.join input{flex:1;background:none;border:0;color:var(--cream);padding:0 14px;height:50px;font:inherit;font-size:16px;outline:none}.join input::placeholder{color:rgba(244,239,230,.55)}.join button{padding:0 18px;background:var(--cream);color:var(--hunter);font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+footer .base{display:flex;justify-content:space-between;margin-top:56px;padding-top:18px;border-top:1px solid rgba(244,239,230,.15);font-size:11px;opacity:.6}
+@media(max-width:700px){.trust{grid-template-columns:1fr 1fr}.trust div{padding:18px 10px;border-bottom:1px solid var(--line)}footer .cols{grid-template-columns:1fr 1fr}footer .cols>div:first-child{grid-column:1/3}}
+</style>
+<section class="trust"><div>Free shipping over $100</div><div>Free exchanges</div><div>Shot on real people</div><div>XS–4XL</div></section>
+<footer>
+  <div class="cols">
+    <div><img src="img/stacked-cream.png" alt="Protein &amp; Prayers"><form class="join" data-join><input type="email" placeholder="Email for 15% off your first set" required><button>Join</button></form></div>
+    <div><h4>Shop</h4><ul><li><a href="#women">Women</a></li><li><a href="#men">Men</a></li><li><a href="#new-in">New In</a></li></ul></div>
+    <div><h4>Help</h4><ul><li>Size guide</li><li>Shipping &amp; returns</li><li>FAQ</li><li>Contact</li></ul></div>
+    <div><h4>Brand</h4><ul><li>Our story</li><li>Community</li><li>Instagram</li></ul></div>
+  </div>
+  <div class="base"><span>© 2026 Protein &amp; Prayers</span><span>Concept preview · sample names and prices</span></div>
+</footer>
+
+<style>
+.scrim{position:fixed;inset:0;z-index:150;background:rgba(18,22,17,.45);opacity:0;pointer-events:none;transition:opacity .4s}.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(440px,100vw);z-index:160;background:var(--cream);transform:translateX(102%);transition:transform .55s cubic-bezier(.7,0,.2,1);display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:22px 24px;border-bottom:1px solid var(--line)}.dh button{font-size:26px;line-height:1}
+.ship{padding:16px 24px;border-bottom:1px solid var(--line);font-size:13px}.ship .bar{height:3px;background:var(--line);margin-top:10px}.ship .bar i{display:block;height:100%;background:var(--hunter);transition:width .6s}
+.items{flex:1;overflow:auto;padding:0 24px}
+.it{display:grid;grid-template-columns:74px 1fr auto;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);align-items:center}
+.it img{width:74px;height:94px;object-fit:cover}.it b{display:block;font-size:13px}.it span{font-size:12px;color:var(--mute)}
+.it .q{display:inline-flex;gap:12px;margin-top:8px;border:1px solid var(--line);padding:3px 10px;font-size:12px}
+.df{padding:18px 24px 24px;border-top:1px solid var(--line)}.df .row{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px}.df .tot{font-size:17px;font-weight:600;margin:10px 0 14px}
+.empty-bag{padding:50px 0;text-align:center;color:var(--mute)}.empty-bag .btn{margin-top:16px}
+.modal{position:fixed;inset:0;z-index:170;display:grid;place-items:center;padding:20px;pointer-events:none}
+.modal .box{position:relative;background:var(--cream);width:min(920px,100%);max-height:calc(100vh - 40px);overflow:auto;display:grid;grid-template-columns:1fr 1fr;opacity:0;transform:translateY(30px) scale(.98);transition:opacity .45s,transform .45s}
+.modal.on{pointer-events:auto}.modal.on .box{opacity:1;transform:none}
+.modal .x{position:absolute;right:14px;top:10px;z-index:3;font-size:28px;color:var(--hunter)}
+.qv-im{position:relative;min-height:520px;background:var(--bone)}.qv-im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.qv-tx{padding:40px 36px;display:flex;flex-direction:column}.qv-tx h3{font-size:clamp(32px,3vw,48px);margin:10px 0 8px}.qv-tx .btn{margin-top:24px}
+.wel{grid-template-columns:1fr 1.1fr}.wel .ar{position:relative;min-height:460px;margin:24px 0 0 24px;border-radius:999px 999px 0 0;overflow:hidden}.wel .ar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.wel .tx{padding:48px 40px;display:flex;flex-direction:column;justify-content:center}.wel h3{font-size:clamp(40px,4vw,64px);margin:12px 0}
+.wel form{display:flex;flex-direction:column;gap:10px;margin-top:20px}.wel input{height:52px;border:1px solid var(--line);background:#fff;padding:0 14px;font:inherit;font-size:16px}
+.wel .no{margin-top:14px;font-size:12px;color:var(--mute);text-decoration:underline;align-self:flex-start}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,160%);background:var(--hunter);color:var(--cream);padding:14px 22px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;z-index:200;transition:transform .4s}.toast.on{transform:translate(-50%,0)}
+@media(max-width:760px){.modal .box,.wel{grid-template-columns:1fr}.qv-im{min-height:52vh}.wel .ar{min-height:34vh;margin:20px 20px 0}.wel .tx,.qv-tx{padding:24px 20px}}
+</style>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Bag"><div class="dh"><span class="lbl">Your bag</span><button id="dX" aria-label="Close">×</button></div>
+  <div class="ship" id="ship"></div><div class="items" id="items"></div>
+  <div class="df"><div class="row"><span>Subtotal</span><span id="dSub"></span></div><div class="row" id="dSaveRow"><span>Set saving · 15%</span><span id="dSave"></span></div><div class="row tot"><span>Total</span><span id="dTot"></span></div><button class="btn dk full" id="coBtn">Checkout</button></div></aside>
+<div class="modal" id="qv"><div class="box"><button class="x" data-close aria-label="Close">×</button><div class="qv-im"><img id="qvImg" alt=""></div><div class="qv-tx" id="qvTx"></div></div></div>
+<div class="modal" id="wel"><div class="box wel"><button class="x" data-close aria-label="Close">×</button><div class="ar"><img src="img/squat-window.jpg" alt=""></div><div class="tx"><span class="lbl" style="color:var(--mute)">Welcome in</span><h3 class="serif">15% off your<br>first set.</h3><p style="color:var(--mute)">Join the club for early drops and Saturday sessions.</p><form data-join><input type="email" placeholder="Email address" required><button class="btn dk">Unlock 15%</button></form><button class="no" data-close>No thanks</button></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const HAS=!!(window.gsap&&window.ScrollTrigger);if(HAS)gsap.registerPlugin(ScrollTrigger);
+const store={get(k){try{return JSON.parse(sessionStorage.getItem(k))}catch(e){return null}},set(k,v){try{sessionStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const money=n=>'$'+(Math.round(n*100)/100).toFixed(n%1?2:0);
 
-const {P,$}=PP;
-const renderNew=g=>ppRail($('#newIn'),(g==='all'?[...P].sort((a,b)=>b.isNew-a.isNew):P.filter(p=>p.gender===g)));
-renderNew('all');
-$('#niTabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('#niTabs .on').classList.remove('on');b.classList.add('on');renderNew(b.dataset.g);};
-ppRail($('#best'),[...P].sort((a,b)=>b.n-a.n));
+const C={sage:['Sage','#8C9A80'],hunter:['Hunter','#162417'],ox:['Oxblood','#370101'],stone:['Stone','#C9BBA6'],bone:['Bone','#D7D0C0'],char:['Charcoal','#3a3d3a'],olive:['Olive','#5b5f3a']};
+const P=[
+ {id:'w-legging',n:'Everyday Legging',p:88,g:'W',c:'Leggings',a:'squat-window',ap:'50% 60%',b:'stretch',col:['sage','hunter','ox'],tag:'Best seller',isNew:0,r:4.9,rv:486},
+ {id:'w-short',n:'Seamless Short',p:64,g:'W',c:'Shorts',a:'pp-back',ap:'58% 50%',b:'squat-rack',col:['sage','stone','ox'],tag:'New',isNew:1,r:4.9,rv:301},
+ {id:'w-bra',n:'Steady Bra',p:54,g:'W',c:'Bras',a:'bar-back',ap:'50% 40%',b:'pp-back',col:['stone','sage'],tag:'',isNew:1,r:4.9,rv:131},
+ {id:'w-studio',n:'Studio Short',p:62,g:'W',c:'Shorts',a:'squat-rack',ap:'45% 55%',b:'squat-window',col:['bone','stone'],tag:'',isNew:0,r:4.8,rv:66},
+ {id:'w-crop',n:'Sculpt Crop Tee',p:52,g:'W',c:'Tops',a:'group',ap:'24% 30%',b:'bench-pair',col:['stone','bone','hunter'],tag:'New',isNew:1,r:4.8,rv:94},
+ {id:'w-flow',n:'Flow Legging',p:92,g:'W',c:'Leggings',a:'stretch',ap:'50% 50%',b:'squat-close',col:['sage','hunter'],tag:'',isNew:0,r:4.9,rv:210},
+ {id:'w-set',n:'Seamless Set',p:118,g:'W',c:'Sets',a:'squat-close',ap:'55% 40%',b:'bar-back',col:['sage','stone'],tag:'Save 15%',isNew:1,r:4.9,rv:77},
+ {id:'w-olive',n:'Olive Legging',p:88,g:'W',c:'Leggings',a:'group',ap:'78% 55%',b:'group',bp:'22% 60%',col:['olive','hunter'],tag:'New',isNew:1,r:4.8,rv:58},
+ {id:'m-summit',n:'Summit Tee',p:58,g:'M',c:'Tops',a:'lunge-db',ap:'50% 40%',b:'lunge',col:['stone','hunter','bone'],tag:'Best seller',isNew:0,r:4.9,rv:212},
+ {id:'m-heavy',n:'Heavy Day Tee',p:58,g:'M',c:'Tops',a:'deadlift',ap:'50% 40%',b:'hero-gym',col:['char','hunter','ox'],tag:'',isNew:0,r:4.9,rv:74},
+ {id:'m-zip',n:'Step Quarter-Zip',p:96,g:'M',c:'Layers',a:'hoodie-ball',ap:'50% 35%',b:'group',bp:'55% 30%',col:['bone','hunter'],tag:'New',isNew:1,r:4.8,rv:88},
+ {id:'m-tank',n:'Grounded Tank',p:44,g:'M',c:'Tops',a:'group',ap:'55% 25%',b:'bench-pair',bp:'70% 50%',col:['bone','char'],tag:'New',isNew:1,r:4.8,rv:61},
+ {id:'m-jog',n:'Training Jogger',p:84,g:'M',c:'Bottoms',a:'hoodie-ball',ap:'45% 85%',b:'deadlift',col:['char','stone'],tag:'',isNew:0,r:4.8,rv:103},
+ {id:'m-lift',n:'Lifting Tank',p:44,g:'M',c:'Tops',a:'bench-pair',ap:'72% 60%',b:'hoodie-ball',col:['hunter','char'],tag:'',isNew:1,r:4.7,rv:39},
+ {id:'m-short',n:'Summit Short',p:58,g:'M',c:'Bottoms',a:'lunge',ap:'50% 75%',b:'lunge-db',col:['stone','hunter'],tag:'',isNew:0,r:4.8,rv:47}
+];
+const byId=id=>P.find(p=>p.id===id);
+const SZ=p=>p.g==='M'?['S','M','L','XL','2XL','3XL','4XL']:['XS','S','M','L','XL','2XL','3XL'];
 
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t.h);t.h=setTimeout(()=>t.classList.remove('on'),2200)};
+const scrim=$('#scrim');let openEl=null;
+function open(el){close();openEl=el;el.classList.add('on');scrim.classList.add('on')}
+function close(){if(openEl){openEl.classList.remove('on');openEl=null}scrim.classList.remove('on')}
+scrim.onclick=close;addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+document.addEventListener('click',e=>{if(e.target.closest('[data-close]'))close();const q=e.target.closest('[data-qv]');if(q&&!e.target.closest('[data-qa]')){e.preventDefault();quick(q.dataset.qv)}});
+$$('[data-join]').forEach(f=>f.onsubmit=e=>{e.preventDefault();f.reset();close();toast('Welcome in · 15% unlocked');store.set('pp-wel',1)});
+$('#joinBtn').onclick=()=>open($('#wel'));
+
+let bag=store.get('pp-bag')||[];
+function addBag(id,size,ci){const f=bag.find(i=>i.id===id&&i.s===size&&i.c===ci);f?f.q++:bag.push({id,s:size,c:ci||0,q:1});store.set('pp-bag',bag);drawBag();open($('#drawer'))}
+function drawBag(){
+  let sub=0,n=0;bag.forEach(i=>{sub+=byId(i.id).p*i.q;n+=i.q});const styles=new Set(bag.map(i=>i.id)).size,save=styles>=3?sub*.15:0,tot=sub-save;
+  $('#bagN').textContent=n;
+  $('#ship').innerHTML=(!n?'Free shipping over <b>$100</b>':tot>=100?'<b>Free shipping unlocked</b>':`<b>${money(100-tot)}</b> away from free shipping`)+(n&&styles<3?` · add ${3-styles} more style${3-styles>1?'s':''} to save 15%`:'')+`<div class="bar"><i style="width:${Math.min(100,tot)}%"></i></div>`;
+  $('#items').innerHTML=n?bag.map((i,k)=>{const p=byId(i.id);return `<div class="it"><img src="img/${p.a}.jpg" style="object-position:${p.ap}" alt=""><div><b>${p.n}</b><span>${C[p.col[i.c]][0]} · ${i.s}</span><div class="q"><button data-k="${k}" data-d="-1">−</button>${i.q}<button data-k="${k}" data-d="1">+</button></div></div><b>${money(p.p*i.q)}</b></div>`}).join(''):`<div class="empty-bag">Your bag is empty.<br><a class="btn dk" href="#new-in" data-close>Shop New In</a></div>`;
+  $('#dSub').textContent=money(sub);$('#dSaveRow').style.display=save?'':'none';$('#dSave').textContent='−'+money(save);$('#dTot').textContent=money(tot);
+}
+$('#items').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=+b.dataset.k,i=bag[k];i.q+= +b.dataset.d;if(i.q<1)bag.splice(k,1);store.set('pp-bag',bag);drawBag()};
+$('#bagBtn').onclick=()=>open($('#drawer'));$('#dX').onclick=close;$('#coBtn').onclick=()=>toast('Shopify checkout on the live store');
+drawBag();
+
+function optsHTML(p,ci){return `<div class="opt"><span class="lbl">Colour · <span data-cn>${C[p.col[ci]][0]}</span></span><div class="sw" data-sw>${p.col.map((c,i)=>`<button class="${i===ci?'on':''}" style="background:${C[c][1]}" data-i="${i}" aria-label="${C[c][0]}"></button>`).join('')}</div></div>
+  <div class="opt"><span class="lbl">Size</span><div class="sz" data-sz>${SZ(p).map(s=>`<button>${s}</button>`).join('')}</div></div>`}
+function wire(root,p,onAdd){let ci=0,sz='';
+  root.querySelector('[data-sw]').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;ci=+b.dataset.i;[...b.parentNode.children].forEach(x=>x.classList.toggle('on',x===b));root.querySelector('[data-cn]').textContent=C[p.col[ci]][0]};
+  root.querySelector('[data-sz]').onclick=e=>{const b=e.target.closest('button');if(!b)return;sz=b.textContent;[...b.parentNode.children].forEach(x=>x.classList.toggle('on',x===b))};
+  return ()=>{if(!sz){toast('Pick a size');return}onAdd(ci,sz)}}
+function quick(id){const p=byId(id);if(!p)return;$('#qvImg').src=`img/${p.a}.jpg`;$('#qvImg').style.objectPosition=p.ap;
+  $('#qvTx').innerHTML=`<span class="lbl" style="color:var(--mute)">${p.g==='W'?'Women':'Men'} · ${p.c}</span><h3 class="serif">${p.n}</h3><div class="pr">${money(p.p)}</div><div class="st"><b>★★★★★</b> ${p.r} (${p.rv})</div>${optsHTML(p,0)}<p class="perk">Free exchanges · 4 payments of ${money(p.p/4)}</p><button class="btn dk full" data-add>Add to bag · ${money(p.p)}</button>`;
+  const go=wire($('#qvTx'),p,(ci,sz)=>addBag(p.id,sz,ci));$('#qvTx').querySelector('[data-add]').onclick=go;open($('#qv'))}
+
+{const s=$$('#promo span');let k=0;setInterval(()=>{s[k].classList.remove('on');k=(k+1)%s.length;s[k].classList.add('on')},3800)}
+if(!store.get('pp-wel'))setTimeout(()=>{if(!openEl){open($('#wel'));store.set('pp-wel',1)}},9000);
+$('#mBtn').onclick=()=>$('#mnav').classList.toggle('on');$$('#mnav a').forEach(a=>a.onclick=()=>$('#mnav').classList.remove('on'));
+
+const route=(location.hash||'').slice(1);
+addEventListener('hashchange',()=>{const r=location.hash.slice(1);if(['women','men','new-in','home',''].includes(r)){scrollTo(0,0);location.reload()}});
+$$('.nav nav a').forEach(a=>a.classList.toggle('on',a.dataset.r===route));
+const marq=(a,b,img)=>Array(4).fill(`<span>${a}</span><img src="img/${img}" alt=""><span class="o">${b}</span><img src="img/${img}" alt="">`).join('');
+const reveal=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');reveal.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'});
+
+if(['women','men','new-in'].includes(route)){
+  document.body.classList.add('coll-view');$('#pre').classList.add('gone');
+  const V={women:{t:'Women',im:'squat-window',ip:'50% 50%',f:p=>p.g==='W',line:'Leggings, shorts, bras and sets for every body. Sizes XS–3XL.',band:'bar-back',bt:'Build your set',bs:'Any 3 styles · save 15%',other:['men','Men','hoodie-ball']},
+           men:{t:'Men',im:'hoodie-ball',ip:'50% 40%',f:p=>p.g==='M',line:'Tees, tanks, joggers and layers cut with room to lift. Sizes S–4XL.',band:'deadlift',bt:'Heavy days',bs:'Built for them',other:['women','Women','squat-rack']},
+           'new-in':{t:'New In',im:'pp-back',ip:'58% 50%',f:p=>p.isNew,line:'Just dropped. Seamless sage, new crops and tanks.',band:'group',bt:'The new season',bs:'Just dropped',other:['women','Women','squat-rack']}}[route];
+  const cats=['All',...new Set(P.filter(V.f).map(p=>p.c))];
+  $('#coll').innerHTML=`<section class="ch"><div class="ghost serif">${V.t}</div><div class="tx"><span class="lbl" style="color:var(--mute)">${P.filter(V.f).length} styles</span><h1 class="serif">${V.t}</h1><p>${V.line}</p></div><div class="im"><img src="img/${V.im}.jpg" style="object-position:${V.ip}" alt="" data-py="8"></div></section>
+   <div class="tb"><div class="chips" id="chips">${cats.map((c,i)=>`<button class="chip${i?'':' on'}" data-c="${c}">${c}</button>`).join('')}</div><select id="sort" aria-label="Sort"><option value="f">Featured</option><option value="n">Newest</option><option value="lo">Price, low to high</option><option value="hi">Price, high to low</option></select></div>
+   <div class="grid" id="grid"></div>
+   <section class="band"><img src="img/${V.band}.jpg" alt="" data-py="10"><div class="in"><span class="lbl">${V.bs}</span><h2 class="serif">${V.bt}</h2><a class="btn" href="#new-in">Shop New In</a></div></section>
+   <section class="cross"><a class="arch rvl" href="#${V.other[0]}"><img src="img/${V.other[2]}.jpg" alt="" data-py="8"><div class="t"><h3 class="serif">${V.other[1]}</h3><span class="btn">Shop ${V.other[1]}</span></div></a><a class="arch rvl" href="#home"><img src="img/group.jpg" style="object-position:50% 30%" alt="" data-py="8"><div class="t"><h3 class="serif">The Line-Up</h3><span class="btn">Back home</span></div></a></section>`;
+  let cat='All';
+  const card=p=>`<div class="pc" data-qv="${p.id}"><div class="ims">${p.tag?`<span class="tag">${p.tag}</span>`:''}<img src="img/${p.a}.jpg" style="object-position:${p.ap}" alt="${p.n}"><img class="b" src="img/${p.b}.jpg" style="object-position:${p.bp||'50% 40%'}" alt=""><div class="qa"><span>Quick add</span><div>${SZ(p).slice(0,5).map(s=>`<button data-qa="${p.id}">${s}</button>`).join('')}</div></div></div><div class="nm"><span>${p.n}</span><span>${money(p.p)}</span></div><div class="cl">${p.col.length} colours · ★ ${p.r}</div><div class="dots">${p.col.map(c=>`<i style="background:${C[c][1]}"></i>`).join('')}</div></div>`;
+  const tile1=`<div class="ptile" data-qv="w-set"><img src="img/squat-close.jpg" alt=""><span class="lbl">Bundle</span><h3 class="serif">Any 3 styles.<br>Save 15%.</h3><span class="btn" style="align-self:flex-start">Build your set</span></div>`;
+  const tile2=`<div class="ptile ox"><img src="img/summit.jpg" alt=""><span class="lbl">Free exchanges</span><h3 class="serif">Not the fit?<br>Swap it free.</h3><span class="btn" style="align-self:flex-start">How it works</span></div>`;
+  function draw(){let L=P.filter(V.f).filter(p=>cat==='All'||p.c===cat);const s=$('#sort').value;
+    if(s==='n')L.sort((a,b)=>b.isNew-a.isNew);if(s==='lo')L.sort((a,b)=>a.p-b.p);if(s==='hi')L.sort((a,b)=>b.p-a.p);
+    let h=L.map(card);if(h.length>=4)h.splice(4,0,tile1);if(h.length>=8)h.push(tile2);
+    $('#grid').innerHTML=h.length?h.join(''):'<p class="empty">Nothing here yet.</p>';$$('#grid .pc').forEach(c=>RM?c.classList.add('in'):reveal.observe(c))}
+  $('#chips').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;cat=b.dataset.c;$$('#chips .chip').forEach(x=>x.classList.toggle('on',x===b));draw()};
+  $('#sort').onchange=draw;
+  $('#grid').addEventListener('click',e=>{const q=e.target.closest('[data-qa]');if(q){e.stopPropagation();addBag(q.dataset.qa,q.textContent,0)}},true);
+  draw();$$('.rvl').forEach(el=>RM?el.classList.add('in'):reveal.observe(el));
+  if(HAS&&!RM){$$('#coll [data-py]').forEach(el=>{const v=+el.dataset.py,sec=el.closest('section');gsap.fromTo(el,{yPercent:-v},{yPercent:v,ease:'none',scrollTrigger:{trigger:sec,start:'top bottom',end:'bottom top',scrub:true}})});
+    gsap.from('.ch h1',{yPercent:60,opacity:0,duration:1.3,ease:'power4.out'});gsap.to('.ch .ghost',{xPercent:-18,ease:'none',scrollTrigger:{trigger:'.ch',start:'top top',end:'bottom top',scrub:true}});
+    gsap.fromTo('.ch .im',{clipPath:'inset(100% 0% 0% 0% round 999px 999px 0px 0px)'},{clipPath:'inset(0% 0% 0% 0% round 999px 999px 0px 0px)',duration:1.6,ease:'power3.inOut'})}
+}else{
+$$('[data-mq]').forEach(r=>r.innerHTML=r.dataset.mq?marq('Everyone','starts somewhere','mark-cream.png'):marq('Strong in body','Calm in spirit','mark-hunter.png'));
+const nav=$('#nav');addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>innerHeight*.8),{passive:true});
+
+const pre=$('#pre'),hero=$('.hero');
+if(HAS&&!RM&&!store.get('pp-intro')){store.set('pp-intro',1);
+  gsap.set(hero,{clipPath:'inset(22% 36% 0% 36% round 999px 999px 0px 0px)'});gsap.set('#heroZm',{scale:1.25});gsap.set(['.nav','.promo','.hero .in','.hero .look'],{opacity:0});
+  gsap.timeline({onComplete:()=>{pre.classList.add('gone');$('#heroZm').classList.add('br');gsap.set(hero,{clearProps:'clipPath'});gsap.set('#heroZm',{clearProps:'transform'})}})
+   .to('.pre .m',{clipPath:'inset(0% 0% 0% 0%)',duration:1,ease:'power3.inOut'})
+   .to('.pre .w',{opacity:1,duration:.6},'-=.3')
+   .to('.pre .pi',{opacity:0,y:-20,duration:.5,delay:.4})
+   .to(pre,{backgroundColor:'rgba(244,239,230,0)',duration:.4},'-=.1')
+   .fromTo(hero,{clipPath:'inset(22% 36% 0% 36% round 999px 999px 0px 0px)'},{clipPath:'inset(0% 0% 0% 0% round 0px 0px 0px 0px)',duration:1.6,ease:'power3.inOut'},'-=.2')
+   .to('#heroZm',{scale:1,duration:2,ease:'power3.out'},'<')
+   .to(['.nav','.promo','.hero .look'],{opacity:1,duration:.8},'-=1')
+   .set('.hero .in',{opacity:1},'-=1')
+   .from('.hero h1 em',{yPercent:110,duration:1.2,stagger:.12,ease:'power4.out'},'-=1')
+   .from('.hero .ctas',{opacity:0,y:20,duration:.8},'-=.6');
+}else{pre.classList.add('gone');setTimeout(()=>$('#heroZm').classList.add('br'),400)}
+
+const HS=[{x:.377,y:.32,id:'w-crop'},{x:.37,y:.50,id:'w-olive'},{x:.565,y:.27,id:'m-tank'},{x:.769,y:.47,id:'w-short'}];
+const himg=$('#heroImg'),lay=$('#hsLayer'),hc=$('#hcard');
+lay.innerHTML=HS.map((h,i)=>`<button class="hs" data-h="${i}" aria-label="Shop ${byId(h.id).n}"></button>`).join('');
+function placeHS(){const W=hero.clientWidth,H=hero.clientHeight,iw=himg.naturalWidth||1800,ih=himg.naturalHeight||1013,s=Math.max(W/iw,H/ih),dw=iw*s,dh=ih*s;
+  const op=getComputedStyle(himg).objectPosition.split(' ').map(v=>parseFloat(v)/100);
+  const ox=(W-dw)*op[0],oy=(H-dh)*op[1];$$('.hs').forEach((b,i)=>{b.style.left=(ox+HS[i].x*dw)+'px';b.style.top=(oy+HS[i].y*dh)+'px'})}
+if(himg.complete)placeHS();else himg.onload=placeHS;addEventListener('resize',placeHS);
+lay.onclick=e=>{const b=e.target.closest('.hs');if(!b)return;const h=HS[+b.dataset.h],p=byId(h.id),r=b.getBoundingClientRect(),R=hero.getBoundingClientRect();
+  hc.innerHTML=`<img src="img/${p.a}.jpg" style="object-position:${p.ap}" alt=""><div><b>${p.n}</b><span>${money(p.p)}</span><br><button data-qv="${p.id}">Shop now</button></div>`;
+  let x=r.left-R.left+24,y=r.top-R.top-20;if(x+240>R.width)x=r.left-R.left-254;hc.style.left=x+'px';hc.style.top=y+'px';hc.classList.add('on')};
+document.addEventListener('click',e=>{if(!e.target.closest('.hs')&&!e.target.closest('#hcard'))hc.classList.remove('on')});
+
+const LU=['w-legging','m-summit','w-short','m-zip','w-bra','m-heavy','w-studio'];
+const stage=$('#stage');let list=LU.map(byId),cur=0,cards=[],luST=null,luAdd=null;
+function build(){cards.forEach(c=>c.remove());cards=list.map((p,k)=>{const d=document.createElement('div');d.className='card';d.innerHTML=`<img src="img/${p.a}.jpg" style="object-position:${p.ap}" alt="${p.n}"><div class="n">${p.n}</div>`;d.onclick=()=>jump(k);stage.appendChild(d);return d});cur=0;place(true)}
+function slot(k){const n=list.length;let s=(k-cur+n)%n;if(s===n-1&&n>3)s=-1;return s}
+function place(inst){const W=stage.clientWidth,mob=W<600,cw=cards[0]?cards[0].offsetWidth:0,sc=mob?[1,.5]:[1,.6,.42,.42],gap=W*.025;
+  cards.forEach((c,k)=>{const s=slot(k);let x,scale,o=1,z;
+    if(s===0){x=0;scale=1;z=10}else if(s===-1){x=-cw*1.1;scale=1;o=0;z=11}else if(s<sc.length){scale=sc[s];x=cw+gap;for(let j=1;j<s;j++)x+=cw*sc[j]+gap;z=10-s}else{scale=sc[sc.length-1];x=W;o=0;z=1}
+    c.classList.toggle('q',s>0);c.style.zIndex=z;if(HAS)gsap.to(c,{x,scale,opacity:o,duration:inst||RM?0:1,ease:'power3.inOut',overwrite:true});else{c.style.transform=`translateX(${x}px) scale(${scale})`;c.style.opacity=o}});
+  const p=list[cur];$('#ctr').textContent=String(cur+1).padStart(2,'0')+' / '+String(list.length).padStart(2,'0');$('#ctrBar').style.width=((cur+1)/list.length*100)+'%';
+  $('#luInfo').innerHTML=`<span class="lbl" style="color:var(--mute)">${p.g==='W'?'Women':'Men'} · ${p.c}</span><h3 class="serif">${p.n}</h3><div class="pr">${money(p.p)}</div><div class="st"><b>★★★★★</b> ${p.r} (${p.rv})</div>${optsHTML(p,0)}<p class="perk">Free exchanges · 4 payments of ${money(p.p/4)}</p>`;
+  $('#luAddP').textContent=money(p.p);const hn=$('.lu .hint');if(hn)hn.style.opacity=cur?0:1;luAdd=wire($('#luInfo'),p,(ci,sz)=>addBag(p.id,sz,ci));
+  if(!inst&&HAS&&!RM)gsap.fromTo('#luInfo > *',{opacity:0,y:14},{opacity:1,y:0,duration:.55,stagger:.04,ease:'power2.out'})}
+$('#luAdd').onclick=()=>luAdd&&luAdd();
+function go(k){k=(k+list.length)%list.length;if(k===cur)return;cur=k;place()}
+function jump(k){if(luST){k=Math.max(0,Math.min(list.length-1,k));scrollTo({top:luST.start+(luST.end-luST.start)*(k/(list.length-1))+2,behavior:'smooth'})}else go(k)}
+$('#next').onclick=()=>luST&&cur<list.length-1?jump(cur+1):go(cur+1);$('#prev').onclick=()=>luST&&cur>0?jump(cur-1):go(cur-1);
+$('#luTabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#luTabs button').forEach(x=>x.classList.toggle('on',x===b));const g=b.dataset.g;list=(g==='all'?LU.map(byId):P.filter(p=>p.g===g)).slice(0,7);build();if(HAS)ScrollTrigger.refresh()};
+let sx=0;stage.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});stage.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>40)go(cur+(d<0?1:-1))});
+build();addEventListener('resize',()=>place(true));
+
+const G=['m-heavy','w-set','m-zip','w-crop','m-summit','w-flow','w-olive'];
+$('#track').innerHTML=G.map(id=>{const p=byId(id);return `<div class="fr" data-qv="${id}"><img src="img/${p.a}.jpg" style="object-position:${p.ap}" alt="${p.n}"><div class="c"><span>${p.n}</span><span>${money(p.p)}</span></div></div>`}).join('')+`<a class="fr end" href="#new-in"><div><span class="lbl">See everything</span><h3 class="serif" style="font-size:48px;margin-top:12px">Shop<br>New In</h3></div></a>`;
+const WL=[['deadlift','@marcus.lifts'],['squat-window','@dani.moves'],['bench-pair','@studio.saturday'],['hoodie-ball','@jay.trains'],['stretch','@ama.flows'],['group','@pp.club'],['bar-back','@sasha.squats'],['lunge-db','@dre.strong'],['squat-rack','@lena.lifts'],['hero-gym','@duo.days']];
+const wc=L=>L.map(([i,h])=>`<figure class="wc"><img src="img/${i}.jpg" alt=""><figcaption>${h}</figcaption></figure>`).join('');
+$('#wall1').innerHTML=wc(WL)+wc(WL);$('#wall2').innerHTML=wc(WL.slice().reverse())+wc(WL.slice().reverse());
+
+const why=$('#why'),wi=$$('.why .pin img'),wt=$$('.why .t'),wd=$$('.why .dots i');let wk=0;
+addEventListener('scroll',()=>{const r=why.getBoundingClientRect(),p=Math.min(.999,Math.max(0,-r.top/(r.height-innerHeight))),k=Math.floor(p*3);if(k!==wk){wk=k;[wi,wt,wd].forEach(L=>L.forEach((e,i)=>e.classList.toggle('on',i===k)))}},{passive:true});
+
+$$('.rvl').forEach(el=>RM?el.classList.add('in'):reveal.observe(el));
+
+if(HAS&&!RM){
+  let last=scrollY,vel=0,off=0;const mqs=$$('[data-mq]'),walls=$$('[data-wall]');
+  addEventListener('scroll',()=>{vel=scrollY-last;last=scrollY},{passive:true});
+  (function tick(){off+=.35+Math.min(Math.abs(vel),60)*.18;vel*=.9;
+    mqs.forEach((r,i)=>{const w=r.scrollWidth/4,x=(off*(i?1:1.2))%w;r.style.transform=`translateX(${i%2?x-w:-x}px)`});
+    walls.forEach(r=>{const w=r.scrollWidth/2,x=(off*.6)%w;r.style.transform=`translateX(${+r.dataset.wall<0?-x:x-w}px)`});requestAnimationFrame(tick)})();
+  const ht={trigger:'.hero',start:'top top',end:'bottom top',scrub:true};
+  gsap.to('#heroPh',{yPercent:18,ease:'none',scrollTrigger:ht});gsap.to('#heroWord',{xPercent:-22,ease:'none',scrollTrigger:ht});
+  gsap.fromTo('.hero .in',{yPercent:0,autoAlpha:1},{yPercent:-50,autoAlpha:0,ease:'none',scrollTrigger:{...ht,start:'5% top',end:'60% top'}});
+  if(innerWidth>900)luST=ScrollTrigger.create({trigger:'#lineup',start:'top top',end:()=>'+='+(list.length-1)*innerHeight*.55,pin:true,anticipatePin:1,invalidateOnRefresh:true,
+    onUpdate:s=>{const k=Math.round(s.progress*(list.length-1));if(k!==cur){cur=k;place()}}});
+  const wtl=gsap.timeline({scrollTrigger:{trigger:'#win',start:'top top',end:'bottom bottom',scrub:true}});
+  wtl.fromTo('#winFrame',{clipPath:innerWidth<700?'inset(22% 14% 0% 14% round 999px 999px 0px 0px)':'inset(18% 34% 0% 34% round 999px 999px 0px 0px)'},{clipPath:'inset(0% 0% 0% 0% round 0px 0px 0px 0px)',ease:'none',duration:1})
+     .to('#winImg',{scale:1,ease:'none',duration:1},0).to('#winPre',{opacity:0,y:-40,duration:.35},0)
+     .to('#winT',{opacity:1,duration:.25},.75).fromTo('#winT h2',{y:40},{y:0,duration:.25},.75);
+  const tr=$('#track'),dist=()=>tr.scrollWidth-innerWidth;
+  gsap.to(tr,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:'.gal',start:'top top',end:()=>'+='+dist(),pin:true,scrub:true,invalidateOnRefresh:true}});
+  $$('.fr img').forEach(im=>gsap.fromTo(im,{xPercent:6},{xPercent:-6,ease:'none',scrollTrigger:{trigger:'.gal',start:'top top',end:()=>'+='+dist(),scrub:true}}));
+  const fs=$$('#fan figure'),fst={trigger:'#set',start:'top 80%',end:'center center',scrub:true};
+  gsap.fromTo(fs[0],{rotate:0,x:0},{rotate:-14,x:()=>-Math.min(innerWidth*.12,180),ease:'none',scrollTrigger:fst});
+  gsap.fromTo(fs[2],{rotate:0,x:0},{rotate:14,x:()=>Math.min(innerWidth*.12,180),ease:'none',scrollTrigger:fst});
+  gsap.fromTo(fs[1],{y:80},{y:-20,ease:'none',scrollTrigger:fst});
+  $$('#home [data-py]').forEach(el=>{const v=+el.dataset.py,sec=el.closest('section');gsap.fromTo(el,{yPercent:-v},{yPercent:v,ease:'none',scrollTrigger:{trigger:sec,start:'top bottom',end:'bottom top',scrub:true}})});
+  $$('#home .serif').forEach(h=>{if(h.closest('.hero,.mq,.info,.why,.win,.lu,.fan,.fr'))return;gsap.from(h,{opacity:0,y:40,duration:1.2,ease:'power3.out',scrollTrigger:{trigger:h,start:'top 88%'}})});
+  addEventListener('load',()=>{ScrollTrigger.refresh();placeHS()});
+}
+}
+}
 </script>
-<script src="assets/js/feedback-config.js?v=17"></script>
-<script src="assets/js/feedback.js?v=17"></script>
+<script src="assets/js/feedback-config.js?v=20"></script>
+<script src="assets/js/feedback.js?v=20"></script>
 </body>
 </html>
