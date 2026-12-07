@@ -1,6 +1,6 @@
 // Sample products for the preview. Names, prices and details are placeholders until Leah sends her range.
 window.PP_MODEL_BASE = "https://zevrvzqgkxzqacvjuucy.supabase.co/storage/v1/object/public/pp-assets/models4k/";
-window.PP_HERO = { bg: "https://zevrvzqgkxzqacvjuucy.supabase.co/storage/v1/object/public/pp-assets/hero/bg.webp", ppl: "https://zevrvzqgkxzqacvjuucy.supabase.co/storage/v1/object/public/pp-assets/hero/ppl.webp" };
+window.PP_HERO = { bg: "https://zevrvzqgkxzqacvjuucy.supabase.co/storage/v1/object/public/pp-assets/hero2/hero.webp" };
 var PP_MODEL_BASE = window.PP_MODEL_BASE;
 window.PP_PRODUCTS = [
   { id: "summit-tee", name: "The Summit Tee", price: 58, img: PP_MODEL_BASE + "summit-tee.webp", mk: {x:62,y:26,w:9}, gender: "Men",
@@ -9,7 +9,7 @@ window.PP_PRODUCTS = [
     desc: "Midweight cotton blend with a relaxed body and a woven hem tab. Room in the shoulders for overhead work, and still soft at month six.",
     fit: "Relaxed fit. True to size. Size down for a closer fit." },
   { id: "everyday-legging", name: "Everyday Legging", price: 88, img: PP_MODEL_BASE + "everyday-legging.webp", mk: {x:61,y:27,w:9}, gender: "Women",
-    colours: [["Hunter","#162417"],["Oxblood","#370101"],["Camel","#B8946A"]],
+    colours: [["Hunter","#162417"],["Oxblood","#370101"],["Stone","#A89F90"]],
     line: "Moves when you move.",
     desc: "Brushed, breathable knit that never feels like plastic. A high, flat waistband that stays put through squats and lunges, with no digging in.",
     fit: "High rise. Squat-proof. Sizes XS to 3XL, two inseam lengths." },
@@ -24,7 +24,7 @@ window.PP_PRODUCTS = [
     desc: "Garment-dyed fleece with ribbed cuffs and a soft brushed inside. The one you reach for after a heavy session.",
     fit: "Relaxed fit. True to size." },
   { id: "steady-set", name: "Steady Set", price: 98, img: PP_MODEL_BASE + "steady-set.webp", mk: {x:58,y:50,w:7}, gender: "Women",
-    colours: [["Camel","#B8946A"],["Hunter","#162417"],["Oxblood","#370101"]],
+    colours: [["Stone","#A89F90"],["Hunter","#162417"],["Oxblood","#370101"]],
     line: "Support you can forget about.",
     desc: "A scoop-neck sports bra and high-rise bike short in a soft, sculpting knit. Holds you through heavy lifts without squeezing.",
     fit: "Medium support. Fuller bust options in every size." },
@@ -39,7 +39,7 @@ window.PP_PRODUCTS = [
     desc: "A fluid, breathable wide leg with a high, soft waistband. Made for mobility, yoga and slow days.",
     fit: "High rise. Relaxed leg. Two lengths." },
   { id: "step-quarter-zip", name: "Step Quarter-Zip", price: 96, img: PP_MODEL_BASE + "step-quarter-zip.webp", mk: {x:62,y:29,w:9}, gender: "Men",
-    colours: [["Camel","#B8946A"],["Hunter","#162417"],["Bone","#D7D0C0"]],
+    colours: [["Stone","#A89F90"],["Hunter","#162417"],["Bone","#D7D0C0"]],
     line: "Warm-up to cool-down.",
     desc: "Brushed midweight jersey with a clean quarter zip and thumb loops. Layers over a tee, breathes under load.",
     fit: "Regular fit. True to size." }

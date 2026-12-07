@@ -3,173 +3,67 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Store preview — Protein & Prayers</title>
-<meta name="description" content="Clean, timeless training wear for every body. Strong in body. Calm in spirit.">
+<title>Protein &amp; Prayers</title>
+<meta name="description" content="Training wear for every body. Strong in body. Calm in spirit.">
 <link rel="icon" href="assets/logo/mark-hunter.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=13">
-<link rel="stylesheet" href="assets/css/pages.css?v=13">
-<link rel="stylesheet" href="assets/css/feedback.css?v=13">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="https://zevrvzqgkxzqacvjuucy.supabase.co/storage/v1/object/public/pp-assets/hero2/hero.webp">
+<link rel="stylesheet" href="assets/css/store.css?v=14">
+<link rel="stylesheet" href="assets/css/feedback.css?v=14">
 </head>
-<body data-page="home" class="has-cursor">
+<body data-page="index">
 
+<section class="hero">
+  <img src="https://zevrvzqgkxzqacvjuucy.supabase.co/storage/v1/object/public/pp-assets/hero2/hero.webp" alt="Four athletes in Protein &amp; Prayers training wear in a concrete gym">
+  <div class="in"><span class="caps">New season</span><h1 class="h-serif">Strong in body.<br>Calm in spirit.</h1>
+  <div class="ctas"><a class="btn light" href="shop.html?c=women">Shop Women</a><a class="btn line" href="shop.html?c=men">Shop Men</a></div></div>
+</section>
 
-<!-- 1. HERO -->
-<section class="hero" id="hero">
-  <div class="stick grain">
-    <div class="layer sky" data-speed="0.25"></div>
-    <div class="layer people"></div><div class="layer ppl" id="heroPpl"></div><div class="mist"></div>
-    <div class="shade"></div>
-    <canvas id="mark3d"></canvas><svg class="mark" viewBox="0 0 120 98" aria-hidden="true">
-      <path d="M2 96 L30 44 L44 70"/><path d="M36 96 L80 4 L118 96"/><path d="M0 97 H120" style="stroke-width:.6;opacity:.5"/>
-    </svg>
-    <div class="copy">
-      <span class="label" style="color:var(--camel)">Training wear for every body</span>
-      <h1 style="margin-top:22px"><span class="line"><span>Strong in body.</span></span><span class="line"><span>Calm in spirit.</span></span></h1>
-      <p class="sub">Clean, timeless pieces built for squats, lunges and heavy days. Soft enough to wear all day after.</p>
-      <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="#lineup" data-cursor="Shop">Shop the collection <span>→</span></a><a class="btn ghost" href="fit-finder.html">Find my fit</a></div>
-    </div>
-    <div class="second"><p>You don't have to look a certain way to belong here.</p></div>
-    <div class="scroll-cue"><span class="label" style="font-size:9px">Scroll</span><i></i></div>
+<section class="sec">
+  <div class="sec-h fade"><div><h2>New In</h2><div class="tabs" id="niTabs"><button class="on" data-g="all">All</button><button data-g="Women">Women</button><button data-g="Men">Men</button></div></div><a class="ul" href="shop.html?c=new">View all</a></div>
+  <div class="rail-wrap fade" id="newIn"></div>
+</section>
+
+<section class="split">
+  <a class="tile fade" href="shop.html?c=women"><img src="https://zevrvzqgkxzqacvjuucy.supabase.co/storage/v1/object/public/pp-assets/hero2/women.webp" alt="Woman resting on a bench in hunter leggings" loading="lazy"><div class="t"><h3>Women</h3><span class="btn light">Shop Women</span></div></a>
+  <a class="tile fade" href="shop.html?c=men"><img src="https://zevrvzqgkxzqacvjuucy.supabase.co/storage/v1/object/public/pp-assets/hero2/men.webp" alt="Man chalking up in an oxblood tee" loading="lazy"><div class="t"><h3>Men</h3><span class="btn light">Shop Men</span></div></a>
+</section>
+
+<section class="sec">
+  <a class="feature fade" href="product.html?p=everyday-legging" style="display:block"><img src="assets/img/squat-window.jpg" alt="Everyday Legging during a squat" loading="lazy">
+    <div class="in"><span class="caps">Most loved</span><h2 class="h-serif">Everyday Legging</h2><p>Moves when you move.</p><span class="btn light">Shop now</span></div></a>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="sec-h fade"><h2>Best Sellers</h2><a class="ul" href="shop.html">View all</a></div>
+  <div class="rail-wrap fade" id="best"></div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="sec-h fade"><h2>Shop by category</h2></div>
+  <div class="cats">
+    <a class="cat fade" href="shop.html?cat=Tops"><img src="assets/img/lunge-db.jpg" alt="" loading="lazy"><span>Tops</span></a>
+    <a class="cat fade" href="shop.html?cat=Bottoms"><img src="assets/img/squat-rack.jpg" alt="" loading="lazy"><span>Bottoms</span></a>
+    <a class="cat fade" href="shop.html?cat=Layers"><img src="assets/img/hoodie-ball.jpg" alt="" loading="lazy"><span>Layers</span></a>
+    <a class="cat fade" href="shop.html?cat=Sets"><img src="assets/img/squat-close.jpg" alt="" loading="lazy"><span>Sets</span></a>
   </div>
 </section>
 
-<!-- 4. THE LINE-UP -->
-<section class="lineup" id="lineup">
-  <div class="head">
-    <h2 class="rv">The first<br>collection.</h2>
-    <p class="rv">Shot on real people, in every size. What you see is what arrives. <b>Use Prev / Next, or tap a person.</b></p>
-  </div>
-  <div class="lu" id="lu">
-    <div class="stage" id="stage">
-      <div class="floor"></div>
-      <canvas class="liquid" id="liquid"></canvas><div class="reflect"></div><button class="nav prev" id="prev" data-cursor="Prev"><span>← PREV</span></button>
-      <button class="nav next" id="next" data-cursor="Next"><span>NEXT →</span></button>
-      <div class="count" id="count">01 / 08</div>
-    </div>
-    <div class="info">
-      <div class="in">
-        <div class="stars"><b>★★★★★</b> &nbsp;4.9 · sample reviews</div>
-        <div class="swap"><h3 id="pName"><span>The Summit Tee</span></h3></div>
-        <div class="price swap" id="pPrice">$58</div>
-        <div class="tag swap" id="pLine">Soft, structured, made to lift in.</div>
-        <p class="desc swap" id="pDesc"></p>
-        <div class="opt"><span class="label">Select size (US)</span><div class="sizes" id="pSizes"></div></div>
-        <div class="opt"><span class="label">Colour · <span id="pColName"></span></span><div class="swatches" id="pCols"></div></div>
-        <a class="view" id="pLink" href="product.html">View details & size guide →</a>
-      </div>
-      <button class="add" id="pAdd"><span>Add to bag</span><span id="pAddPrice">$58</span></button>
-    </div>
-  </div>
-</section>
+<section class="brandline fade"><h2 class="h-serif">Everyone starts somewhere.</h2><a class="ul" href="story.html">Our story</a></section>
 
-<section class="marquee"><div class="mt"><span>Strong in body</span><span>Calm in spirit</span><span>Strong in body</span><span>Calm in spirit</span><span>Strong in body</span><span>Calm in spirit</span></div></section>
-<!-- 2. MEANING -->
-<section class="meaning" id="meaning">
-  <div class="word w1" data-x="-12">Protein</div>
-  <div class="word w2" data-x="8">&amp;</div>
-  <div class="word w3" data-x="14">Prayers</div>
-  <div class="defs">
-    <div class="rv"><span class="label">Protein</span><h3>What builds the body.</h3><p>Reps, discipline, showing up on the hard days.</p></div>
-    <div class="rv"><span class="label">Prayers</span><h3>What steadies the spirit.</h3><p>Patience, gratitude, calm, hope.</p></div>
-    <div class="rv"><span class="label">The &amp;</span><h3>They belong together.</h3><p>The strongest people train both. We make room for the whole person: the heavy set, and the deep breath after it.</p></div>
-  </div>
-</section>
+<script src="assets/js/products.js?v=14"></script>
+<script src="assets/js/pp.js?v=14"></script>
+<script>
 
-<!-- 3. LEAH'S STORY -->
-<section class="story" id="story">
-  <div class="stick">
-    <div class="photo"><img src="assets/img/hoodie-ball.jpg" alt="Training in the Summit hoodie"></div>
-    <div class="lines">
-      <div class="beat"><span class="label">Our story · 01</span><p>It started with one boxing class she was scared to take.</p><small>Leah booked a single one-on-one session. It was hard, and she nearly didn't go back.</small></div>
-      <div class="beat"><span class="label">Our story · 02</span><p>So she made herself one promise. One class a week.</p><small>That one class became three a week, for almost three years.</small></div>
-      <div class="beat"><span class="label">Our story · 03</span><p>Gym clothes felt tight, rough and like plastic.</p><small>She trained in her teenage son's XL T-shirts, just to feel comfortable.</small></div>
-      <div class="beat"><span class="label">Our story · 04</span><p>Today she's training for her first bodybuilding stage, at 40.</p><small>And the big brands still arrive looking nothing like the photos, and still don't fit.</small></div>
-      <div class="beat"><span class="label">Our story · 05</span><p style="font-size:clamp(40px,4.6vw,76px)">Everyone starts somewhere.</p><small>So she made the training wear she was looking for: soft, honest, made to fit real bodies.</small><div class="sign">— Leah, founder</div></div>
-      <div class="progress"><i></i><i></i><i></i><i></i><i></i></div>
-    </div>
-  </div>
-</section>
+const {P,$}=PP;
+const renderNew=g=>ppRail($('#newIn'),(g==='all'?[...P].sort((a,b)=>b.isNew-a.isNew):P.filter(p=>p.gender===g)));
+renderNew('all');
+$('#niTabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('#niTabs .on').classList.remove('on');b.classList.add('on');renderNew(b.dataset.g);};
+ppRail($('#best'),[...P].sort((a,b)=>b.n-a.n));
 
-<!-- 5. IT JUST FITS -->
-<section class="fit" id="fit">
-  <div class="stick">
-    <div class="track" id="fitTrack">
-      <div class="intro"><span class="label" style="color:var(--camel)">Fit &amp; feel</span><h2 style="margin-top:20px">It just<br>fits.</h2><p>No plastic. No digging in. No guessing. Made by someone who has stood in the fitting room and given up.</p></div>
-      <div class="card"><img src="assets/img/squat-window.jpg" alt=""><div class="cap"><div class="n">01</div><h3>Soft from day one.</h3><p>Brushed, breathable fabrics that feel kind on your skin.</p></div></div>
-      <div class="card"><img src="assets/img/stretch.jpg" alt=""><div class="cap"><div class="n">02</div><h3>Moves when you move.</h3><p>Four-way stretch through squats, lunges and hinges.</p></div></div>
-      <div class="card"><img src="assets/img/lunge.jpg" alt=""><div class="cap"><div class="n">03</div><h3>Room where you need it.</h3><p>Longer tops, a fuller bust and real waistbands, cut for real bodies.</p></div></div>
-      <div class="card"><img src="assets/img/bar-back.jpg" alt=""><div class="cap"><div class="n">04</div><h3>Still soft at month six.</h3><p>Built to be washed, worn and trained in for years.</p></div></div>
-      <div class="end">Wear it to the gym.<br><em>Wear it everywhere.</em></div>
-    </div>
-  </div>
-</section>
-
-<!-- 6. NO FILTERS -->
-<section class="honest" id="honest">
-  <div class="top">
-    <h2 class="rv">No filters.<br><em>No surprises.</em></h2>
-    <p class="rv">Every photo is shot on real people, at real sizes, in real gyms. Nobody is retouched to sell you a body. You'll see exactly what arrives at your door.</p>
-  </div>
-  <div class="gal">
-    <figure class="g1"><img data-ripple data-par="-8" src="assets/img/squat-close.jpg" alt=""><figcaption>Saturday club</figcaption></figure>
-    <figure class="g2"><img data-ripple data-par="-6" src="assets/img/hero-gym.jpg" alt=""><figcaption>Training together</figcaption></figure>
-    <figure class="g3"><img data-ripple data-par="-12" src="assets/img/lunge-db.jpg" alt=""><figcaption>Heavy day</figcaption></figure>
-    <figure class="g4"><img data-ripple data-par="-7" src="assets/img/bench-pair.jpg" alt=""><figcaption>Between sets</figcaption></figure>
-    <figure class="g5"><img data-ripple data-par="-14" src="assets/img/deadlift.jpg" alt=""><figcaption>Deadlift basics</figcaption></figure>
-    <div class="badge">Shot on<br>real people<br>· no filters ·</div>
-  </div>
-</section>
-
-<section class="reviews"><div class="rv-head"><h2 data-split>Don’t take<br>our word for it.</h2>
-  <div class="score"><div><div class="big">4.9</div><div class="stars">★★★★★</div><div class="muted">1,276 sample reviews</div></div>
-  <div class="fitbar"><span class="label" style="font-size:10px">How it fits</span><div class="track" style="margin-top:14px"><i style="left:52%"></i></div><div class="lbls"><span>Runs small</span><span>True to size</span><span>Runs big</span></div></div></div></div>
-  <div class="rv-grid" id="homeRv"></div><div style="text-align:center;margin-top:6vh"><a class="btn" href="shop.html">Shop the collection</a></div></section>
-<!-- 7. SHOP BY -->
-<section class="shopby">
-  <div class="ttl"><h2 class="rv">Train your way.</h2><a class="label" href="#lineup" style="border-bottom:1px solid;padding-bottom:3px">Shop all</a></div>
-  <div class="row">
-    <a href="shop.html?c=women" class="rv" data-cursor="Shop"><img src="assets/img/squat-rack.jpg" alt=""><div class="t"><h3>Women</h3><span class="label">Shop →</span></div></a>
-    <a href="shop.html?c=men" class="rv" data-cursor="Shop"><img src="assets/img/lunge-db.jpg" alt=""><div class="t"><h3>Men</h3><span class="label">Shop →</span></div></a>
-    <a href="shop.html" class="rv" data-cursor="Shop"><img src="assets/img/group.jpg" alt=""><div class="t"><h3>Everyday</h3><span class="label">Shop →</span></div></a>
-  </div>
-</section>
-
-<!-- 8. UNBOXING -->
-<section class="unbox" id="unbox">
-  <div class="stick">
-    <img class="pc" data-from="-60,-50,-8" src="assets/img/box-hunter.jpg" alt="" style="left:6vw;top:10vh">
-    <img class="pc" data-from="60,-40,7" src="assets/img/bag-oxblood.jpg" alt="" style="right:7vw;top:8vh">
-    <img class="pc" data-from="-50,60,6" src="assets/img/mailer.jpg" alt="" style="left:14vw;bottom:6vh">
-    <img class="pc" data-from="50,60,-6" src="assets/img/tags.jpg" alt="" style="right:12vw;bottom:8vh">
-    <div class="txt rv"><span class="label">Thank you · One step at a time</span><h2 style="margin-top:16px">Arrives like it was made for you.</h2><p>Recyclable mailers, a handwritten-style card, and tissue in Bone White. Small things, done with care.</p></div>
-  </div>
-</section>
-
-<!-- 9. CLUB -->
-<section class="club" id="club">
-  <img class="bigmark" src="assets/logo/mark-cream.png" alt="">
-  <span class="label" style="color:var(--camel);position:relative">Saturday Training Club</span>
-  <h2 style="margin-top:20px">Rise<br>together.</h2>
-  <p>Training notes, early access to new drops, and a calm little email when you need a nudge. No hype, ever.</p>
-  <form onsubmit="event.preventDefault();ppToast('Welcome in. Your first step is here.')"><input type="email" placeholder="Your email" required><button>Join</button></form>
-</section>
-
-
-
-
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="assets/js/products.js?v=13"></script>
-<script src="assets/js/layout.js?v=13"></script>
-<script src="assets/js/store.js?v=13"></script>
-<script src="assets/js/main.js?v=13"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
-<script src="assets/js/fx.js?v=13"></script>
-<script>homeRv.innerHTML=ppReviewCards(PP_REVIEWS.slice(0,3));</script>
-<script src="assets/js/feedback-config.js?v=13"></script>
-<script src="assets/js/feedback.js?v=13"></script>
+</script>
+<script src="assets/js/feedback-config.js?v=14"></script>
+<script src="assets/js/feedback.js?v=14"></script>
 </body>
 </html>

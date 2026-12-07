@@ -3,66 +3,41 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Shop — Protein & Prayers</title>
-<meta name="description" content="Clean, timeless training wear for every body. Strong in body. Calm in spirit.">
+<title>Shop · Protein &amp; Prayers</title>
+<meta name="description" content="Training wear for every body. Strong in body. Calm in spirit.">
 <link rel="icon" href="assets/logo/mark-hunter.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=13">
-<link rel="stylesheet" href="assets/css/pages.css?v=13">
-<link rel="stylesheet" href="assets/css/feedback.css?v=13">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="https://zevrvzqgkxzqacvjuucy.supabase.co/storage/v1/object/public/pp-assets/hero2/hero.webp">
+<link rel="stylesheet" href="assets/css/store.css?v=14">
+<link rel="stylesheet" href="assets/css/feedback.css?v=14">
 </head>
-<body data-page="shop" class="has-cursor">
+<body data-page="shop">
 
-<section class="phero short"><img id="collImg" src="assets/img/group.jpg" alt="">
-  <div class="in"><span class="crumbs-in" id="collCrumb">Shop · All</span><h1 id="collTitle">Every body.<br>Every session.</h1><p id="collSub">Training wear cut for real bodies, from XS to 4XL. Shot on real people, with no filters, so what you see is what arrives.</p></div>
-</section>
-<div class="coll-bar">
-  <div class="chips" id="cats"></div>
-  <div style="display:flex;gap:10px;align-items:center"><span class="label" id="collCount" style="font-size:10px"></span>
-  <select id="sort" aria-label="Sort"><option value="pop">Most loved</option><option value="new">Newest</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option></select></div>
-</div>
+<section class="cbanner"><img id="cbImg" src="" alt=""><h1 class="h-serif" id="cbH">Shop all</h1></section>
+<div class="cbar"><div class="chips" id="chips"></div><div style="display:flex;gap:14px;align-items:center"><span class="muted" id="cnt" style="font-size:12px"></span>
+<select id="sort" aria-label="Sort"><option value="feat">Featured</option><option value="best">Best selling</option><option value="lo">Price, low to high</option><option value="hi">Price, high to low</option></select></div></div>
 <div class="grid4" id="grid"></div>
-<section class="reviews"><div class="rv-head"><h2 data-split>4.9 stars from<br>real lifters.</h2>
-  <div class="score"><div><div class="big">4.9</div><div class="stars">★★★★★</div><div class="muted">1,276 sample reviews</div></div>
-  <div class="fitbar"><span class="label" style="font-size:10px">How it fits</span><div class="track" style="margin-top:14px"><i style="left:52%"></i></div><div class="lbls"><span>Runs small</span><span>True to size</span><span>Runs big</span></div></div></div></div>
-  <div class="rv-grid" id="rvs"></div></section>
 
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="assets/js/products.js?v=13"></script>
-<script src="assets/js/layout.js?v=13"></script>
-<script src="assets/js/store.js?v=13"></script>
-<script src="assets/js/main.js?v=13"></script>
+<script src="assets/js/products.js?v=14"></script>
+<script src="assets/js/pp.js?v=14"></script>
 <script>
-(function(){
-  const P=PP_PRODUCTS, q=new URLSearchParams(location.search), c=(q.get('c')||'all').toLowerCase();
-  const heads={all:['Every body.<br>Every session.','Training wear cut for real bodies, from XS to 4XL. Shot on real people, with no filters, so what you see is what arrives.','group'],
-   women:['Made for<br>her strength.','Leggings that don’t dig in. Tops that are long enough. Bras made for a real bust. Built by a woman who got tired of settling.','squat-rack'],
-   men:['Room to<br>move.','Relaxed fits with room in the shoulders and length where it counts. Cut for real builds, from S to 4XL.','lunge-db']};
-  const h=heads[c]||heads.all; collTitle.innerHTML=h[0]; collSub.textContent=h[1]; collImg.src='assets/img/'+h[2]+'.jpg'; collCrumb.textContent='Shop · '+(c==='all'?'All':c[0].toUpperCase()+c.slice(1));
-  document.title=(c==='all'?'Shop all':c[0].toUpperCase()+c.slice(1))+' — Protein & Prayers';
-  let cat='All', sort='pop';
-  const cats=['All','Tops','Bottoms','Layers','Sets'];
-  cats.forEach(x=>{const b=document.createElement('button');b.className='chip'+(x===cat?' on':'');b.textContent=x;b.onclick=()=>{cat=x;[...document.querySelectorAll('.chip')].forEach(y=>y.classList.toggle('on',y===b));draw();};document.getElementById('cats').appendChild(b);});
-  sortEl=document.getElementById('sort'); sortEl.onchange=()=>{sort=sortEl.value;draw();};
-  function draw(){
-    let L=P.filter(p=>(c==='all'||p.gender.toLowerCase()===c||(c==='men'&&p.id==='summit-hoodie'))&&(cat==='All'||p.cat===cat));
-    if(sort==='lo')L.sort((a,b)=>a.price-b.price); if(sort==='hi')L.sort((a,b)=>b.price-a.price); if(sort==='pop')L.sort((a,b)=>b.n-a.n); if(sort==='new')L.sort((a,b)=>(b.badge==='New')-(a.badge==='New'));
-    collCount.textContent=L.length+' styles';
-    const cards=L.map(ppCard);
-    const fit=`<a class="tile" href="fit-finder.html" data-cursor="Start"><img src="assets/img/squat-window.jpg" alt=""><span class="label" style="color:var(--camel)">Not sure on size?</span><h3>Find your fit in 60 seconds.</h3><p>Four quick questions. We'll tell you exactly what to order, honestly.</p><span class="btn" style="align-self:flex-start">Take the Fit Finder →</span></a>`;
-    const set=`<a class="tile ox" href="product.html?p=steady-set" data-cursor="Shop"><img src="assets/img/bar-back.jpg" alt=""><span class="label" style="color:var(--camel)">Complete the set</span><h3>Any 3 styles, save 15%.</h3><p>Mix tops, bottoms and layers. The saving applies automatically in your bag.</p><span class="btn" style="align-self:flex-start">Build your set →</span></a>`;
-    if(cards.length>4)cards.splice(4,0,fit); else cards.push(fit);
-    if(cards.length>9)cards.splice(9,0,set); else cards.push(set);
-    grid.innerHTML=cards.join('');
-    if(window.gsap)gsap.from('#grid > *',{y:50,opacity:0,duration:.9,stagger:.05,ease:'power3.out'});
-  }
-  draw(); rvs.innerHTML=ppReviewCards(PP_REVIEWS);
-})();
+
+const {P,$}=PP;const q=new URLSearchParams(location.search);const c=(q.get('c')||'all').toLowerCase();let cat=q.get('cat')||'All';
+const map={women:['Women',PP_IMG.women,'40%'],men:['Men',PP_IMG.men,'30%'],new:['New In',PP_IMG.hero,'50%'],all:['Shop all',PP_IMG.hero,'50%']};
+const m=map[c]||map.all;$('#cbH').textContent=m[0];$('#cbImg').src=m[1];$('#cbImg').style.objectPosition='50% '+m[2];document.title=m[0]+' · Protein & Prayers';
+const cats=['All','Tops','Bottoms','Layers','Sets'];
+function draw(){
+  $('#chips').innerHTML=cats.map(x=>`<button class="chip${x===cat?' on':''}" data-c="${x}">${x}</button>`).join('');
+  let l=P.filter(p=>(c==='women'?p.gender==='Women':c==='men'?p.gender==='Men':c==='new'?p.isNew:true)&&(cat==='All'||p.cat===cat));
+  const s=$('#sort').value;if(s==='best')l.sort((a,b)=>b.n-a.n);if(s==='lo')l.sort((a,b)=>a.price-b.price);if(s==='hi')l.sort((a,b)=>b.price-a.price);
+  $('#cnt').textContent=l.length+' styles';
+  $('#grid').innerHTML=l.length?l.map(p=>ppCard(p,1)).join(''):'<p class="muted" style="grid-column:1/-1;padding:40px 0">Nothing here yet. <a class="ul" href="shop.html">Shop all</a></p>';
+}
+$('#chips').onclick=e=>{const b=e.target.closest('[data-c]');if(b){cat=b.dataset.c;draw();}};$('#sort').onchange=draw;draw();
+
 </script>
-<script src="assets/js/feedback-config.js?v=13"></script>
-<script src="assets/js/feedback.js?v=13"></script>
+<script src="assets/js/feedback-config.js?v=14"></script>
+<script src="assets/js/feedback.js?v=14"></script>
 </body>
 </html>

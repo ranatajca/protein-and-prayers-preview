@@ -3,46 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Community — Protein & Prayers</title>
-<meta name="description" content="Clean, timeless training wear for every body. Strong in body. Calm in spirit.">
+<title>Community · Protein &amp; Prayers</title>
+<meta name="description" content="Training wear for every body. Strong in body. Calm in spirit.">
 <link rel="icon" href="assets/logo/mark-hunter.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=13">
-<link rel="stylesheet" href="assets/css/pages.css?v=13">
-<link rel="stylesheet" href="assets/css/feedback.css?v=13">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="https://zevrvzqgkxzqacvjuucy.supabase.co/storage/v1/object/public/pp-assets/hero2/hero.webp">
+<link rel="stylesheet" href="assets/css/store.css?v=14">
+<link rel="stylesheet" href="assets/css/feedback.css?v=14">
 </head>
-<body data-page="community" class="has-cursor">
+<body data-page="community">
 
-<section class="phero"><img src="assets/img/group.jpg" alt="">
-  <div class="in"><span class="crumbs-in">Saturday Training Club</span><h1 data-split>Rise<br>together.</h1><p>A community for people who lift, from first session to lifelong training. Free to join. No experience needed. Everyone starts somewhere.</p>
-  <a class="btn" href="#join" style="margin-top:26px">Save my spot →</a></div></section>
-<section class="count-strip"><div><b data-count="2400" data-suffix="+">0</b><span>Members (sample)</span></div><div><b data-count="38">0</b><span>Free sessions this year</span></div><div><b data-count="100" data-suffix="%">0</b><span>Welcome, every level</span></div></section>
-<div class="sec-t"><h2 data-split>Upcoming sessions</h2><span class="label">Free · All levels</span></div>
-<section class="events">
-  <div class="ev"><span class="d">14</span><span class="m">Dec · Saturday · 8:00am</span><h3>Strength basics</h3><p>Squat, hinge, press. Coached in small groups, with time to ask anything.</p><span class="spots"><b>12 of 20</b> spots taken</span><a class="btn" href="#join">Save my spot</a></div>
-  <div class="ev"><span class="d">21</span><span class="m">Dec · Saturday · 8:00am</span><h3>Mobility &amp; breath</h3><p>Forty minutes of slow mobility, then ten minutes of quiet. The calm half of training.</p><span class="spots"><b>8 of 20</b> spots taken</span><a class="btn" href="#join">Save my spot</a></div>
-  <div class="ev"><span class="d">04</span><span class="m">Jan · Saturday · 9:00am</span><h3>New Year, day one</h3><p>Your first session of the year, with people who've been exactly where you are.</p><span class="spots"><b>15 of 30</b> spots taken</span><a class="btn" href="#join">Save my spot</a></div>
+<section class="story-hero"><img src="assets/img/bench-pair.jpg" alt="Two members training together"><div class="in"><span class="caps" style="color:var(--bone)">Saturday Training Club</span><h1 class="h-serif">Rise together.</h1><a class="btn light" href="#events" style="margin-top:24px">Save my spot</a></div></section>
+<section class="sec" id="events"><div class="sec-h fade"><h2>Upcoming sessions</h2><span class="muted" style="font-size:12px">Free · All levels</span></div>
+<div class="ev-grid">
+  <div class="ev fade"><span class="d">14 Dec</span><span class="caps muted">Saturday · 8:00am</span><h3>Strength basics</h3><button class="btn line" onclick="ppToast('Spot saved')">Save my spot</button></div>
+  <div class="ev fade"><span class="d">21 Dec</span><span class="caps muted">Saturday · 8:00am</span><h3>Mobility &amp; breath</h3><button class="btn line" onclick="ppToast('Spot saved')">Save my spot</button></div>
+  <div class="ev fade"><span class="d">04 Jan</span><span class="caps muted">Saturday · 9:00am</span><h3>New Year, day one</h3><button class="btn line" onclick="ppToast('Spot saved')">Save my spot</button></div>
+</div></section>
+<section class="split" style="margin-bottom:72px">
+  <div class="tile fade"><img src="assets/img/squat-bar.jpg" alt="" loading="lazy"></div>
+  <div class="tile fade"><img src="assets/img/hero-gym.jpg" alt="" loading="lazy"></div>
 </section>
-<div class="sec-t"><h2 data-split>Member stories</h2><span class="label">Real people · sample stories</span></div>
-<section class="stories">
-  <div class="st"><img src="assets/img/squat-rack.jpg" alt=""><div><q>I came for the workouts. I stayed for the people.</q><span>Community member · sample</span></div></div>
-  <div class="st"><img src="assets/img/bench-pair.jpg" alt=""><div><q>Nobody cared what I looked like. They cared that I showed up.</q><span>Community member · sample</span></div></div>
-  <div class="st"><img src="assets/img/stretch.jpg" alt=""><div><q>Hard days count too. This place taught me that.</q><span>Community member · sample</span></div></div>
-</section>
-<section class="club" id="join"><img class="bigmark" src="assets/logo/mark-cream.png" alt=""><span class="label" style="color:var(--camel);position:relative">Free · Every Saturday</span>
-  <h2 style="margin-top:20px">Your first<br>step is here.</h2><p>Join the club and get our free <b>Five cues for a calmer, stronger squat</b> guide, plus first access to sessions and new drops.</p>
-  <form onsubmit="event.preventDefault();ppToast('You\'re in. Your squat guide is on its way.')"><input type="email" placeholder="Your email" required><button>Join free</button></form></section>
+<section class="quote"><q class="fade">Nobody cared what I looked like. They cared that I showed up.</q><span class="caps fade">Club member · sample</span></section>
 
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="assets/js/products.js?v=13"></script>
-<script src="assets/js/layout.js?v=13"></script>
-<script src="assets/js/store.js?v=13"></script>
-<script src="assets/js/main.js?v=13"></script>
+<script src="assets/js/products.js?v=14"></script>
+<script src="assets/js/pp.js?v=14"></script>
+<script>
 
-<script src="assets/js/feedback-config.js?v=13"></script>
-<script src="assets/js/feedback.js?v=13"></script>
+</script>
+<script src="assets/js/feedback-config.js?v=14"></script>
+<script src="assets/js/feedback.js?v=14"></script>
 </body>
 </html>

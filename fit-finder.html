@@ -3,65 +3,46 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Fit Finder — Protein & Prayers</title>
-<meta name="description" content="Clean, timeless training wear for every body. Strong in body. Calm in spirit.">
+<title>Fit Finder · Protein &amp; Prayers</title>
+<meta name="description" content="Training wear for every body. Strong in body. Calm in spirit.">
 <link rel="icon" href="assets/logo/mark-hunter.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=13">
-<link rel="stylesheet" href="assets/css/pages.css?v=13">
-<link rel="stylesheet" href="assets/css/feedback.css?v=13">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="https://zevrvzqgkxzqacvjuucy.supabase.co/storage/v1/object/public/pp-assets/hero2/hero.webp">
+<link rel="stylesheet" href="assets/css/store.css?v=14">
+<link rel="stylesheet" href="assets/css/feedback.css?v=14">
 </head>
-<body data-page="fit-finder" class="has-cursor">
+<body data-page="fit-finder">
 
-<section class="quiz">
-  <div class="vis"><img id="qImg" src="assets/img/squat-window.jpg" alt=""></div>
-  <div class="q" id="quiz"></div>
-</section>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="assets/js/products.js?v=13"></script>
-<script src="assets/js/layout.js?v=13"></script>
-<script src="assets/js/store.js?v=13"></script>
-<script src="assets/js/main.js?v=13"></script>
+<section class="quiz"><div class="vis"><img id="qImg" src="" alt=""></div><div class="q" id="q"></div></section>
+
+<script src="assets/js/products.js?v=14"></script>
+<script src="assets/js/pp.js?v=14"></script>
 <script>
-(function(){
- const Q=[
-  {t:'What do you train?',h:'Pick the one you do most. There are no wrong answers.',img:'squat-window',o:[['Lifting &amp; strength','Squats, deadlifts, heavy days'],['Boxing &amp; HIIT','Fast, sweaty, lots of movement'],['Yoga &amp; mobility','Slow, stretchy, calm'],['Just starting','Everyone starts somewhere']]},
-  {t:'How do you like it to fit?',h:'Think about the piece you always reach for.',img:'lunge',o:[['Close','Supportive, sculpted'],['Regular','Skims the body'],['Relaxed','Room to breathe'],['Oversized','Borrowed-from-someone feel']]},
-  {t:'What usually goes wrong?',h:'We built this brand around these exact problems.',img:'stretch',o:[['Waistbands dig in','Or roll down mid-squat'],['Tops are too short','Or tight across the bust'],['Fabric feels like plastic','Hot, sweaty, rough'],['Nothing, I just want great basics','Fair enough']]},
-  {t:'Your usual size in other brands?',h:'Lululemon, Alo, Gymshark, anything you know.',img:'bench-pair',o:[['XS – S',''],['M – L',''],['XL – 2XL',''],['3XL – 4XL','']]},
-  {t:'Shopping for…',h:'So we show you the right cuts.',img:'group',o:[['Women’s',''],['Men’s',''],['Both','']]}
- ];
- let i=0; const a=[];
- const el=document.getElementById('quiz');
- function prog(){return '<div class="prog">'+Q.map((_,k)=>'<i class="'+(k<=i?'on':'')+'"></i>').join('')+'</div>';}
- function show(){
-  if(i>=Q.length) return result();
-  const q=Q[i]; qImg.style.opacity=0; setTimeout(()=>{qImg.src='assets/img/'+q.img+'.jpg';qImg.style.opacity=.75;},300);
-  el.innerHTML=prog()+'<span class="label" style="color:var(--camel)">Fit Finder · '+(i+1)+' of '+Q.length+'</span><h2 style="margin-top:14px">'+q.t+'</h2><p class="hint">'+q.h+'</p><div class="opts">'+q.o.map((o,k)=>'<button class="opt-b'+(a[i]===k?' on':'')+'" data-k="'+k+'">'+o[0]+(o[1]?'<small>'+o[1]+'</small>':'')+'</button>').join('')+'</div><div class="qnav"><button class="label" '+(i?'':'style="visibility:hidden"')+' id="qBack">← Back</button><span class="muted">Takes about 60 seconds</span></div>';
-  el.querySelectorAll('.opt-b').forEach(b=>b.onclick=()=>{a[i]=+b.dataset.k;b.classList.add('on');setTimeout(()=>{i++;show();},260);});
-  const bk=document.getElementById('qBack'); if(bk) bk.onclick=()=>{i=Math.max(0,i-1);show();};
-  if(window.gsap) gsap.from(el.children,{y:24,opacity:0,stagger:.05,duration:.6,ease:'power3.out'});
- }
- function result(){
-  const sizeMap=[['XS','S'],['M','L'],['XL','2XL'],['3XL','4XL']][a[3]||1];
-  const fit=a[1]; const size= fit===0? sizeMap[0] : fit>=2? sizeMap[1] : sizeMap[0];
-  const who=a[4]; const P=PP_PRODUCTS.filter(p=>who===2||(who===0?p.gender==='Women'||p.id==='summit-tee':p.gender==='Men'||p.id==='summit-hoodie'));
-  const prefer={0:['everyday-legging','steady-set','summit-tee','heavy-day-tee'],1:['steady-set','everyday-legging','step-quarter-zip'],2:['grace-pant','summit-hoodie','grounded-crew'],3:['summit-tee','everyday-legging','grounded-crew']}[a[0]||0];
-  const picks=[...P].sort((x,y)=>(prefer.indexOf(x.id)<0?9:prefer.indexOf(x.id))-(prefer.indexOf(y.id)<0?9:prefer.indexOf(y.id))).slice(0,3);
-  const why=['Our waistbands are high, flat and brushed. They stay put through squats and never dig in.','Every top is cut longer, with room across the bust and shoulders.','Brushed, breathable knits. Soft from day one and still soft at month six.','Clean, timeless pieces you’ll wear for years.'][a[2]||0];
-  qImg.src='assets/img/hoodie-ball.jpg';
-  el.innerHTML='<div class="prog">'+Q.map(()=>'<i class="on"></i>').join('')+'</div><span class="label" style="color:var(--camel)">Your fit</span><h2 style="margin-top:14px">We’d start you in a '+size+'.</h2><p class="hint">'+why+' And if it’s not right, the Fit Promise means a free exchange.</p><div class="result">'+picks.map(p=>'<div class="pick"><a class="im" href="product.html?p='+p.id+'"><img src="'+p.img+'" alt=""></a><div><h3>'+p.name+'</h3><span class="size">Your size: '+size+'</span><p class="muted">'+p.fit+'</p><div style="display:flex;gap:10px;margin-top:12px"><button class="btn" data-addsz="'+p.id+'">Add '+size+' · $'+p.price+'</button><a class="label" href="product.html?p='+p.id+'" style="align-self:center;border-bottom:1px solid">Details</a></div></div></div>').join('')+'</div><div class="qnav"><button class="label" id="again">↺ Start again</button><span class="muted">Add all 3 and save 15%</span></div>';
-  el.querySelectorAll('[data-addsz]').forEach(b=>b.onclick=()=>ppBag.add(b.dataset.addsz,size));
-  document.getElementById('again').onclick=()=>{i=0;a.length=0;show();};
-  if(window.gsap) gsap.from('.pick',{x:40,opacity:0,stagger:.1,duration:.8,ease:'power3.out'});
- }
- show();
-})();
+
+const {P,$,money}=PP;const Q=[
+ ['Who are you shopping for?',['Women','Men'],PP_IMG.hero],
+ ['What do you train?',['Lifting','Mobility & yoga','Cardio','A bit of everything'],'assets/img/deadlift.jpg'],
+ ['Your usual size?',['XS–S','M–L','XL–2XL','3XL+'],'assets/img/squat-rack.jpg'],
+ ['How do you like it to fit?',['Close','Relaxed'],'assets/img/stretch.jpg']];
+const A=[];let i=0;
+function draw(){
+  if(i>=Q.length)return done();
+  const [t,o,img]=Q[i];$('#qImg').src=img;
+  $('#q').innerHTML=`<div class="prog">${Q.map((_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('')}</div><span class="caps muted">${i+1} / ${Q.length}</span><h2 class="h-serif">${t}</h2><div class="opts">${o.map(x=>`<button class="opt-b">${x}</button>`).join('')}</div>${i?'<button class="ul" style="margin-top:24px;align-self:flex-start" id="back">Back</button>':''}`;
+}
+$('#q').onclick=e=>{const b=e.target.closest('.opt-b');if(b){A[i]=b.textContent;i++;draw();}if(e.target.id==='back'){i--;draw();}};
+function done(){
+  const sizes={'XS–S':'S','M–L':'M','XL–2XL':'XL','3XL+':'3XL'};let s=sizes[A[2]]||'M';
+  const picks=P.filter(p=>p.gender===A[0]).slice(0,3);$('#qImg').src=A[0]==='Men'?PP_IMG.men:PP_IMG.women;
+  $('#q').innerHTML=`<span class="caps muted">Your fit</span><h2 class="h-serif">Size ${s}${A[3]==='Relaxed'?' · relaxed':''}</h2>`+picks.map(p=>`<a class="pick" href="product.html?p=${p.id}"><div class="im"><img src="${p.img}" alt=""></div><div><h3>${p.name}</h3><span class="muted">${money(p.price)}</span><br><button class="ul" style="margin-top:10px" data-fit="${p.id}">Add size ${s}</button></div></a>`).join('')+`<button class="ul" style="margin-top:24px;align-self:flex-start" id="again">Start again</button>`;
+  $('#q').querySelectorAll('[data-fit]').forEach(b=>b.onclick=e=>{e.preventDefault();ppBag.add(b.dataset.fit,s);});
+  $('#again').onclick=()=>{i=0;A.length=0;draw();};
+}
+draw();
+
 </script>
-<script src="assets/js/feedback-config.js?v=13"></script>
-<script src="assets/js/feedback.js?v=13"></script>
+<script src="assets/js/feedback-config.js?v=14"></script>
+<script src="assets/js/feedback.js?v=14"></script>
 </body>
 </html>
