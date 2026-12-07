@@ -228,7 +228,8 @@ footer.site a:hover{color:var(--camel)}
 .hero .layer.ppl{background-size:cover}
 .hero .mist{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 30% 80%,rgba(244,239,230,.25),transparent 60%);mix-blend-mode:screen}
 .lu .fig.dof{filter:blur(2px) saturate(.9)}
-.lu .reflect{position:absolute;left:0;right:0;bottom:0;height:6%;background:linear-gradient(rgba(22,36,23,.06),transparent);pointer-events:none}
+.lu .reflect{display:none}
+.bag-open .fb-dock{opacity:0;pointer-events:none}
 .lu canvas.liquid{position:absolute;inset:0;z-index:15;pointer-events:none;opacity:0}
 .ripple{filter:url(#pp-ripple)}
 

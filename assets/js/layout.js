@@ -84,7 +84,7 @@
     $('#bagUp').innerHTML = b.length && sug.length ? `<p class="label">${t.styles < 3 ? `Add ${3 - t.styles} more style${3 - t.styles > 1 ? 's' : ''} and save 15%` : 'Pairs well with'}</p>` +
       sug.map(p => `<div class="up"><img src="${p.img}" alt=""><div><b>${p.name}</b><span>${money(p.price)}</span></div><button data-add="${p.id}">+ Add</button></div>`).join('') : '';
   }
-  function openBag(v) { $('#bag').classList.toggle('open', v); $('#bagScrim').classList.toggle('on', v); }
+  function openBag(v) { $('#bag').classList.toggle('open', v); $('#bagScrim').classList.toggle('on', v); document.documentElement.classList.toggle('bag-open', v); }
   window.ppOpenBag = openBag;
   document.addEventListener('click', e => {
     if (e.target.closest('#bagBtn')) { e.preventDefault(); openBag(true); }
