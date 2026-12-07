@@ -47,6 +47,7 @@
       .to('.hero .copy', { y: -140, opacity: 0, ease: 'none' }, 0)
       .to('.hero .mark', { y: -220, opacity: 0, rotate: -4, ease: 'none' }, 0)
       .to('.hero .scroll-cue', { opacity: 0 }, 0)
+      .to('#heroPpl, .hero .mist', { opacity: 0, ease: 'none' }, .22)
       .to('.hero .people', { opacity: 1, scale: 1.08, ease: 'none' }, .25)
       .to('.hero .shade', { background: 'linear-gradient(90deg,rgba(22,36,23,.55),rgba(22,36,23,.55))' }, .3)
       .to('.hero .second', { opacity: 1, ease: 'none' }, .55)

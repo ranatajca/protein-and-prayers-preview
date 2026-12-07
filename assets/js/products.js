@@ -1,5 +1,6 @@
 // Sample products for the preview. Names, prices and details are placeholders until Leah sends her range.
-window.PP_MODEL_BASE = "https://zevrvzqgkxzqacvjuucy.supabase.co/storage/v1/object/public/pp-assets/models/";
+window.PP_MODEL_BASE = "https://zevrvzqgkxzqacvjuucy.supabase.co/storage/v1/object/public/pp-assets/models4k/";
+window.PP_HERO = { bg: "https://zevrvzqgkxzqacvjuucy.supabase.co/storage/v1/object/public/pp-assets/hero/bg.webp", ppl: "https://zevrvzqgkxzqacvjuucy.supabase.co/storage/v1/object/public/pp-assets/hero/ppl.webp" };
 var PP_MODEL_BASE = window.PP_MODEL_BASE;
 window.PP_PRODUCTS = [
   { id: "summit-tee", name: "The Summit Tee", price: 58, img: PP_MODEL_BASE + "summit-tee.webp", mk: {x:62,y:26,w:9}, gender: "Men",

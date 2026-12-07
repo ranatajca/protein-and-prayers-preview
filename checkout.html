@@ -8,9 +8,9 @@
 <link rel="icon" href="assets/logo/mark-hunter.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=9">
-<link rel="stylesheet" href="assets/css/pages.css?v=9">
-<link rel="stylesheet" href="assets/css/feedback.css?v=9">
+<link rel="stylesheet" href="assets/css/style.css?v=10">
+<link rel="stylesheet" href="assets/css/pages.css?v=10">
+<link rel="stylesheet" href="assets/css/feedback.css?v=10">
 </head>
 <body data-page="checkout" class="has-cursor" data-nofooter data-noheader>
 <div class="sample-bar">Checkout preview · Shopify handles real payments securely · nothing here is charged</div>
@@ -32,16 +32,16 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="assets/js/products.js?v=9"></script>
-<script src="assets/js/layout.js?v=9"></script>
-<script src="assets/js/store.js?v=9"></script>
-<script src="assets/js/main.js?v=9"></script>
+<script src="assets/js/products.js?v=10"></script>
+<script src="assets/js/layout.js?v=10"></script>
+<script src="assets/js/store.js?v=10"></script>
+<script src="assets/js/main.js?v=10"></script>
 <script>(function(){let b=ppBag.items(); if(!b.length){ppBag.add('everyday-legging','M',0,1,false);ppBag.add('summit-tee','L',0,1,false);b=ppBag.items();}
 function draw(){const t=ppBag.totals(); coLines.innerHTML=ppBag.items().map(i=>{const p=PP_PRODUCTS.find(x=>x.id===i.id);return `<div class="line"><div class="im"><img src="${p.img}" alt=""><span class="q">${i.qty}</span></div><div><b style="font-weight:500">${p.name}</b><div class="muted" style="font-size:12px">${p.colours[i.colour][0]} · ${i.size}</div></div><span>${ppMoney(p.price*i.qty)}</span></div>`}).join('');
  coTots.innerHTML=`<div class="row"><span>Subtotal</span><span>${ppMoney(t.sub)}</span></div>${t.bundle?`<div class="row" style="color:var(--oxblood)"><span>Set saving</span><span>−${ppMoney(t.bundle)}</span></div>`:''}<div class="row"><span>Shipping</span><span>${t.ship?ppMoney(t.ship):'Free'}</span></div><div class="row tot"><span>Total</span><span>USD ${ppMoney(t.total)}</span></div>${t.toFree>0?`<p class="muted" style="font-size:13px">Add ${ppMoney(t.toFree)} more for free shipping.</p>`:''}`;
  shipopt.innerHTML=`<label><span><input type="radio" name="s" checked style="width:auto"> Standard · 3–5 days</span><span>${t.ship?'$8':'Free'}</span></label><label><span><input type="radio" name="s" style="width:auto"> Express · 1–2 days</span><span>$18</span></label>`;}
 draw(); document.addEventListener('click',()=>setTimeout(draw,50));})();</script>
-<script src="assets/js/feedback-config.js?v=9"></script>
-<script src="assets/js/feedback.js?v=9"></script>
+<script src="assets/js/feedback-config.js?v=10"></script>
+<script src="assets/js/feedback.js?v=10"></script>
 </body>
 </html>

@@ -39,9 +39,10 @@ header.site .tools{display:flex;justify-content:flex-end;gap:24px;align-items:ce
 .hero{position:relative;height:150vh}
 .hero .stick{position:sticky;top:0;height:100vh;overflow:hidden;background:var(--hunter)}
 .hero .layer{position:absolute;inset:-6%;background-size:cover;background-position:center;will-change:transform}
-.hero .sky{background-image:url(../img/summit-valley.jpg);filter:saturate(.8)}
+.hero .sky{background-image:url(../img/summit-valley.jpg);background-position:62% 50%}
+.hero .layer.ppl{background-position:62% 50%}
 .hero .people{background-image:url(../img/hero-gym.jpg);opacity:0}
-.hero .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(22,36,23,.82) 0%,rgba(22,36,23,.35) 55%,rgba(22,36,23,.05) 100%)}
+.hero .shade{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(22,36,23,.78) 0%,rgba(22,36,23,.3) 50%,rgba(22,36,23,0) 80%)}
 .hero .copy{position:absolute;left:7vw;bottom:13vh;color:var(--cream);max-width:1000px;z-index:3}
 .hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(52px,8.2vw,132px);line-height:.92;letter-spacing:-.01em}
 .hero h1 .line{display:block;overflow:hidden;padding-bottom:.16em;margin-bottom:-.16em}
