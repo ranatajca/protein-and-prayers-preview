@@ -1,0 +1,12 @@
+{
+  "layout": "pp",
+  "sections": {
+    "main": {
+      "type": "pp-main",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

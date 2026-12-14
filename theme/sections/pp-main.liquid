@@ -1,0 +1,12 @@
+<script>
+window.PPR={t:{{ template.name | json }}{% if template.name == 'collection' %},h:{{ collection.handle | json }},title:{{ collection.title | json }},desc:{{ collection.description | strip_html | strip | json }},ids:{{ collection.products | map: 'handle' | json }}{% elsif template.name == 'product' %},h:{{ product.handle | json }},title:{{ product.title | json }}{% elsif template.name == 'page' %},h:{{ page.handle | json }},title:{{ page.title | json }}{% endif %}};
+</script>
+{% if template.name == 'page' %}<template id="pgContent">{{ page.content }}</template>{% endif %}
+<noscript>
+{% if template.name == 'product' %}<h1>{{ product.title }}</h1><p>{{ product.price | money }}</p>{{ product.description }}
+{% elsif template.name == 'collection' %}<h1>{{ collection.title }}</h1><ul>{% for p in collection.products %}<li><a href="{{ p.url }}">{{ p.title }}</a> {{ p.price | money }}</li>{% endfor %}</ul>
+{% elsif template.name == 'page' %}<h1>{{ page.title }}</h1>{{ page.content }}{% endif %}
+</noscript>
+{% schema %}
+{"name":"Protein & Prayers page","settings":[]}
+{% endschema %}

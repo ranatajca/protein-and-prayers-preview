@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% if template.name == 'index' %}Protein &amp; Prayers · Strong in body. Calm in spirit.{% else %}{{ page_title | escape }} · Protein &amp; Prayers{% endif %}</title>
+{% if page_description %}<meta name="description" content="{{ page_description | escape }}">{% endif %}
+<link rel="canonical" href="{{ canonical_url }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+{{ 'pp.css' | asset_url | stylesheet_tag }}
+{{ content_for_header }}
+</head>
+<body class="{% unless template.name == 'index' %}coll-view{% endunless %}">
+
+<div class="pre{% unless template.name == 'index' %} gone{% endunless %}" id="pre"><div class="pi" style="display:grid;justify-items:center"><img class="m" src="{{ 'pp-mark-hunter.png' | file_img_url: '600x' }}" alt=""><div class="w">Protein &amp; Prayers</div></div></div>
+
+<div class="promo" id="promo"><span class="on">Free shipping over $100</span><span>Buy any 3 styles, <b>save 15%</b></span><span>Free exchanges for 30 days</span></div>
+<header class="nav" id="nav">
+  <nav><a href="/collections/women" data-r="women">Women</a><a href="/collections/men" data-r="men">Men</a><a href="/collections/new-in" data-r="new-in">New In</a><a href="/collections/accessories" data-r="accessories">Accessories<span class="soon">Soon</span></a><a href="/pages/our-story" data-r="story">Our Story</a></nav>
+  <button class="mb lbl" id="mBtn" style="justify-self:start">Menu</button>
+  <a class="logo" href="/" aria-label="Protein &amp; Prayers home"><img class="l" src="{{ 'pp-logo-cream.png' | file_img_url: '600x' }}" alt="Protein &amp; Prayers"><img class="d" src="{{ 'pp-logo-hunter.png' | file_img_url: '600x' }}" alt=""></a>
+  <div class="tools"><button class="hm" id="joinBtn">Join</button><button class="bag" id="bagBtn">Bag<b><i id="bagN">0</i></b></button></div>
+</header>
+<div class="mnav" id="mnav"><a href="/">Home</a><a href="/collections/women">Women</a><a href="/collections/men">Men</a><a href="/collections/new-in">New In</a><a href="/collections/accessories">Accessories <span class="soon">Soon</span></a><a href="/pages/our-story">Our Story</a><a href="/pages/community">Community</a><a href="/pages/fit-finder">Fit Finder</a></div>
+
+{% if template.name == 'index' %}<main id="home">
+<section class="hero" id="top">
+  <div class="ph" id="heroPh"><div class="zm" id="heroZm"><img class="bg" id="heroImg" src="{{ 'pp-group.jpg' | file_img_url: '2000x' }}" alt="Three athletes in Protein &amp; Prayers training wear"><div id="hsLayer"></div></div></div>
+  <div class="sh"></div>
+  <div class="word serif" id="heroWord">Protein &amp; Prayers</div>
+  <div class="look"><i></i>Tap to shop the look</div>
+  <div class="in">
+    <h1 class="serif"><span><em>Strong in body.</em></span><span><em>Calm in spirit.</em></span></h1>
+    <div class="ctas"><a class="btn" href="/collections/women">Shop Women</a><a class="btn ln" href="/collections/men">Shop Men</a></div>
+  </div>
+  <div class="hcard" id="hcard"></div>
+</section>
+
+<section class="mq"><div class="row" data-mq=""></div></section>
+
+<section class="lu" id="lineup">
+  <div class="lu-h"><h2 class="serif">The Line-Up</h2><div class="lu-tabs" id="luTabs"><button class="on" data-g="all">All</button><button data-g="W">Women</button><button data-g="M">Men</button></div></div>
+  <div class="lu-g">
+    <div class="stage" id="stage"><span class="ctr"><span id="ctr"></span><span class="bar"><i id="ctrBar"></i></span></span><span class="hint">Keep scrolling to meet the line-up</span><button class="arw p" id="prev" aria-label="Previous">←</button><button class="arw x" id="next" aria-label="Next">→</button></div>
+    <div class="info"><div class="in" id="luInfo"></div><button class="add" id="luAdd"><span>Add to bag</span><span id="luAddP"></span></button></div>
+  </div>
+</section>
+
+<section class="win" id="win"><div class="stk">
+  <div class="pre-t" id="winPre"><span class="lbl" style="color:var(--mute)">New · Seamless</span><h2 class="serif">Made to move.</h2></div>
+  <div class="frame" id="winFrame"><img id="winImg" src="{{ 'pp-back.jpg' | file_img_url: '2000x' }}" alt="Athlete lifting in the sage Seamless Short and bra"></div>
+  <div class="t" id="winT"><span class="lbl">Seamless Short · Sage · $64</span><h2 class="serif">Built to<br>be seen.</h2><button class="btn" data-qv="w-short">Shop the set</button></div>
+</div></section>
+
+<section class="gal" id="gallery">
+  <div class="gal-h"><h2 class="serif">Just Dropped</h2><a class="lbl" href="/collections/new-in" style="border-bottom:1px solid">Shop New In</a></div>
+  <div class="track" id="track"></div>
+</section>
+
+<section class="split">
+  <a class="arch rvl" href="/collections/women" data-py="-6"><img src="{{ 'pp-squat-rack.jpg' | file_img_url: '2000x' }}" alt="Woman squatting in the rack" data-py="10"><div class="t"><h3 class="serif">Women</h3><span class="btn">Shop Women</span></div></a>
+  <a class="arch r rvl" href="/collections/men" data-py="6"><img src="{{ 'pp-hoodie-ball.jpg' | file_img_url: '2000x' }}" alt="Man training with a medicine ball" data-py="10"><div class="t"><h3 class="serif">Men</h3><span class="btn">Shop Men</span></div></a>
+</section>
+
+<section class="set" id="set">
+  <div><span class="lbl" style="color:var(--bone)">Limited offer</span><h2 class="serif" style="margin-top:14px">Build your<br>set. Save 15%.</h2><p>Any three styles. Applied in the bag.</p><a class="btn" href="/collections/women">Start building</a></div>
+  <div class="fan" id="fan">
+    <figure data-qv="w-bra"><img src="{{ 'pp-bar-back.jpg' | file_img_url: '2000x' }}" alt=""><figcaption>Bra</figcaption></figure>
+    <figure data-qv="w-legging"><img src="{{ 'pp-squat-window.jpg' | file_img_url: '2000x' }}" alt=""><figcaption>Legging</figcaption></figure>
+    <figure data-qv="m-summit"><img src="{{ 'pp-lunge-db.jpg' | file_img_url: '2000x' }}" alt=""><figcaption>Tee</figcaption></figure>
+  </div>
+</section>
+
+<section class="why" id="why"><div class="stk">
+  <div class="pin"><img class="on" src="{{ 'pp-squat-close.jpg' | file_img_url: '2000x' }}" alt=""><img src="{{ 'pp-stretch.jpg' | file_img_url: '2000x' }}" alt=""><img src="{{ 'pp-bar-back.jpg' | file_img_url: '2000x' }}" alt=""></div>
+  <div class="txt">
+    <div class="t on"><span class="lbl">Everyday Legging</span><h3 class="serif">Squat-proof.</h3></div>
+    <div class="t"><span class="lbl">Brushed knit</span><h3 class="serif">Soft.<br>Never plastic.</h3></div>
+    <div class="t"><span class="lbl">Every set</span><h3 class="serif">Holds through<br>heavy lifts.</h3></div>
+    <div class="dots"><i class="on"></i><i></i><i></i></div>
+  </div>
+</div></section>
+
+<section class="mq dk"><div class="row" data-mq="dk"></div></section>
+
+<section class="mtn">
+  <img class="bg" src="{{ 'pp-summit-valley.jpg' | file_img_url: '2000x' }}" alt="" data-py="12">
+  <div class="in" data-py="-18"><img class="mk" src="{{ 'pp-mark-cream.png' | file_img_url: '600x' }}" alt=""><h2 class="serif">Everyone starts<br>somewhere.</h2><a class="btn ln" href="/collections/new-in">Start here</a></div>
+</section>
+
+<section class="wall"><div class="wall-h"><h2 class="serif">Real people. Real reps.</h2><p class="lbl">#ProteinAndPrayers</p></div>
+  <div class="wrow" data-wall="-1" id="wall1"></div><div class="wrow" data-wall="1" id="wall2"></div>
+  <p style="text-align:center;font-size:11px;color:var(--mute);margin-top:18px">Sample handles</p>
+</section>
+
+</main>{% endif %}
+
+
+<div id="coll"></div>
+{{ content_for_layout }}
+
+<section class="trust"><div>Free shipping over $100</div><div>Free exchanges</div><div>Shot on real people</div><div>XS–4XL</div></section>
+<footer>
+  <div class="cols">
+    <div><img src="{{ 'pp-logo-stacked-cream.png' | file_img_url: '600x' }}" alt="Protein &amp; Prayers"><form class="join" data-join><input type="email" placeholder="Email for 15% off your first set" required><button>Join</button></form></div>
+    <div><h4>Shop</h4><ul><li><a href="/collections/women">Women</a></li><li><a href="/collections/men">Men</a></li><li><a href="/collections/new-in">New In</a></li><li><a href="/collections/accessories">Accessories</a></li></ul></div>
+    <div><h4>Help</h4><ul><li><a href="/pages/fit-finder">Fit Finder</a></li><li><a href="/pages/size-guide">Size guide</a></li><li><a href="/pages/shipping-returns">Shipping &amp; returns</a></li><li><a href="/pages/faq">FAQ</a></li><li><a href="/pages/contact">Contact</a></li></ul></div>
+    <div><h4>Brand</h4><ul><li><a href="/pages/our-story">Our story</a></li><li><a href="/pages/community">Community</a></li></ul></div>
+  </div>
+  <div class="base"><span>© 2026 Protein &amp; Prayers</span><span>Strong in body. Calm in spirit.</span></div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Bag"><div class="dh"><span class="lbl">Your bag</span><button id="dX" aria-label="Close">×</button></div>
+  <div class="ship" id="ship"></div><div class="items" id="items"></div>
+  <div class="df"><div class="row"><span>Subtotal</span><span id="dSub"></span></div><div class="row" id="dSaveRow"><span>Discount</span><span id="dSave"></span></div><div class="row tot"><span>Total</span><span id="dTot"></span></div><button class="btn dk full" id="coBtn">Checkout</button></div></aside>
+<div class="modal" id="qv"><div class="box"><button class="x" data-close aria-label="Close">×</button><div class="qv-im"><img id="qvImg" alt=""></div><div class="qv-tx" id="qvTx"></div></div></div>
+<div class="modal" id="wel"><div class="box wel"><button class="x" data-close aria-label="Close">×</button><div class="ar"><img src="{{ 'pp-squat-window.jpg' | file_img_url: '2000x' }}" alt=""></div><div class="tx"><span class="lbl" style="color:var(--mute)">Welcome in</span><h3 class="serif">15% off your<br>first set.</h3><p style="color:var(--mute)">Join the club for early drops and Saturday sessions.</p><form data-join><input type="email" placeholder="Email address" required><button class="btn dk">Unlock 15%</button></form><button class="no" data-close>No thanks</button></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+window.PPF={{ '__N__' | file_url | json }};
+window.PPP=[{% for p in collections.all.products limit: 50 %}{id:{{ p.handle | json }},n:{{ p.title | json }},p:{{ p.price | divided_by: 100.0 }},g:{% if p.tags contains 'Men' %}'M'{% else %}'W'{% endif %},c:{{ p.type | json }},a:{% if p.featured_image %}{{ p.featured_image | image_url: width: 1400 | json }}{% else %}""{% endif %},b:{% if p.images.size > 1 %}{{ p.images[1] | image_url: width: 1400 | json }}{% elsif p.featured_image %}{{ p.featured_image | image_url: width: 1400 | json }}{% else %}""{% endif %},tag:{% if p.tags contains 'Best seller' %}'Best seller'{% elsif p.tags contains 'New' %}'New'{% else %}''{% endif %},isNew:{% if p.tags contains 'New' %}1{% else %}0{% endif %},d:{{ p.description | strip_html | strip | json }},on:{{ p.options | json }},vars:[{% for v in p.variants %}{id:{{ v.id }},o:{{ v.options | json }},ok:{{ v.available }},p:{{ v.price | divided_by: 100.0 }}}{% unless forloop.last %},{% endunless %}{% endfor %}]}{% unless forloop.last %},{% endunless %}{% endfor %}];
+window.PPLU={{ collections['line-up'].products | map: 'handle' | json }};
+window.PPNEW={{ collections['new-in'].products | map: 'handle' | json }};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="{{ 'pp.js' | asset_url }}" defer></script>
+</body>
+</html>
