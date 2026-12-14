@@ -2,21 +2,23 @@
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const HAS=!!(window.gsap&&window.ScrollTrigger);if(HAS)gsap.registerPlugin(ScrollTrigger);
+const PS=window.PPS||{};const FS=+PS.freeShip||0,BP=+PS.bundle||0;
 const store={get(k){try{return JSON.parse(sessionStorage.getItem(k))}catch(e){return null}},set(k,v){try{sessionStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const money=n=>'$'+(Math.round(n*100)/100).toFixed(n%1?2:0);
 
 const CC={sage:['Sage','#8C9A80'],hunter:['Hunter','#162417'],oxblood:['Oxblood','#370101'],stone:['Stone','#C9BBA6'],bone:['Bone','#D7D0C0'],charcoal:['Charcoal','#3a3d3a'],olive:['Olive','#5b5f3a'],black:['Black','#111111'],white:['White','#ffffff']};
+(PS.coloursRaw||'').split('\n').forEach(l=>{const m=l.match(/^\s*(.+?)\s*[:=]\s*(#[0-9a-fA-F]{3,8})\s*$/);if(m)CC[m[1].toLowerCase()]=[m[1],m[2]]});
 const C=new Proxy({},{get:(_,k)=>CC[String(k).toLowerCase()]||[String(k),'#9a9a9a']});
 const AP={'everyday-legging':['50% 60%'],'seamless-short':['58% 50%'],'steady-bra':['50% 40%'],'studio-short':['45% 55%'],'sculpt-crop-tee':['24% 30%'],'flow-legging':['50% 50%'],'seamless-set':['55% 40%'],'summit-tee':['50% 40%'],'heavy-day-tee':['50% 40%'],'step-quarter-zip':['50% 35%','55% 30%'],'training-jogger':['50% 50%'],'lifting-tank':['72% 60%'],'summit-short':['50% 75%']};
 const FILES={'pp-back':'pp-back.jpg','mark-cream':'pp-mark-cream.png','mark-hunter':'pp-mark-hunter.png','horizontal-cream':'pp-logo-cream.png','horizontal-hunter':'pp-logo-hunter.png','stacked-cream':'pp-logo-stacked-cream.png',mailer:'pp-summit-valley.jpg'};
 const PPF=window.PPF||'';
-const I=(n,w)=>{n=String(n).replace(/\.(jpg|png)$/,'');const u=PPF.replace('__N__',FILES[n]||('pp-'+n+'.jpg'));return u+(u.includes('?')?'&':'?')+'width='+(w||1600)};
+const I=(n,w)=>{n=String(n).replace(/\.(jpg|png)$/,'');const O=(PS.img||{})[n];if(O)return O.replace(/([?&])width=\d+/,'$1width='+(w||1600));const u=PPF.replace('__N__',FILES[n]||('pp-'+n+'.jpg'));return u+(u.includes('?')?'&':'?')+'width='+(w||1600)};
 const R=window.PPR||{t:'index'};
 const P=(window.PPP||[]).map(p=>{const cI=p.on.findIndex(n=>/colou?r/i.test(n)),sI=p.on.findIndex(n=>/size/i.test(n)),u=i=>i<0?[]:[...new Set(p.vars.map(v=>v.o[i]))];
   return {...p,cI,sI,hasCol:cI>=0,hasSz:sI>=0,col:u(cI),sz:u(sI),ap:(AP[p.id]||[])[0]||'50% 40%',bp:(AP[p.id]||[])[1]||'50% 40%'}});
 const vOf=(p,ci,sz)=>p.vars.find(v=>(!p.hasCol||v.o[p.cI]===p.col[ci])&&(!p.hasSz||v.o[p.sI]===sz));
 const byId=id=>P.find(p=>p.id===id);
-const DESC={Leggings:['Brushed, breathable knit with a high, flat waistband that stays put through squats and lunges.','High rise. Squat-proof. True to size. Two lengths.'],Shorts:['Seamless sculpting knit with a contour seam and a no-dig waistband.','High rise. 5 inch inseam. True to size.'],Bras:['Soft, supportive knit that holds through heavy lifts without squeezing.','Medium support. Fuller-bust options in every size.'],Tops:['Midweight cotton blend, cut with room in the shoulders. Still soft at month six.','Relaxed fit. True to size.'],Sets:['Matching bra and short in seamless sculpting knit. Buy together, save 15%.','Medium support. High rise.'],Layers:['Brushed midweight jersey with a clean quarter zip and thumb loops.','Regular fit. True to size.'],Bottoms:['Heavyweight brushed fabric with a tapered leg and deep pockets.','Regular fit. True to size.']};
+const DESC={Leggings:['Brushed, breathable knit with a high, flat waistband that stays put through squats and lunges.','High rise. Squat-proof. True to size. Two lengths.'],Shorts:['Seamless sculpting knit with a contour seam and a no-dig waistband.','High rise. 5 inch inseam. True to size.'],Bras:['Soft, supportive knit that holds through heavy lifts without squeezing.','Medium support. Fuller-bust options in every size.'],Tops:['Midweight cotton blend, cut with room in the shoulders. Still soft at month six.','Relaxed fit. True to size.'],Sets:['Matching bra and short in seamless sculpting knit.','Medium support. High rise.'],Layers:['Brushed midweight jersey with a clean quarter zip and thumb loops.','Regular fit. True to size.'],Bottoms:['Heavyweight brushed fabric with a tapered leg and deep pockets.','Regular fit. True to size.']};
 const pcard=p=>`<a class="pc" href="/products/${p.id}"><div class="ims">${p.tag?`<span class="tag">${p.tag}</span>`:''}<img src="${p.a}" style="object-position:${p.ap}" alt="${p.n}"><img class="b" src="${p.b}" style="object-position:${p.bp||'50% 40%'}" alt=""><div class="qa"><span>Quick add</span><div>${SZ(p).slice(0,5).map(s=>`<button data-qa="${p.id}">${s}</button>`).join('')}</div></div></div><div class="nm"><span>${p.n}</span><span>${money(p.p)}</span></div><div class="cl">${p.col.length} colour${p.col.length===1?"":"s"}</div><div class="dots">${p.col.map(c=>`<i style="background:${C[c][1]}"></i>`).join('')}</div></a>`;
 document.addEventListener('click',e=>{const q=e.target.closest('[data-qa]');if(q){e.preventDefault();e.stopPropagation();addBag(q.dataset.qa,q.textContent,0)}},true);
 const SZ=p=>p.sz;
@@ -42,7 +44,7 @@ function addBag(id,size,ci){const p=byId(id),v=p&&vOf(p,ci||0,size);if(!v){toast
 function drawBag(){
   const n=cart.item_count,tot=cart.total_price/100,sub=cart.original_total_price/100,save=cart.total_discount/100;
   $('#bagN').textContent=n;
-  $('#ship').innerHTML=(!n?'Free shipping over <b>$100</b>':tot>=100?'<b>Free shipping unlocked</b>':`<b>${money(100-tot)}</b> away from free shipping`)+`<div class="bar"><i style="width:${Math.min(100,tot)}%"></i></div>`;
+  $('#ship').style.display=FS?'':'none';$('#ship').innerHTML=(!n?`Free shipping over <b>${money(FS)}</b>`:tot>=FS?'<b>Free shipping unlocked</b>':`<b>${money(FS-tot)}</b> away from free shipping`)+`<div class="bar"><i style="width:${FS?Math.min(100,tot/FS*100):0}%"></i></div>`;
   $('#items').innerHTML=n?cart.items.map((i,k)=>`<div class="it"><img src="${i.image||''}" alt=""><div><b>${i.product_title}</b><span>${i.variant_title||''}</span><div class="q"><button data-k="${k}" data-d="-1">−</button>${i.quantity}<button data-k="${k}" data-d="1">+</button></div></div><b>${money(i.final_line_price/100)}</b></div>`).join(''):`<div class="empty-bag">Your bag is empty.<br><a class="btn dk" href="/collections/new-in">Shop New In</a></div>`;
   $('#dSub').textContent=money(sub);$('#dSaveRow').style.display=save?'':'none';$('#dSave').textContent='−'+money(save);$('#dTot').textContent=money(tot);
 }
@@ -55,12 +57,12 @@ function wire(root,p,onAdd){let ci=0,sz=p.hasSz?'':'-';const sw=root.querySelect
   if(sw)sw.onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;ci=+b.dataset.i;[...b.parentNode.children].forEach(x=>x.classList.toggle('on',x===b));root.querySelector('[data-cn]').textContent=C[p.col[ci]][0]};
   if(sg)sg.onclick=e=>{const b=e.target.closest('button');if(!b)return;sz=b.textContent;[...b.parentNode.children].forEach(x=>x.classList.toggle('on',x===b))};
   return ()=>{if(!sz){toast('Pick a size');return}onAdd(ci,sz)}}
-function quick(id){const p=byId(id);if(!p)return;$('#qvImg').src=`${p.a}`;$('#qvImg').style.objectPosition=p.ap;
-  $('#qvTx').innerHTML=`<span class="lbl" style="color:var(--mute)">${p.g==='W'?'Women':'Men'} · ${p.c}</span><h3 class="serif">${p.n}</h3><div class="pr">${money(p.p)}</div>${optsHTML(p,0)}<p class="perk">Free exchanges for 30 days</p><button class="btn dk full" data-add>Add to bag · ${money(p.p)}</button><a href="/products/${p.id}" class="lbl" style="margin-top:16px;border-bottom:1px solid;align-self:flex-start" data-close>View full details</a>`;
+function quick(id){const p=byId(id);if(!p){location.href='/collections/new-in';return}$('#qvImg').src=`${p.a}`;$('#qvImg').style.objectPosition=p.ap;
+  $('#qvTx').innerHTML=`<span class="lbl" style="color:var(--mute)">${p.g==='W'?'Women':'Men'} · ${p.c}</span><h3 class="serif">${p.n}</h3><div class="pr">${money(p.p)}</div>${optsHTML(p,0)}${PS.perk2?`<p class="perk">${PS.perk2}</p>`:""}<button class="btn dk full" data-add>Add to bag · ${money(p.p)}</button><a href="/products/${p.id}" class="lbl" style="margin-top:16px;border-bottom:1px solid;align-self:flex-start" data-close>View full details</a>`;
   const go=wire($('#qvTx'),p,(ci,sz)=>addBag(p.id,sz,ci));$('#qvTx').querySelector('[data-add]').onclick=go;open($('#qv'))}
 
-{const s=$$('#promo span');let k=0;setInterval(()=>{s[k].classList.remove('on');k=(k+1)%s.length;s[k].classList.add('on')},3800)}
-if(!store.get('pp-wel'))setTimeout(()=>{if(!openEl){open($('#wel'));store.set('pp-wel',1)}},9000);
+{const s=$$('#promo span');let k=0;if(s[0])s[0].classList.add('on');else $('#promo').style.display='none';if(s.length>1)setInterval(()=>{s[k].classList.remove('on');k=(k+1)%s.length;s[k].classList.add('on')},3800)}
+if(PS.welcome&&!store.get('pp-wel'))setTimeout(()=>{if(!openEl){open($('#wel'));store.set('pp-wel',1)}},9000);
 $('#mBtn').onclick=()=>$('#mnav').classList.toggle('on');$$('#mnav a').forEach(a=>a.onclick=()=>$('#mnav').classList.remove('on'));
 
 const route=R.t==='index'?'':R.t==='collection'?R.h:R.t==='product'?'product-'+R.h:({'our-story':'story','shipping-returns':'shipping'}[R.h]||R.h);
@@ -70,7 +72,7 @@ const reveal=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.
 
 if(R.t==='collection'){
   document.body.classList.add('coll-view');$('#pre').classList.add('gone');
-  const V={women:{t:'Women',im:'squat-window',ip:'50% 50%',f:p=>p.g==='W',line:'Leggings, shorts, bras and sets for every body. Sizes XS–3XL.',band:'bar-back',bt:'Build your set',bs:'Any 3 styles · save 15%',other:['men','Men','hoodie-ball']},
+  const V={women:{t:'Women',im:'squat-window',ip:'50% 50%',f:p=>p.g==='W',line:'Leggings, shorts, bras and sets for every body. Sizes XS–3XL.',band:'bar-back',bt:BP?'Build your set':'Made to move',bs:BP?`Any 3 styles · save ${BP}%`:'New season',other:['men','Men','hoodie-ball']},
            men:{t:'Men',im:'hoodie-ball',ip:'50% 12%',f:p=>p.g==='M',line:'Tees, tanks, joggers and layers cut with room to lift. Sizes S–4XL.',band:'deadlift',bt:'Heavy days',bs:'Built for them',other:['women','Women','squat-rack']},
            'new-in':{t:'New In',im:'pp-back',ip:'58% 50%',f:p=>p.isNew,line:'Just dropped. Seamless sage, new crops and tanks.',band:'group',bt:'The new season',bs:'Just dropped',other:['women','Women','squat-rack']}}[route]||{t:R.title,im:'group',ip:'50% 30%',line:R.desc||'',band:'summit-valley',bt:'Strong in body',bs:'Calm in spirit',other:['women','Women','squat-rack']};V.f=p=>R.ids.includes(p.id);const EMPTY=!P.some(V.f);
   const cats=['All',...new Set(P.filter(V.f).map(p=>p.c))];
@@ -81,11 +83,11 @@ if(R.t==='collection'){
    <section class="cross"><a class="arch rvl" href="/collections/${V.other[0]}"><img src="${I(V.other[2])}" alt="" data-py="8"><div class="t"><h3 class="serif">${V.other[1]}</h3><span class="btn">Shop ${V.other[1]}</span></div></a><a class="arch rvl" href="/"><img src="${I('group')}" style="object-position:50% 30%" alt="" data-py="8"><div class="t"><h3 class="serif">The Line-Up</h3><span class="btn">Back home</span></div></a></section>`;
   let cat='All';
   const card=pcard,_old=p=>`<div class="pc" data-qv="${p.id}"><div class="ims">${p.tag?`<span class="tag">${p.tag}</span>`:''}<img src="${p.a}" style="object-position:${p.ap}" alt="${p.n}"><img class="b" src="${p.b}" style="object-position:${p.bp||'50% 40%'}" alt=""><div class="qa"><span>Quick add</span><div>${SZ(p).slice(0,5).map(s=>`<button data-qa="${p.id}">${s}</button>`).join('')}</div></div></div><div class="nm"><span>${p.n}</span><span>${money(p.p)}</span></div><div class="cl">${p.col.length} colour${p.col.length===1?"":"s"}</div><div class="dots">${p.col.map(c=>`<i style="background:${C[c][1]}"></i>`).join('')}</div></div>`;
-  const tile1=`<div class="ptile" data-qv="seamless-set"><img src="${I('squat-close')}" alt=""><span class="lbl">Bundle</span><h3 class="serif">Any 3 styles.<br>Save 15%.</h3><span class="btn" style="align-self:flex-start">Build your set</span></div>`;
+  const tile1=`<div class="ptile" data-qv="seamless-set"><img src="${I('squat-close')}" alt=""><span class="lbl">Bundle</span><h3 class="serif">Any 3 styles.<br>Save ${BP}%.</h3><span class="btn" style="align-self:flex-start">Build your set</span></div>`;
   const tile2=`<div class="ptile ox"><img src="${I('summit')}" alt=""><span class="lbl">Free exchanges</span><h3 class="serif">Not the fit?<br>Swap it free.</h3><span class="btn" style="align-self:flex-start">How it works</span></div>`;
   function draw(){let L=P.filter(V.f).filter(p=>cat==='All'||p.c===cat);const s=$('#sort').value;
     if(s==='n')L.sort((a,b)=>b.isNew-a.isNew);if(s==='lo')L.sort((a,b)=>a.p-b.p);if(s==='hi')L.sort((a,b)=>b.p-a.p);
-    let h=L.map(card);if(h.length>=4)h.splice(4,0,tile1);if(h.length>=8)h.push(tile2);
+    let h=L.map(card);if(BP&&h.length>=4)h.splice(4,0,tile1);if(PS.exch&&h.length>=8)h.push(tile2);
     $('#grid').innerHTML=h.length?h.join(''):EMPTY?`<section class="joinbig" style="background:var(--hunter)"><span class="lbl" style="color:var(--bone)">Coming soon</span><h2 class="serif">${V.t}<br>on the way.</h2><form data-join><input type="email" placeholder="Email address" required><button>Tell me first</button></form></section>`:'<p class="empty">Nothing here yet.</p>';if(EMPTY){$('.tb').style.display='none';joinWire($('#grid'))}$$('#grid .pc').forEach(c=>RM?c.classList.add('in'):reveal.observe(c))}
   $('#chips').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;cat=b.dataset.c;$$('#chips .chip').forEach(x=>x.classList.toggle('on',x===b));draw()};
   $('#sort').onchange=draw;
@@ -102,16 +104,17 @@ if(R.t==='collection'){
   story(){T('Our story');
     const CH=[['path','Three years ago','One nervous class.','Leah almost cancelled her first boxing class. She made one promise instead: show up once a week.','50% 50%'],['stretch','The wrong clothes','Tight. Plasticky. Nothing fit.','So she trained in her son’s XL tees, just to feel okay walking in.','50% 40%'],['squat-close','At 40','Her first stage.','She still couldn’t find activewear made for the body she’d built. So she made it, and shot it on real people.','55% 40%']];
     const VL=[['Belonging','Every body, every level. Welcome.','bench-pair'],['Strength','Effort and progress over appearance.','deadlift'],['Calm','Quiet confidence, even on heavy days.','summit-valley'],['Kindness','Real people who reply, and care.','group']];
-    box.innerHTML=`<section class="sh-hero"><img src="${I('summit')}" alt="A lone hiker on a summit" data-py="10"><div class="in"><span class="lbl">Our story</span><h1 class="serif">Everyone<br>starts somewhere.</h1></div></section>
+    (PS.story||[]).forEach((c,i)=>{if(CH[i])c.forEach((v,k)=>{if(v)CH[i][k+1]=v})});
+    box.innerHTML=`<section class="sh-hero"><img src="${I('summit')}" alt="A lone hiker on a summit" data-py="10"><div class="in"><span class="lbl">Our story</span><h1 class="serif">${PS.storyH||"Everyone starts somewhere."}</h1></div></section>
     <section class="chap">${CH.map((c,i)=>`<div class="ch-row${i%2?' rev':''}"><div class="ch-im rvl"><img src="${I(c[0])}" style="object-position:${c[4]}" alt="" data-py="8"></div><div class="ch-tx"><span class="lbl">${c[1]}</span><h2 class="serif">${c[2]}</h2><p>${c[3]}</p></div></div>`).join('')}</section>
-    <section class="qt"><img src="${I('mark-cream')}" alt=""><q>I couldn’t find activewear that made me feel good. So I made it.</q><span class="lbl">Leah · Founder</span></section>
+    ${PS.quote?`<section class="qt"><img src="${I('mark-cream')}" alt=""><q>${PS.quote}</q><span class="lbl">${PS.quoteBy||""}</span></section>`:""}
     <section class="vals"><div class="sec-h2"><h2 class="serif">What we stand for</h2></div><div class="vg">${VL.map(v=>`<div class="vc"><div class="vi"><img src="${I(v[2])}" alt=""></div><h3 class="serif">${v[0]}</h3><p>${v[1]}</p></div>`).join('')}</div></section>
     <section class="band"><img src="${I('group')}" alt="" data-py="10"><div class="in"><span class="lbl">Made for every body</span><h2 class="serif">Strong in body.<br>Calm in spirit.</h2><a class="btn" href="/collections/women">Shop Women</a> <a class="btn ln" href="/collections/men">Shop Men</a></div></section>`},
   community(){T('Community');
     const EV=[['14 Dec','Strength basics','Saturday · 8:00am',12,20],['21 Dec','Mobility & breath','Saturday · 8:00am',8,20],['04 Jan','New Year, day one','Saturday · 9:00am',15,30]];
     const WL=[['deadlift','@marcus.lifts'],['squat-window','@dani.moves'],['bench-pair','@studio.saturday'],['hoodie-ball','@jay.trains'],['stretch','@ama.flows'],['group','@pp.club'],['bar-back','@sasha.squats'],['lunge-db','@dre.strong']];
     const wc=L=>L.map(([i,h])=>`<figure class="wc"><img src="${I(i,900)}" alt=""></figure>`).join('');
-    box.innerHTML=`<section class="sh-hero"><img src="${I('bench-pair')}" style="object-position:50% 30%" alt="Two members training" data-py="10"><div class="in"><span class="lbl">Saturday Training Club</span><h1 class="serif">Rise together.</h1><a class="btn" href="/pages/community" onclick="event.preventDefault();document.querySelector('.joinbig').scrollIntoView({behavior:'smooth'})" style="margin-top:24px">Join the club</a></div></section>
+    box.innerHTML=`<section class="sh-hero"><img src="${I('bench-pair')}" style="object-position:50% 30%" alt="Two members training" data-py="10"><div class="in"><span class="lbl">${PS.comLbl||""}</span><h1 class="serif">${PS.comH||"Rise together."}</h1><a class="btn" href="/pages/community" onclick="event.preventDefault();document.querySelector('.joinbig').scrollIntoView({behavior:'smooth'})" style="margin-top:24px">Join the club</a></div></section>
     
     <section class="wall"><div class="wall-h"><h2 class="serif">Real people. Real reps.</h2><p class="lbl">#ProteinAndPrayers</p></div><div class="wrow" data-wall="-1">${wc(WL)+wc(WL)}</div><div class="wrow" data-wall="1">${wc(WL.slice().reverse())+wc(WL.slice().reverse())}</div></section>
     
@@ -143,24 +146,27 @@ if(R.t==='collection'){
     const F=[['How do I find my size?','Take the Fit Finder or check the size guide. Still unsure? Message us. A real person replies within a day.'],['What if it doesn’t fit?','Free exchanges within 30 days, even if you trained in it.'],['What sizes do you make?','Women XS–3XL, men S–4XL. Fuller-bust options on every bra.'],['Will it feel like plastic?','No. Every fabric is brushed, breathable and tested on real training days.'],['How much is shipping?','Free over $100. Otherwise a flat $8 (sample).'],['Is this a religious brand?','Faith sits quietly under how we treat people. It’s never printed or preached. Everyone is welcome.']];
     box.innerHTML=dh('Help','FAQ','bench-pair','70% 40%')+`<div class="doc faq">${F.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('')}<p style="margin-top:36px"><a class="btn dk" href="/pages/contact">Contact us</a></p></div>`},
   contact(){T('Contact');
-    box.innerHTML=dh('Help','Contact','hoodie-ball','50% 35%')+`<div class="doc"><p style="font-size:17px">Real people reply, usually within a day.</p><form class="form" id="cForm" style="margin-top:22px" method="post" action="/contact#contact_form" accept-charset="UTF-8"><input type="hidden" name="form_type" value="contact"><input type="hidden" name="utf8" value="✓"><input name="contact[name]" placeholder="Name" required><input type="email" name="contact[email]" placeholder="Email" required><select class="full" name="contact[topic]"><option>Fit &amp; sizing</option><option>An order</option><option>Community</option><option>Something else</option></select><textarea name="contact[body]" placeholder="Message" required></textarea><button class="btn dk full">Send message</button></form><p style="margin-top:28px">shop@proteinandprayers.fit</p></div>`;
+    box.innerHTML=dh('Help','Contact','hoodie-ball','50% 35%')+`<div class="doc"><p style="font-size:17px">${PS.contactIntro||""}</p><form class="form" id="cForm" style="margin-top:22px" method="post" action="/contact#contact_form" accept-charset="UTF-8"><input type="hidden" name="form_type" value="contact"><input type="hidden" name="utf8" value="✓"><input name="contact[name]" placeholder="Name" required><input type="email" name="contact[email]" placeholder="Email" required><select class="full" name="contact[topic]"><option>Fit &amp; sizing</option><option>An order</option><option>Community</option><option>Something else</option></select><textarea name="contact[body]" placeholder="Message" required></textarea><button class="btn dk full">Send message</button></form><p style="margin-top:28px">${PS.email||""}</p></div>`;
     }
   };
+  delete PG.faq;delete PG['size-guide'];delete PG.shipping;
   if(route.startsWith('product-')){
     const p=byId(route.slice(8)),same=P.filter(x=>x.g===p.g&&x.id!==p.id),d=DESC[p.c]||DESC.Tops,set=[p,...same.slice(0,2)],full=set.reduce((a,x)=>a+x.p,0);T(p.n);
     box.innerHTML=`<section class="pdp"><div class="pgal"><div class="g main"><img src="${p.a}" style="object-position:${p.ap};top:0;height:100%" alt="${p.n}"></div><div class="g rvl"><img src="${p.b}" style="object-position:${p.bp||'50% 40%'}" alt=""></div><div class="g rvl"><img src="${(same[0]||p).a}" style="object-position:${(same[0]||p).ap}" alt=""></div></div>
       <div class="panel"><div class="crumbs"><a href="/collections/${p.g==='W'?'women':'men'}">${p.g==='W'?'Women':'Men'}</a> / ${p.c}</div>${p.tag?`<span class="tag2">${p.tag}</span>`:''}<h1 class="serif">${p.n}</h1><div class="pr">${money(p.p)}</div>
       <div id="pOpts">${optsHTML(p,0)}</div><a class="sg" href="/pages/size-guide">Size guide</a><button class="btn dk full" id="pAdd" style="margin-top:22px">Add to bag · ${money(p.p)}</button>
-      <div class="perks"><div>Free shipping over $100</div><div>Free exchanges for 30 days</div></div>
+      <div class="perks">${[PS.perk1,PS.perk2].filter(Boolean).map(x=>`<div>${x}</div>`).join("")}</div>
       <div class="acc"><details open><summary>Details</summary><p>${p.d||d[0]}</p></details><details><summary>Fit</summary><p>${d[1]}</p></details><details><summary>Care</summary><p>Machine wash cold. Hang dry. Skip fabric softener.</p></details></div></div></section>
-    <section class="cts"><div class="sec-h2"><h2 class="serif">Complete the set</h2><span class="lbl" style="color:var(--mute)">Any 3 styles · save 15%</span></div><div class="cts-g">${set.map(x=>`<a class="ct" href="/products/${x.id}"><div class="ci"><img src="${x.a}" style="object-position:${x.ap}" alt=""></div><b>${x.n}</b><span>${money(x.p)}</span></a>`).join('<i class="plus">+</i>')}<div class="ct-tot"><span class="lbl" style="opacity:.7">Set price</span><div class="serif" style="font-size:56px;margin:10px 0 4px">${money(full*.85)}</div><s style="opacity:.6">${money(full)}</s><button class="btn" id="setAdd" style="margin-top:18px">Add all 3 · size M</button></div></div></section>
+    <section class="cts"><div class="sec-h2"><h2 class="serif">Complete the set</h2><span class="lbl" style="color:var(--mute)">${BP?`Any 3 styles · save ${BP}%`:""}</span></div><div class="cts-g">${set.map(x=>`<a class="ct" href="/products/${x.id}"><div class="ci"><img src="${x.a}" style="object-position:${x.ap}" alt=""></div><b>${x.n}</b><span>${money(x.p)}</span></a>`).join('<i class="plus">+</i>')}<div class="ct-tot"><span class="lbl" style="opacity:.7">Set price</span><div class="serif" style="font-size:56px;margin:10px 0 4px">${money(full*(1-BP/100))}</div>${BP?`<s style="opacity:.6">${money(full)}</s>`:""}<button class="btn" id="setAdd" style="margin-top:18px">Add all 3 · size M</button></div></div></section>
     
     <section class="more"><div class="sec-h2"><h2 class="serif">You may also like</h2></div><div class="grid">${same.slice(2,6).map(pcard).join('')}</div></section>
     <div class="sbar" id="sbar"><div class="n"><img src="${p.a}" style="object-position:${p.ap}" alt=""><b>${p.n}</b><span>${money(p.p)}</span></div><button class="btn dk" id="sbAdd">Add to bag</button></div>`;
     const go=wire($('#pOpts'),p,(ci,sz)=>addBag(p.id,sz,ci));$('#pAdd').onclick=go;$('#sbAdd').onclick=()=>{$('#pOpts').scrollIntoView({behavior:'smooth',block:'center'});go()};
     $('#setAdd').onclick=()=>addItems(set.map(x=>vOf(x,0,x.sz.includes('M')?'M':x.sz[0])).filter(v=>v&&v.ok).map(v=>({id:v.id,quantity:1})));
     addEventListener('scroll',()=>{const on=$('#pAdd').getBoundingClientRect().bottom<0;$('#sbar').classList.toggle('on',on);document.documentElement.classList.toggle('sbar-on',on)},{passive:true});
-  }else if(PG[route])PG[route]();else{const t=$('#pgContent');box.innerHTML=dh('Protein &amp; Prayers',R.title||'','summit-valley','50% 50%')+`<div class="doc">${t?t.innerHTML:''}</div>`}
+  }else if(PG[route])PG[route]();else{const t=$('#pgContent'),help=['faq','size-guide','shipping'].includes(route);box.innerHTML=dh(help?'Help':'Protein &amp; Prayers',R.title||'','summit-valley','50% 50%')+`<div class="doc">${t?t.innerHTML:''}</div>`;const doc=$('#coll .doc');
+    if(route==='faq'){doc.classList.add('faq');[...doc.querySelectorAll('h2,h3,h4')].forEach(h=>{const d=document.createElement('details'),s=document.createElement('summary');s.textContent=h.textContent;d.appendChild(s);let n=h.nextSibling;while(n&&!(n.nodeType===1&&/^H[234]$/.test(n.tagName))){const x=n.nextSibling;d.appendChild(n);n=x}h.replaceWith(d)});doc.insertAdjacentHTML('beforeend','<p style="margin-top:36px"><a class="btn dk" href="/pages/contact">Contact us</a></p>')}
+    if(route==='size-guide'&&doc.querySelector('table')){doc.insertAdjacentHTML('afterbegin','<div class="units" id="units"><button class="on" data-u="in">Inches</button><button data-u="cm">Centimetres</button></div>');const rx=/^\s*\d+(\.\d+)?\s*[–-]\s*\d+(\.\d+)?\s*$/;doc.querySelectorAll('td').forEach(td=>{if(rx.test(td.textContent))td.dataset.inch=td.textContent.trim()});$('#units').onclick=e=>{const b=e.target.closest('[data-u]');if(!b)return;$$('#units button').forEach(x=>x.classList.toggle('on',x===b));$$('td[data-inch]').forEach(td=>td.textContent=b.dataset.u==='in'?td.dataset.inch:td.dataset.inch.split(/[–-]/).map(v=>Math.round(v*2.54)).join('–'))};doc.insertAdjacentHTML('beforeend','<p style="margin-top:30px"><a class="btn dk" href="/pages/fit-finder">Take the Fit Finder</a></p>')}}
   $$('#coll .rvl,#coll .pc').forEach(el=>RM?el.classList.add('in'):reveal.observe(el));
   joinWire($('#coll'));
   $$('.nav nav a').forEach(a=>a.classList.toggle('on',a.dataset.r===route));
@@ -209,7 +215,7 @@ function place(inst){const W=stage.clientWidth,mob=W<600,cw=cards[0]?cards[0].of
     if(s===0){x=0;scale=1;z=10}else if(s===-1){x=-cw*1.1;scale=1;o=0;z=11}else if(s<sc.length){scale=sc[s];x=cw+gap;for(let j=1;j<s;j++)x+=cw*sc[j]+gap;z=10-s}else{scale=sc[sc.length-1];x=W;o=0;z=1}
     c.classList.toggle('q',s>0);c.style.zIndex=z;if(HAS)gsap.to(c,{x,scale,opacity:o,duration:inst||RM?0:1,ease:'power3.inOut',overwrite:true});else{c.style.transform=`translateX(${x}px) scale(${scale})`;c.style.opacity=o}});
   const p=list[cur];$('#ctr').textContent=String(cur+1).padStart(2,'0')+' / '+String(list.length).padStart(2,'0');$('#ctrBar').style.width=((cur+1)/list.length*100)+'%';
-  $('#luInfo').innerHTML=`<span class="lbl" style="color:var(--mute)">${p.g==='W'?'Women':'Men'} · ${p.c}</span><h3 class="serif">${p.n}</h3><div class="pr">${money(p.p)}</div>${optsHTML(p,0)}<p class="perk">Free exchanges for 30 days</p>`;
+  $('#luInfo').innerHTML=`<span class="lbl" style="color:var(--mute)">${p.g==='W'?'Women':'Men'} · ${p.c}</span><h3 class="serif">${p.n}</h3><div class="pr">${money(p.p)}</div>${optsHTML(p,0)}${PS.perk2?`<p class="perk">${PS.perk2}</p>`:""}`;
   $('#luAddP').textContent=money(p.p);const hn=$('.lu .hint');if(hn)hn.style.opacity=cur?0:1;luAdd=wire($('#luInfo'),p,(ci,sz)=>addBag(p.id,sz,ci));
   if(!inst&&HAS&&!RM)gsap.fromTo('#luInfo > *',{opacity:0,y:14},{opacity:1,y:0,duration:.55,stagger:.04,ease:'power2.out'})}
 $('#luAdd').onclick=()=>luAdd&&luAdd();
@@ -249,10 +255,10 @@ if(HAS&&!RM){
   const tr=$('#track'),dist=()=>tr.scrollWidth-innerWidth;
   gsap.to(tr,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:'.gal',start:'top top',end:()=>'+='+dist(),pin:true,scrub:true,invalidateOnRefresh:true}});
   $$('.fr img').forEach(im=>gsap.fromTo(im,{xPercent:6},{xPercent:-6,ease:'none',scrollTrigger:{trigger:'.gal',start:'top top',end:()=>'+='+dist(),scrub:true}}));
-  const fs=$$('#fan figure'),fst={trigger:'#set',start:'top 80%',end:'center center',scrub:true};
+  const fs=$$('#fan figure'),fst={trigger:'#set',start:'top 80%',end:'center center',scrub:true};if(fs.length>2){
   gsap.fromTo(fs[0],{rotate:0,x:0},{rotate:-14,x:()=>-Math.min(innerWidth*.12,180),ease:'none',scrollTrigger:fst});
   gsap.fromTo(fs[2],{rotate:0,x:0},{rotate:14,x:()=>Math.min(innerWidth*.12,180),ease:'none',scrollTrigger:fst});
-  gsap.fromTo(fs[1],{y:80},{y:-20,ease:'none',scrollTrigger:fst});
+  gsap.fromTo(fs[1],{y:80},{y:-20,ease:'none',scrollTrigger:fst});}
   $$('#home [data-py]').forEach(el=>{const v=+el.dataset.py,sec=el.closest('section');gsap.fromTo(el,{yPercent:-v},{yPercent:v,ease:'none',scrollTrigger:{trigger:sec,start:'top bottom',end:'bottom top',scrub:true}})});
   $$('#home .serif').forEach(h=>{if(h.closest('.hero,.mq,.info,.why,.win,.lu,.fan,.fr'))return;gsap.from(h,{opacity:0,y:40,duration:1.2,ease:'power3.out',scrollTrigger:{trigger:h,start:'top 88%'}})});
   addEventListener('load',()=>{ScrollTrigger.refresh();placeHS()});

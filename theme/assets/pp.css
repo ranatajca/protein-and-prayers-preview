@@ -330,3 +330,8 @@ footer .base{display:flex;justify-content:space-between;margin-top:56px;padding-
 
 .soon{font-size:8px;letter-spacing:.12em;margin-left:5px;padding:2px 5px;border:1px solid currentColor;vertical-align:top;opacity:.75}
 .grid .joinbig{grid-column:1/-1}
+
+.doc tr:first-child td{font-size:10px;letter-spacing:.16em;text-transform:uppercase;background:var(--stone);font-weight:600}
+.doc ol,.doc ul{padding-left:20px;margin-bottom:14px}
+.doc h3{font-weight:600;font-size:17px;margin:26px 0 8px}
+.doc a{text-decoration:underline}.doc a.btn{text-decoration:none}
